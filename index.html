@@ -87,6 +87,7 @@ h2.disp{margin:0 0 18px;font-size:clamp(30px,4vw,44px);line-height:1}
 .hidden{display:none!important}
 .s2{display:flex;flex-direction:column;gap:14px}
 .stick{display:flex;flex-direction:column;gap:14px}
+.snote{display:none}
 .map{display:block;width:100%;height:auto;max-height:52vh;margin:0 0 14px}
 .map .lab text{font:700 38px Inter,sans-serif;fill:#fff;paint-order:stroke;stroke:#061d45;stroke-width:9px}
 .map .reg text{font:400 32px Anton,Impact,sans-serif;fill:#d4e3ff;opacity:.75;letter-spacing:.06em}
@@ -132,9 +133,16 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
  .s2{gap:10px}
  .stick{position:sticky;bottom:0;background:#fff;margin:0 -14px;padding:10px 14px 12px;gap:8px;box-shadow:0 -8px 14px rgba(6,29,69,.12)}
  .price{padding:8px 12px}
- .price .big{font-size:32px}
+ .price .big{font-size:30px}
+ .price{flex-wrap:nowrap;align-items:center}
+ .price #p-ht{font-size:12px}
+ .calc h2{margin:0}
+ .calc input[type=text],.calc input[type=tel],.calc input[type=email],.calc select{min-height:42px}
+ .tcol .tback .back{min-height:36px}
+ .stick{padding-top:8px;padding-bottom:8px}
  .go{min-height:48px}
- .note{padding-bottom:12px}
+ .unlocked .note{display:none}
+ .snote{display:block;font-size:12px;text-align:center;margin:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -251,6 +259,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
           <div class="price hidden" id="devis"><p><b>Contrat régulier : sur devis.</b> Nous vous rappelons sous 2 heures avec une proposition.</p></div>
           <button class="go" type="submit" id="send">Valider et réserver</button>
           <div class="ok hidden" id="ok" role="status"></div>
+            <p class="sm snote">Prix TTC · attente 15 min incluse</p>
           </div>
         </div>
         <p class="sm note" style="font-size:13px">Prix TTC, enlèvement et livraison, 15 min d'attente incluses. Tarif confirmé par SMS avant prise en charge. Coordonnées utilisées uniquement pour cette course.</p>
@@ -338,6 +347,7 @@ function calc() {
   const ok = !miss.length;
   $('lock').classList.toggle('hidden', ok);
   $('step2').classList.toggle('hidden', !ok);
+  $('calc').classList.toggle('unlocked', ok);
   $('miss').textContent = miss.join(', ');
   if (!ok) return;
   const d = D[+sel.value] || D[0], type = $('f-type').value, cren = $('f-cren').value;
