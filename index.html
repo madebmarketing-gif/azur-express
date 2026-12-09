@@ -88,10 +88,10 @@ h2.disp{margin:0 0 18px;font-size:clamp(30px,4vw,44px);line-height:1}
 .s2{display:flex;flex-direction:column;gap:14px}
 .stick{display:flex;flex-direction:column;gap:14px}
 .snote{display:none}
-.map{display:block;width:100%;height:auto;max-height:52vh;aspect-ratio:1000/620;margin:0 0 14px;border-radius:14px}
-.map .lab text{font:700 38px Inter,sans-serif;fill:#fff;paint-order:stroke;stroke:#061d45;stroke-width:9px}
-.map .reg text{font:400 30px Anton,Impact,sans-serif;fill:#d4e3ff;opacity:.55;letter-spacing:.08em}
-.map .reg .sea{font:italic 500 30px Inter,sans-serif;letter-spacing:0;fill:#ffffff;opacity:.8}
+.map{display:block;width:100%;height:auto;max-height:44vh;object-fit:cover;margin:0;border-radius:14px}
+.mapl{display:block;margin:0 0 8px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 12px;font-size:14px;font-weight:600}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
 .zl{margin:0 0 8px;font-size:15px}.zl b{color:var(--yel)}
 /* menu mobile */
 .menu{display:none;position:absolute;inset:0;z-index:6;overflow-y:auto;background:var(--navy);padding:10px 18px 24px;animation:slide .25s ease both}
@@ -124,6 +124,8 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
  .grid2 div{border-left-width:4px;padding-left:9px}
  #v-mentions p{font-size:14px}
  .map{max-height:none}
+ .zl{font-size:14px;margin-bottom:6px}
+ .leg{font-size:13px;margin-bottom:8px}
  .tpad{padding:0}
  .tcol .tback{padding:0 12px}
  .calc{border:0;padding:12px 14px 0;gap:10px}
@@ -194,16 +196,10 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 
       <div class="view" id="v-zone">
         <h2 class="disp">Zone et horaires</h2>
-        <svg class="map" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Carte de la zone desservie, de Grasse à Monaco : Grasse, Opio, Le Cannet, Cannes, Vallauris, Villeneuve-Loubet, Saint-Laurent-du-Var, Nice, Monaco">
-<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b9bf0"/><stop offset="1" stop-color="#2f6fd0"/></linearGradient></defs>
-<rect width="1000" height="620" fill="url(#sea)"/><path d="M150,560 q14,-10 28,0 t28,0" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><path d="M330,590 q14,-10 28,0 t28,0" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><path d="M560,540 q14,-10 28,0 t28,0" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><path d="M780,500 q14,-10 28,0 t28,0" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><path d="M640,600 q14,-10 28,0 t28,0" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><path d="M880,560 q14,-10 28,0 t28,0" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
-<path d="M-108.1,747.6 C-74.3,735.5 49.5,696.0 94.6,674.7 C139.6,653.4 143.0,639.8 162.2,620.0 C181.3,600.2 195.9,573.8 209.5,556.2 C223.0,538.5 226.4,526.4 243.2,514.2 C260.1,502.1 292.8,485.7 310.8,483.2 C328.8,480.8 336.7,505.1 351.4,499.6 C366.0,494.2 382.9,457.1 398.6,450.4 C414.4,443.7 433.6,454.1 445.9,459.5 C458.3,465.0 465.8,486.0 473.0,483.2 C480.2,480.5 489.2,457.4 489.2,443.1 C489.2,428.8 473.4,419.7 473.0,397.5 C472.5,375.3 475.2,329.1 486.5,310.0 C497.7,290.9 523.6,289.3 540.5,282.6 C557.4,276.0 570.9,281.1 587.8,269.9 C604.7,258.6 626.1,225.2 641.9,215.2 C657.7,205.1 670.0,208.5 682.4,209.7 C694.8,210.9 706.1,216.4 716.2,222.5 C726.4,228.5 734.2,249.8 743.2,246.2 C752.3,242.5 754.5,214.9 770.3,200.6 C786.0,186.3 820.9,171.1 837.8,160.5 C854.7,149.8 855.9,146.8 871.6,136.8 C887.4,126.7 913.3,111.5 932.4,100.3 C951.6,89.0 957.2,83.0 986.5,69.3 C1015.8,55.6 1087.8,26.7 1108.1,18.2 L1050,-50 L-50,-50 L-50,747.6 Z" fill="#0d357d"/>
-<path d="M-108.1,747.6 C-74.3,735.5 49.5,696.0 94.6,674.7 C139.6,653.4 143.0,639.8 162.2,620.0 C181.3,600.2 195.9,573.8 209.5,556.2 C223.0,538.5 226.4,526.4 243.2,514.2 C260.1,502.1 292.8,485.7 310.8,483.2 C328.8,480.8 336.7,505.1 351.4,499.6 C366.0,494.2 382.9,457.1 398.6,450.4 C414.4,443.7 433.6,454.1 445.9,459.5 C458.3,465.0 465.8,486.0 473.0,483.2 C480.2,480.5 489.2,457.4 489.2,443.1 C489.2,428.8 473.4,419.7 473.0,397.5 C472.5,375.3 475.2,329.1 486.5,310.0 C497.7,290.9 523.6,289.3 540.5,282.6 C557.4,276.0 570.9,281.1 587.8,269.9 C604.7,258.6 626.1,225.2 641.9,215.2 C657.7,205.1 670.0,208.5 682.4,209.7 C694.8,210.9 706.1,216.4 716.2,222.5 C726.4,228.5 734.2,249.8 743.2,246.2 C752.3,242.5 754.5,214.9 770.3,200.6 C786.0,186.3 820.9,171.1 837.8,160.5 C854.7,149.8 855.9,146.8 871.6,136.8 C887.4,126.7 913.3,111.5 932.4,100.3 C951.6,89.0 957.2,83.0 986.5,69.3 C1015.8,55.6 1087.8,26.7 1108.1,18.2" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="4"/>
-<g class="reg"><text x="108.1" y="382.9" text-anchor="middle">VAR</text><text x="567.6" y="45.6" text-anchor="middle">ALPES-MARITIMES</text><text x="567.6" y="547.1" class="sea" text-anchor="middle">Méditerranée</text></g>
-<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M193.2,277.2 L323.0,424.9 L320.3,470.5 L370.3,423.1 L462.2,277.2 L554.1,249.8 L651.4,195.1 L864.9,131.3" stroke="#061d45" stroke-width="26"/><path d="M193.2,277.2 L273.0,260.8" stroke="#061d45" stroke-width="26"/><path d="M193.2,277.2 L323.0,424.9 L320.3,470.5 L370.3,423.1 L462.2,277.2 L554.1,249.8 L651.4,195.1 L864.9,131.3" stroke="#ffcc00" stroke-width="14"/><path d="M193.2,277.2 L273.0,260.8" stroke="#ffcc00" stroke-width="14"/></g>
-<circle cx="193.2" cy="277.2" r="14" fill="#ffffff" stroke="#061d45" stroke-width="6"><title>Grasse</title></circle><circle cx="323.0" cy="424.9" r="10" fill="#ffffff" stroke="#061d45" stroke-width="6"><title>Le Cannet</title></circle><circle cx="320.3" cy="470.5" r="14" fill="#ffffff" stroke="#061d45" stroke-width="6"><title>Cannes</title></circle><circle cx="370.3" cy="423.1" r="10" fill="#ffffff" stroke="#061d45" stroke-width="6"><title>Vallauris</title></circle><circle cx="462.2" cy="277.2" r="10" fill="#ffffff" stroke="#061d45" stroke-width="6"><title>Villeneuve-Loubet</title></circle><circle cx="554.1" cy="249.8" r="10" fill="#ffffff" stroke="#061d45" stroke-width="6"><title>Saint-Laurent-du-Var</title></circle><circle cx="651.4" cy="195.1" r="14" fill="#ffffff" stroke="#061d45" stroke-width="6"><title>Nice</title></circle><circle cx="864.9" cy="131.3" r="14" fill="#ffffff" stroke="#061d45" stroke-width="6"><title>Monaco</title></circle><circle cx="273.0" cy="260.8" r="10" fill="#ffffff" stroke="#061d45" stroke-width="6"><title>Opio</title></circle><g transform="translate(886.9,145.3)"><rect width="36" height="24" fill="#ffffff" stroke="#061d45" stroke-width="3"/><rect x="0" y="0" width="9" height="8" fill="#061d45"/><rect x="18" y="0" width="9" height="8" fill="#061d45"/><rect x="9" y="8" width="9" height="8" fill="#061d45"/><rect x="27" y="8" width="9" height="8" fill="#061d45"/><rect x="0" y="16" width="9" height="8" fill="#061d45"/><rect x="18" y="16" width="9" height="8" fill="#061d45"/></g><g class="lab"><text x="167.2" y="289.2" text-anchor="end">Grasse</text><text x="292.3" y="500.5" text-anchor="end">Cannes</text><text x="651.4" y="165.1" text-anchor="middle">Nice</text><text x="864.9" y="101.3" text-anchor="middle">Monaco</text></g>
-</svg>
-        <p class="zl"><b>Desservi :</b> Cannes, Le Cannet, Vallauris, Grasse, Opio, Villeneuve-Loubet, Saint-Laurent-du-Var, Nice, Monaco. <span class="mut">Var et au-delà : sur devis.</span></p>
+        <a class="mapl" href="carte-zone.jpg" target="_blank" rel="noopener" aria-label="Agrandir la carte"><img class="map" src="carte-zone-800.jpg" srcset="carte-zone-800.jpg 800w, carte-zone.jpg 1587w" sizes="(max-width:760px) 100vw, 800px" width="1587" height="991" alt="Carte des délais depuis Cannes : moins de 30 minutes pour Cannes et Grasse, 30 à 60 minutes pour Nice, Monaco et Fréjus, plus d'une heure pour Draguignan et Saint-Tropez"></a>
+        <div class="leg"><span><i style="background:#ffcc00"></i>– 30 min</span><span><i style="background:#ffe680"></i>30 – 60 min</span><span><i style="background:#9cc3ff"></i>+ 1 h</span></div>
+        <p class="zl"><b>Alpes-Maritimes et Monaco :</b> de Grasse à Monaco, Cannes, Nice et alentours.</p>
+        <p class="zl"><b>Var :</b> Fréjus, Saint-Raphaël, Fayence, Draguignan, Saint-Tropez. <span class="mut">Sur demande.</span></p>
         <p class="zl"><b>Lundi au samedi, 8 h – 19 h.</b> <span class="mut">Soir, dimanche et fériés sur demande.</span></p>
       </div>
 
