@@ -62,6 +62,11 @@ h2.disp{margin:0 0 18px;font-size:clamp(30px,4vw,44px);line-height:1}
 .grid2 div{border-left:5px solid var(--yel);padding-left:12px}
 .grid2 h3{margin:0 0 4px;font-size:16px;font-weight:800}.grid2 p{margin:0;color:var(--mut);font-size:15px}
 .mut{color:var(--mut)}
+.icards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.icard{background:var(--navy);padding:18px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.icard .ic{width:44px;height:44px;border-radius:50%;background:var(--yel);color:var(--navy);display:grid;place-items:center}
+.icard h3{margin:2px 0 4px;font-size:17px;font-weight:800}
+.icard p{margin:0;color:var(--mut);font-size:15px}
 .tcol{background:#fff;color:var(--navy)}
 .tcol .tback{display:none;align-items:center;padding:6px 14px;background:var(--navy)}
 .tpad{padding:clamp(14px,2vw,28px)}
@@ -120,6 +125,11 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
  .back{min-height:36px;margin-bottom:2px}
  h2.disp{font-size:30px;margin-bottom:12px}
  .grid2{grid-template-columns:1fr 1fr;gap:14px 14px}
+ .icards{grid-template-columns:1fr;gap:8px}
+ .icard{padding:12px 14px;grid-template-columns:36px minmax(0,1fr);gap:12px}
+ .icard .ic{width:36px;height:36px}
+ .icard h3{font-size:16px}
+ .icard p{font-size:14px}
  .grid2 h3{font-size:14px}.grid2 p{font-size:14px}
  .grid2 div{border-left-width:4px;padding-left:9px}
  #v-mentions p{font-size:14px}
@@ -205,12 +215,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 
       <div class="view" id="v-infos">
         <h2 class="disp">Infos pratiques</h2>
-        <div class="grid2">
-          <div><h3>Paiement</h3><p>Carte ou virement. Pros : facture mensuelle à 30 jours.</p></div>
-          <div><h3>Assurance</h3><p>Marchandises couvertes. Valeur déclarée : 1 %.</p></div>
-          <div><h3>Remise</h3><p>Photo et nom du destinataire à la livraison.</p></div>
-          <div><h3>Urgence</h3><p>En moins d'une heure, sur demande.</p></div>
-        </div>
+        <div class="icards"><div class="icard"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><div><h3>Paiement</h3><p>Carte ou virement. Pros : facture mensuelle à 30 jours.</p></div></div><div class="icard"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3>Assurance</h3><p>Marchandises couvertes. Objets de valeur : déclaration à 1 %.</p></div></div><div class="icard"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg></span><div><h3>Remise</h3><p>En main propre, avec photo et nom du destinataire.</p></div></div><div class="icard"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><h3>Urgence</h3><p>Prise en charge en moins d'une heure, sur demande.</p></div></div></div>
       </div>
 
       <div class="view" id="v-contact">
