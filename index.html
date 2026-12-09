@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061d45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Azur Express">
+<title>Azur Express Delivery · Coursier Cannes, Grasse, Nice, Monaco</title>
+<meta name="description" content="Coursier en scooter et en voiture au départ de Cannes, de Grasse à Monaco. Tarif en direct, réservation en un clic, prise en charge en moins d'une heure.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0a3d91;--navy:#061d45;--yel:#ffcc00;--mut:#d4e3ff;--rule:#285aa8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:16px/1.5 Inter,system-ui,sans-serif;color:#fff;background:var(--blue);overflow:hidden}
+a{color:var(--yel)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.disp{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em}
+.app{height:100%;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:env(safe-area-inset-top)}
+header{background:var(--navy);padding:8px max(2vw,14px);display:flex;align-items:center;gap:6px 20px}
+.logo{background:none;border:0;padding:0;color:#fff;min-height:44px;display:inline-flex;align-items:center}
+.logo span.w{position:relative;display:inline-block;padding:3px 10px 4px;line-height:.88;text-align:left}
+.logo .band{position:absolute;left:0;right:0;top:50%;height:9px;background:var(--yel);transform:skewX(-18deg)}
+.logo b{position:relative;display:block;font:italic 400 26px Anton,Impact,sans-serif}
+.logo small{position:relative;display:block;font:italic 400 11px Anton,Impact,sans-serif;margin-top:2px}
+.tabs{display:flex;gap:4px;flex:1}
+.tab{flex:none;background:transparent;color:#fff;border:0;border-bottom:3px solid transparent;font-weight:700;font-size:15px;min-height:44px;padding:0 12px;white-space:nowrap}
+.tab[aria-current=page]{background:var(--blue);color:var(--yel);border-bottom-color:var(--yel)}
+.wa{background:var(--yel);color:var(--navy);text-decoration:none;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.menubtn{margin-left:auto;align-items:center;gap:8px;background:none;border:1.5px solid var(--rule);color:#fff;font-weight:700;font-size:15px;min-height:44px;padding:0 14px}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(400px,.75fr);min-height:0;position:relative}
+.ccol,.tcol{overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch}
+.inner{padding:clamp(20px,3vw,44px) max(3vw,18px);max-width:860px}
+.view{display:none}.view.on{display:block;animation:slide .35s ease both}
+@keyframes slide{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.back{background:none;border:0;color:var(--yel);font-weight:700;min-height:44px;padding:0;margin-bottom:6px}
+h1.disp{margin:0 0 12px;font-size:clamp(42px,5vw,72px);line-height:1}
+h2.disp{margin:0 0 18px;font-size:clamp(30px,4vw,44px);line-height:1}
+.lead{margin:0 0 20px;font-size:18px;color:var(--mut);max-width:34em}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.btn{background:var(--yel);color:var(--navy);border:0;min-height:50px;padding:0 20px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:none;border:2px solid #fff;color:#fff;font-weight:700}
+.keys{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 28px}
+.keys li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--rule)}
+.keys b{color:var(--yel)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.card{background:var(--navy);padding:14px 16px;display:flex;flex-direction:column;gap:5px}
+.tag{align-self:flex-start;background:var(--yel);color:var(--navy);font-weight:800;font-size:13px;padding:3px 9px}
+.card h3{margin:0;font-size:22px;line-height:1.1}
+.card p{margin:0;color:var(--mut);font-size:15px}.card p b{color:#fff}
+.line{list-style:none;margin:0 0 24px;padding:0 0 0 14px;border-left:5px solid var(--yel)}
+.line li{padding:6px 0;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 28px}
+.grid2 div{border-left:5px solid var(--yel);padding-left:12px}
+.grid2 h3{margin:0 0 4px;font-size:16px;font-weight:800}.grid2 p{margin:0;color:var(--mut);font-size:15px}
+.mut{color:var(--mut)}
+.tlink{margin-top:24px;background:none;border:0;padding:0;color:var(--yel);font-weight:800;font-size:17px;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.tcol{background:#fff;color:var(--navy)}
+.tcol .tback{display:none;align-items:center;padding:6px 14px;background:var(--navy)}
+.tpad{padding:clamp(14px,2vw,28px)}
+.hl .tcol{box-shadow:inset 0 0 0 4px var(--yel)}
+/* calculateur */
+.calc{border:1.5px solid #0a0a0a;padding:20px;display:flex;flex-direction:column;gap:14px}
+.calc h2{margin:0 0 4px;font:400 24px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
+.calc .sm{margin:0;font-size:14px;opacity:.75}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.calc label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+.calc input[type=text],.calc input[type=tel],.calc input[type=email],.calc select{min-height:44px;padding:0 12px;border:1.5px solid #0a0a0a;border-radius:0;font-size:16px;background:#fff;color:#0f1a2b;width:100%}
+.full{grid-column:1/-1}
+.chk{display:flex;flex-direction:column;gap:6px;justify-content:flex-end;font-size:15px}
+.chk label{flex-direction:row;align-items:center;gap:8px;font-weight:500}
+.chk input{width:20px;height:20px;margin:0;accent-color:var(--blue)}
+.lock{border:1.5px dashed #0a0a0a;padding:16px;display:flex;gap:12px;align-items:center}
+.lock p{margin:0;font-size:15px}
+.price{background:#fff4c4;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px}
+.price .big{margin:2px 0 0;font:400 44px/1 Anton,Impact,sans-serif;color:var(--blue);white-space:nowrap}
+.price p{margin:0;font-size:14px}
+.go{min-height:54px;border:0;background:var(--blue);color:#fff;font-size:17px;font-weight:700}
+.ok{border:1.5px solid var(--blue);padding:16px 18px;font-size:15px}
+.hidden{display:none!important}
+/* menu mobile */
+.menu{display:none;position:absolute;inset:0;z-index:6;overflow-y:auto;background:var(--navy);padding:10px 18px 24px;animation:slide .25s ease both}
+.menu.on{display:block}
+.menu button{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;border-bottom:1px solid var(--rule);color:#fff;font:400 26px Anton,Impact,sans-serif;text-transform:uppercase;text-align:left;min-height:60px;padding:0}
+.menu button[aria-current=page]{color:var(--yel)}
+.menu button span{color:var(--yel)}
+footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
+.fdesk{padding:8px max(2vw,14px);display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;font-size:14px;color:var(--mut)}
+.fdesk button{background:none;border:0;padding:0;color:var(--yel);min-height:32px}
+.bbar{display:none;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px}
+.pill{background:var(--yel);color:var(--navy);border:0;border-radius:999px;min-height:44px;padding:0 20px;font-size:15px;font-weight:800}
+.round{width:44px;height:44px;border-radius:50%;border:2px solid #fff;color:#fff;display:grid;place-items:center}
+.mob{display:none}
+@media (max-width:760px){
+ main{grid-template-columns:minmax(0,1fr)}
+ .tcol{display:none}
+ .tarif .tcol{display:block;position:absolute;inset:0;z-index:5}
+ .tcol .tback{display:flex}
+ .tabs,.desk,.fdesk{display:none}
+ .mob{display:inline-flex}
+ .bbar{display:flex}
+ .tarif .bbar{display:none}
+ .hl .tcol{box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<header>
+  <button class="logo" type="button" data-go="accueil" aria-label="Azur Express Delivery, accueil"><span class="w"><span class="band" aria-hidden="true"></span><b>AZUR</b><small>EXPRESS DELIVERY</small></span></button>
+  <button class="menubtn mob" type="button" id="menubtn" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path id="micon" d="M4 7h16M4 12h16M4 17h16"/></svg><span id="mlabel">Menu</span></button>
+  <nav class="tabs" aria-label="Rubriques">
+    <button class="tab" type="button" data-go="services">Services</button>
+    <button class="tab" type="button" data-go="zone">Zone et horaires</button>
+    <button class="tab" type="button" data-go="infos">Infos pratiques</button>
+    <button class="tab" type="button" data-go="contact">Contact</button>
+  </nav>
+  <a class="wa desk wa-link" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/></svg>WhatsApp</a>
+</header>
+
+<main>
+  <section class="ccol" aria-live="polite">
+    <div class="inner">
+      <button class="back hidden" type="button" id="back">← Retour</button>
+
+      <div class="view" id="v-accueil">
+        <h1 class="disp">Livré. Point.</h1>
+        <p class="lead">Coursier en scooter et en voiture au départ de Cannes, de Grasse à Monaco. Votre prix en direct, vous validez, nous partons.</p>
+        <div class="row">
+          <button class="btn" type="button" data-tarif>Calculer mon tarif →</button>
+          <a class="btn ghost wa-link" href="#">WhatsApp</a>
+        </div>
+        <ul class="keys">
+          <li><b>Zone</b><span>Cannes, Grasse, Nice, Monaco</span></li>
+          <li><b>Horaires</b><span>Lundi au samedi, 8 h – 19 h</span></li>
+          <li><b>Scooter</b><span>Jusqu'à 20 kg, top case fermé</span></li>
+          <li><b>Voiture</b><span>Jusqu'à 10 caisses, ≈ 300 kg</span></li>
+          <li><b>Urgence</b><span>Prise en charge en moins d'1 h</span></li>
+          <li><b>Paiement</b><span>Carte, virement, facture pro</span></li>
+        </ul>
+      </div>
+
+      <div class="view" id="v-services">
+        <h2 class="disp">Services</h2>
+        <div class="cards">
+          <article class="card"><span class="tag">Scooter</span><h3 class="disp">Course express</h3><p>Plis, contrats, prélèvements, clés. <b>Jusqu'à 20 kg</b></p></article>
+          <article class="card"><span class="tag">Voiture</span><h3 class="disp">Livraison soignée</h3><p>Caisses de vin, cartons, matériel. <b>Jusqu'à 300 kg</b></p></article>
+          <article class="card"><span class="tag">Contrat</span><h3 class="disp">Navettes régulières</h3><p>Chaque semaine, une facture par mois. <b>Tournée : 10 arrêts</b></p></article>
+        </div>
+      </div>
+
+      <div class="view" id="v-zone">
+        <h2 class="disp">Zone et horaires</h2>
+        <ol class="line"><li>Cannes et Le Cannet</li><li>Vallauris</li><li>Grasse</li><li>Opio</li><li>Villeneuve-Loubet</li><li>Saint-Laurent-du-Var</li><li>Nice Ouest</li><li>Nice Nord</li><li>Monaco</li></ol>
+        <p style="margin:0 0 6px"><b style="color:var(--yel)">Lundi au samedi</b> : 8 h – 19 h</p>
+        <p class="mut" style="margin:0">Soirée, dimanche et jours fériés sur demande. Au-delà de la zone : sur devis.</p>
+      </div>
+
+      <div class="view" id="v-infos">
+        <h2 class="disp">Infos pratiques</h2>
+        <div class="grid2">
+          <div><h3>Paiement</h3><p>Carte bancaire ou virement. Professionnels : facture mensuelle à 30 jours.</p></div>
+          <div><h3>Assurance</h3><p>Marchandises couvertes. Objets de valeur : déclaration de valeur à 1 %.</p></div>
+          <div><h3>Remise</h3><p>Photo et nom du destinataire envoyés à la livraison.</p></div>
+          <div><h3>Urgence</h3><p>Prise en charge en moins d'une heure, sur demande.</p></div>
+          <div><h3>Prélèvements médicaux</h3><p>Transport conforme aux règles applicables, emballage fourni par le laboratoire.</p></div>
+          <div><h3>Licence</h3><p>Transporteur inscrit au registre, n° [LICENCE].</p></div>
+        </div>
+      </div>
+
+      <div class="view" id="v-contact">
+        <h2 class="disp">Contact</h2>
+        <p style="margin:0 0 10px;font-size:20px"><b style="color:var(--yel)">Téléphone et WhatsApp</b><br>[TÉLÉPHONE]</p>
+        <p style="margin:0 0 10px;font-size:20px"><b style="color:var(--yel)">E-mail</b><br>[EMAIL]</p>
+        <p class="mut" style="margin:0 0 20px">Réponse sous 15 minutes, du lundi au samedi de 8 h à 19 h.</p>
+        <a class="btn wa-link" href="#">Écrire sur WhatsApp</a>
+      </div>
+
+      <div class="view" id="v-mentions">
+        <h2 class="disp">Mentions légales et CGV</h2>
+        <p>Azur Express Delivery, EURL au capital de [CAPITAL] €, siège à Cannes, SIREN [SIREN]. Transporteur inscrit au registre, licence n° [LICENCE]. Directrice de la publication : [NOM]. Hébergeur : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+        <p class="mut">Conditions générales de vente : [CGV À INTÉGRER], dont la clause d'indexation gazole et les limites de responsabilité du contrat type.</p>
+      </div>
+
+      <button class="tlink hidden" type="button" id="tlink" data-tarif>Calculer mon tarif →</button>
+    </div>
+  </section>
+
+  <aside class="tcol" id="tarif" aria-label="Calculateur de tarif">
+    <div class="tback"><button class="back" type="button" id="tback" style="margin:0">← Retour</button></div>
+    <div class="tpad">
+      <form class="calc" id="calc" novalidate>
+        <div><h2>Votre tarif en direct</h2><p class="sm">Étape 1 : vos coordonnées. Le prix s'affiche dès qu'elles sont complètes.</p></div>
+        <div class="g">
+          <label>Nom ou société *<input type="text" id="f-nom" autocomplete="name" required></label>
+          <label>Téléphone *<input type="tel" id="f-tel" autocomplete="tel" placeholder="06 12 34 56 78" required></label>
+          <label class="full">E-mail *<input type="email" id="f-email" autocomplete="email" required></label>
+        </div>
+        <div class="lock" id="lock"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p>Tarif verrouillé. Il manque : <b id="miss">nom, téléphone, e-mail</b>.</p></div>
+        <div id="step2" class="hidden" style="display:flex;flex-direction:column;gap:14px">
+          <div class="g">
+            <label>Destination<select id="f-dest"></select></label>
+            <label>Type d'envoi<select id="f-type"><option value="pli">Pli ou document</option><option value="colis">Petit colis, moins de 20 kg</option><option value="caisses">Caisses ou cartons</option><option value="contrat">Contrat régulier</option></select></label>
+            <label>Créneau<select id="f-cren"><option value="jour">Semaine, 8 h – 19 h</option><option value="soir">Soir ou samedi</option><option value="dim">Dimanche ou férié</option></select></label>
+            <div class="chk"><label><input type="checkbox" id="f-ar">Aller-retour</label><label><input type="checkbox" id="f-urg">Urgent, moins d'1 h</label></div>
+          </div>
+          <div class="price" id="price"><div><p id="p-sub"></p><p class="big" id="p-ttc"></p></div><p id="p-ht" style="text-align:right"></p></div>
+          <div class="price hidden" id="devis"><p><b>Contrat régulier : sur devis.</b> Nous vous rappelons sous 2 heures avec une proposition.</p></div>
+          <button class="go" type="submit" id="send">Valider et réserver</button>
+          <div class="ok hidden" id="ok" role="status"></div>
+        </div>
+        <p class="sm" style="font-size:13px">Prix TTC, enlèvement et livraison, 15 min d'attente incluses. Tarif confirmé par SMS avant prise en charge. Coordonnées utilisées uniquement pour cette course.</p>
+      </form>
+    </div>
+  </aside>
+
+  <nav class="menu" id="menu" aria-label="Menu">
+    <button type="button" data-go="accueil">Accueil<span aria-hidden="true">→</span></button>
+    <button type="button" data-go="services">Services<span aria-hidden="true">→</span></button>
+    <button type="button" data-go="zone">Zone et horaires<span aria-hidden="true">→</span></button>
+    <button type="button" data-go="infos">Infos pratiques<span aria-hidden="true">→</span></button>
+    <button type="button" data-go="contact">Contact<span aria-hidden="true">→</span></button>
+    <button type="button" data-go="mentions">Mentions légales et CGV<span aria-hidden="true">→</span></button>
+    <p class="mut" style="margin:18px 0 4px;font-size:14px">Téléphone et WhatsApp</p>
+    <p style="margin:0;font-weight:700;font-size:18px">[TÉLÉPHONE]</p>
+  </nav>
+</main>
+
+<footer>
+  <div class="fdesk"><span>EURL · Cannes · Licence n° [LICENCE]</span><button type="button" data-go="mentions">Mentions légales et CGV</button></div>
+  <div class="bbar"><button class="pill" type="button" data-tarif>Mon tarif →</button><a class="round wa-link" href="#" aria-label="Écrire sur WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/></svg></a></div>
+</footer>
+</div>
+
+<script>
+{
+const CONFIG = {
+  whatsapp: '33XXXXXXXXX',            // numéro au format international, sans + ni espaces
+  formEndpoint: ''                     // adresse Formspree (https://formspree.io/f/xxxx) pour recevoir les demandes
+};
+const WA = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent("Bonjour, je souhaite une course.\nDépart : \nArrivée : \nHeure souhaitée : \nType d'envoi : ");
+document.querySelectorAll('.wa-link').forEach(a => { a.href = WA; a.target = '_blank'; a.rel = 'noopener'; });
+
+const app = document.getElementById('app');
+const VIEWS = ['accueil', 'services', 'zone', 'infos', 'contact', 'mentions'];
+const menu = document.getElementById('menu'), mbtn = document.getElementById('menubtn');
+const mobile = () => matchMedia('(max-width:760px)').matches;
+
+function setMenu(open) {
+  menu.classList.toggle('on', open);
+  mbtn.setAttribute('aria-expanded', open);
+  document.getElementById('micon').setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
+  document.getElementById('mlabel').textContent = open ? 'Fermer' : 'Menu';
+}
+function render() {
+  const h = location.hash.slice(1);
+  const tarif = h === 'tarif' || h.indexOf('tarif-') === 0;
+  const view = tarif ? (h.slice(6) || 'accueil') : (VIEWS.includes(h) ? h : 'accueil');
+  VIEWS.forEach(v => document.getElementById('v-' + v).classList.toggle('on', v === view));
+  document.querySelectorAll('[data-go]').forEach(b => b.dataset.go === view && !b.classList.contains('logo') ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  app.classList.toggle('tarif', tarif && mobile());
+  app.classList.toggle('hl', tarif && !mobile());
+  document.getElementById('back').classList.toggle('hidden', view === 'accueil' || history.length < 2);
+  document.getElementById('tlink').classList.toggle('hidden', view === 'accueil');
+  setMenu(false);
+  if (tarif && !mobile()) document.getElementById('f-nom').focus({ preventScroll: true });
+}
+function go(v) { location.hash = v === 'accueil' ? '' : v; if (v === 'accueil') render(); }
+function openTarif() { const h = location.hash.slice(1); const base = VIEWS.includes(h) ? h : 'accueil'; location.hash = 'tarif-' + base; }
+function back() { if (history.length > 1) history.back(); else go('accueil'); }
+
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); return; }
+  if (e.target.closest('[data-tarif]')) { e.preventDefault(); openTarif(); }
+});
+mbtn.addEventListener('click', () => setMenu(!menu.classList.contains('on')));
+document.getElementById('back').addEventListener('click', back);
+document.getElementById('tback').addEventListener('click', back);
+addEventListener('hashchange', render);
+addEventListener('resize', render);
+render();
+
+// calculateur
+const D = [['Cannes intra-muros', 35, 45], ['Vallauris', 35, 50], ['Villeneuve-Loubet', 55, 75], ['Opio', 60, 85], ['Grasse', 60, 85], ['Saint-Laurent-du-Var', 65, 85], ['Nice Ouest', 75, 100], ['Nice Nord', 90, 125], ['Monaco', 120, 170]];
+const $ = id => document.getElementById(id);
+const sel = $('f-dest');
+D.forEach((r, i) => { const o = document.createElement('option'); o.value = i; o.textContent = r[0]; sel.appendChild(o); });
+const eur = n => n.toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' €';
+let quote = null;
+function calc() {
+  const miss = [];
+  if ($('f-nom').value.trim().length < 2) miss.push('nom');
+  if ($('f-tel').value.replace(/\D/g, '').length < 10) miss.push('téléphone');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('f-email').value.trim())) miss.push('e-mail');
+  const ok = !miss.length;
+  $('lock').classList.toggle('hidden', ok);
+  $('step2').classList.toggle('hidden', !ok);
+  $('miss').textContent = miss.join(', ');
+  if (!ok) return;
+  const d = D[+sel.value] || D[0], type = $('f-type').value, cren = $('f-cren').value;
+  const devis = type === 'contrat', car = type === 'caisses';
+  const maj = Math.max($('f-urg').checked ? .3 : 0, cren === 'soir' ? .3 : 0, cren === 'dim' ? .5 : 0);
+  const ht = Math.round((car ? d[2] : d[1]) * ($('f-ar').checked ? 1.5 : 1) * (1 + maj));
+  const ttc = Math.round(ht * 120) / 100;
+  $('price').classList.toggle('hidden', devis);
+  $('devis').classList.toggle('hidden', !devis);
+  $('send').textContent = devis ? 'Être rappelé' : 'Valider et réserver';
+  $('p-sub').textContent = (car ? 'Voiture' : 'Scooter') + ' · ' + d[0];
+  $('p-ttc').textContent = eur(ttc);
+  $('p-ht').textContent = eur(ht) + ' HT · ' + ($('f-ar').checked ? 'aller-retour' : 'aller simple') + (maj ? ', majoration ' + Math.round(maj * 100) + ' %' : '');
+  quote = { nom: $('f-nom').value.trim(), telephone: $('f-tel').value.trim(), email: $('f-email').value.trim(), destination: d[0], type, creneau: cren, aller_retour: $('f-ar').checked, urgent: $('f-urg').checked, vehicule: car ? 'voiture' : 'scooter', prix_ht: devis ? 'devis' : ht, prix_ttc: devis ? 'devis' : ttc };
+  $('ok').classList.add('hidden'); $('send').classList.remove('hidden');
+}
+$('calc').addEventListener('input', calc);
+$('calc').addEventListener('change', calc);
+$('calc').addEventListener('submit', async e => {
+  e.preventDefault(); if (!quote) return;
+  const okBox = $('ok'); $('send').disabled = true;
+  let sent = false;
+  if (CONFIG.formEndpoint) {
+    try { const r = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(quote) }); sent = r.ok; } catch (err) { sent = false; }
+  }
+  okBox.textContent = '';
+  const b = document.createElement('b');
+  if (sent) { b.textContent = 'Demande reçue. '; okBox.append(b, 'Nous confirmons la prise en charge par SMS au ' + quote.telephone + ' sous 15 minutes.'); }
+  else { b.textContent = 'Dernière étape : '; const a = document.createElement('a'); a.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Bonjour, je valide ma course : ' + quote.destination + ', ' + quote.vehicule + ', ' + (quote.prix_ttc === 'devis' ? 'contrat sur devis' : quote.prix_ttc + ' € TTC') + '. ' + quote.nom + ', ' + quote.telephone); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'envoyez votre validation sur WhatsApp'; a.style.color = '#0a3d91'; okBox.append(b, a, '.'); }
+  okBox.classList.remove('hidden'); $('send').classList.add('hidden'); $('send').disabled = false;
+});
+}
+</script>
+</body>
+</html>
