@@ -816,7 +816,7 @@ form.addEventListener('focusin', toFull);
 form.addEventListener('click', toFull, true);
 const eur = n => n.toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
 const TITLES = ['Où et quoi', 'Votre prix', 'Consignes', 'Facturation', 'Vos informations'];
-const MTITLES = { a: 'Départ', b: 'Arrivée', c: 'Détail de votre demande' };
+const MTITLES = { a: 'Départ', b: 'Arrivée', c: 'Votre demande' };
 const SUBS = ['a', 'b', 'c'];
 const st = { step: 1, sub: 'a', from: null, to: null, type: null, quand: 'today', veh: 'scooter', fact: 'moi', q: null, demo: false };
 
