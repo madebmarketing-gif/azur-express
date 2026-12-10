@@ -495,12 +495,13 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
  .hlinks{display:flex;flex-direction:column;gap:8px;margin:0}
  .hlinks button{background:none;border:1px solid var(--rule);color:#fff;font-weight:700;font-size:15px;min-height:46px;text-align:left;padding:0 14px}
 }
-.dlead{display:none}.dlead span{display:block;white-space:nowrap}
+.dlead{display:none}.dsub{display:none}.dlead span{display:block;white-space:nowrap}
 .vwide{display:flex;align-items:center;gap:14px;margin:-6px 0 18px}.vwide b{font-size:clamp(17px,1.5vw,26px)!important;white-space:nowrap}.vwide .vic{width:40px;height:40px}.vwide .vic{flex:none;margin:0}
 .hright .keys small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 #ret-to{white-space:normal}.tog.promo .tt b{padding-right:58px}
 @media (min-width:761px){
  .home .hleft h1.disp,.home .hleft .lead{display:none}
+ .home .dsub{display:block;margin:0 0 clamp(14px,3vh,28px);font-size:16px;font-weight:600;color:var(--mut)}
  .home .dlead{display:block;margin:0 0 clamp(16px,3.4vh,32px);font:400 clamp(28px,2.6vw,40px)/1.08 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase}
 }
 @media (min-width:761px) and (max-height:820px){
@@ -540,6 +541,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
           <h1 class="disp">Livré. Point.</h1>
           <p class="lead">Coursier en scooter et en voiture.<br><b>Zone desservie :</b> Alpes-Maritimes, Var, Monaco.</p>
           <p class="dlead" id="dlead"><span>Coursier</span><span>en scooter et en voiture</span><span>sur les Alpes-Maritimes, le Var et Monaco</span></p>
+          <p class="dsub">Pour particuliers et professionnels</p>
           <div class="hsteps"><p class="hh">Comment ça marche</p>
             <ol>
               <li><span class="num">1</span><div><b>Je calcule mon tarif et je paie</b><small>Dès que le paiement est fait, la course est confirmée par SMS.</small></div></li>
