@@ -452,6 +452,47 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 .mbox{background:#fff;color:var(--navy);max-width:400px;width:100%;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.35)}.mbox p{margin:0 0 6px;font-size:15px;line-height:1.45}.mbox b{font-size:18px}
 .mok,.mno{font:700 16px Inter,sans-serif;padding:14px;border:0;cursor:pointer}.mok{background:var(--blue);color:#fff}.mno{background:none;color:var(--blue);text-decoration:underline}
 @media (max-width:760px){.modal{align-items:flex-end;padding:0}.mbox{max-width:none;padding:24px 20px calc(20px + env(safe-area-inset-bottom))}}
+/* accueil : formulaire au centre (desktop), en pleine page (mobile) */
+.hh{margin:0 0 10px;color:var(--yel);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.hsteps ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.hsteps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:start}
+.hsteps .num{width:30px;height:30px;border-radius:50%;background:var(--yel);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:14px}
+.hsteps b,.vcard b{display:block;font-size:16px}.hsteps small,.vcard small{display:block;color:var(--mut);font-size:13.5px;line-height:1.35}
+.veh{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.vcard{border:1px solid var(--rule);padding:16px 14px;background:rgba(6,29,69,.35)}
+.vic{display:block;width:52px;height:52px;color:var(--yel);margin-bottom:8px}.vic svg{width:100%;height:100%}
+.vcard b{font:400 26px/1 Anton,Impact,sans-serif;letter-spacing:.01em;margin-bottom:4px}
+.hright .keys{grid-template-columns:1fr}.hright .keys li{grid-template-columns:84px minmax(0,1fr)}
+.hserv{display:none}
+@media (min-width:761px){
+ .home main{grid-template-columns:minmax(0,1fr) minmax(420px,480px) minmax(0,1fr)}
+ .home .ccol,.home .ccol .inner,.home #v-accueil{display:contents}
+ .home .hleft,.home .hright{grid-row:1;overflow-y:auto;min-height:0;padding:clamp(18px,3.5vh,44px) clamp(18px,2.4vw,40px);display:flex;flex-direction:column;justify-content:center}
+ .home .hleft{grid-column:1}.home .hright{grid-column:3}
+ .home .tcol{grid-column:2;grid-row:1;border-right:1px solid var(--rule)}
+ .home h1.disp{font-size:clamp(40px,4.4vw,64px)}
+ .home .lead{font-size:16.5px;margin-bottom:clamp(14px,3vh,28px)}
+ .home .hsteps li{padding:clamp(6px,1.2vh,11px) 0}
+}
+@media (min-width:761px) and (max-height:700px){.home .hsteps small{display:none}.home .vic{width:40px;height:40px}}
+@media (max-width:760px){
+ .home main{display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+ .home .ccol,.home .ccol .inner,.home #v-accueil{display:contents}
+ .home .ccol{overflow:visible}
+ .home .hleft{order:1;padding:18px 24px 0}.home .hsteps,.home .hright{display:none}
+ .home h1.disp{font-size:40px;margin-bottom:6px}.home .lead{font-size:15px;margin:0}
+ .home .tcol{order:2;display:block!important;position:static;overflow:visible;flex:none;background:none}
+ .home .tcol .tback{display:none!important}
+ .home .tpad{padding:16px 24px 8px!important}
+ .home .tpad .calc{background:#fff;padding:18px 16px!important;max-width:none}
+ .home .hserv{order:3;display:block;padding:18px 24px 24px}
+ .home .bbar .pill{visibility:hidden}
+ .spics{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+ .spics li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:11.5px;font-weight:700;line-height:1.15}
+ .spics .sic{width:44px;height:44px}
+ .hlinks{display:flex;flex-direction:column;gap:8px;margin:0}
+ .hlinks button{background:none;border:1px solid var(--rule);color:#fff;font-weight:700;font-size:15px;min-height:46px;text-align:left;padding:0 14px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -474,20 +515,36 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
     <div class="inner">
 
       <div class="view" id="v-accueil">
-        <h1 class="disp">Livré. Point.</h1>
-        <p class="lead">Coursier en scooter et en voiture au départ de Cannes, de Grasse à Monaco. Votre prix en direct, vous validez, nous partons.</p>
-        <div class="row">
-          <button class="btn" type="button" data-tarif>Calculer mon tarif →</button>
-          <a class="btn ghost wa-link" href="#">WhatsApp</a>
+        <div class="hleft">
+          <h1 class="disp">Livré. Point.</h1>
+          <p class="lead">Coursier en scooter et en voiture.<br><b>Zone desservie :</b> Alpes-Maritimes, Var, Monaco.</p>
+          <div class="hsteps"><p class="hh">Comment ça marche</p>
+            <ol>
+              <li><span class="num">1</span><div><b>Je réserve et je paie</b><small>Prix affiché tout de suite, paiement en ligne sécurisé.</small></div></li>
+              <li><span class="num">2</span><div><b>Mon coursier est confirmé</b><small>SMS sous 15 min. Ma carte n'est débitée qu'à ce moment.</small></div></li>
+              <li><span class="num">3</span><div><b>Je suis ma course</b><small>Un SMS à chaque étape, jusqu'à l'approche.</small></div></li>
+              <li><span class="num">4</span><div><b>C'est livré</b><small>En main propre. Photo ou signature sur demande.</small></div></li>
+              <li><span class="num">5</span><div><b>Je reçois ma facture</b><small>Par e-mail, le jour même.</small></div></li>
+            </ol>
+          </div>
         </div>
-        <ul class="keys">
-          <li><b>Zone</b><span>Cannes, Grasse, Nice, Monaco</span></li>
-          <li><b>Horaires</b><span>Lundi au samedi, 8 h – 19 h</span></li>
-          <li><b>Scooter</b><span>Jusqu'à 30 kg, plis et colis</span></li>
-          <li><b>Voiture</b><span>Jusqu'à 300 kg, volumineux</span></li>
-          <li><b>Urgence</b><span>Prise en charge en moins d'1 h</span></li>
-          <li><b>Paiement</b><span>Carte, virement, facture pro</span></li>
-        </ul>
+        <div class="hright">
+          <div class="veh">
+            <div class="vcard" data-ic="1"><span class="vic"></span><b>Scooter</b><small>Jusqu'à 30 kg · plis et colis</small></div>
+            <div class="vcard" data-ic="2"><span class="vic"></span><b>Voiture</b><small>Jusqu'à 300 kg · volumineux</small></div>
+          </div>
+          <ul class="keys">
+            <li><b>Zone</b><span>Alpes-Maritimes, Var, Monaco</span></li>
+            <li><b>Horaires</b><span>Lundi au samedi, 8 h – 18 h</span></li>
+            <li><b>Urgence</b><span>Prise en charge en moins d'1 h</span></li>
+            <li><b>Paiement</b><span>Carte, virement, facture pro</span></li>
+          </ul>
+        </div>
+        <div class="hserv">
+          <p class="hh">Nos services</p>
+          <ul class="spics" id="spics"></ul>
+          <p class="hlinks"><button type="button" data-go="etapes">Comment ça marche →</button><button type="button" data-go="services">Tous les services →</button></p>
+        </div>
       </div>
 
       <div class="view" id="v-services">
@@ -501,7 +558,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
         <div class="leg"><span><i style="background:#ffe680"></i>– 30 min</span><span><i style="background:#ffcc00"></i>30 – 60 min</span><span><i style="background:#ff9a3c"></i>+ 1 h</span></div>
         <p class="zl"><b>Alpes-Maritimes et Monaco :</b> de Grasse à Monaco.</p>
         <p class="zl"><b>Var :</b> Fréjus, Saint-Raphaël, Fayence, Draguignan, Saint-Tropez.</p>
-        <p class="zl"><b>Lun. – sam., 8 h – 19 h.</b> <span class="mut">Soir et dimanche sur demande.</span></p></div></div>
+        <p class="zl"><b>Lun. – sam., 8 h – 18 h.</b> <span class="mut">Soir et dimanche sur demande.</span></p></div></div>
       </div>
 
       <div class="view" id="v-etapes">
@@ -514,7 +571,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
         <ol class="crows">
           <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><div><span class="k">Téléphone et WhatsApp</span><p class="v tel">[TÉLÉPHONE]</p></div></li>
           <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><span class="k">E-mail</span><p class="v">[EMAIL]</p></div></li>
-          <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><span class="k">Horaires</span><p class="v">Lun. – sam., 8 h – 19 h</p><p class="s">Réponse sous 15 minutes. Soir et dimanche sur demande.</p></div></li>
+          <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><span class="k">Horaires</span><p class="v">Lun. – sam., 8 h – 18 h</p><p class="s">Réponse sous 15 minutes. Soir et dimanche sur demande.</p></div></li>
         </ol>
         <a class="btn wa-link cta" href="#">Écrire sur WhatsApp →</a>
       </div>
@@ -628,6 +685,7 @@ function render() {
   document.querySelectorAll('[data-go]').forEach(b => b.dataset.go === view && !b.classList.contains('logo') ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   app.classList.toggle('tarif', tarif && mobile());
   app.classList.toggle('hl', tarif && !mobile());
+  app.classList.toggle('home', view === 'accueil' && !(tarif && mobile()));
   setMenu(false);
   if (tarif && !mobile()) document.getElementById('a-from').focus({ preventScroll: true });
 }
@@ -641,6 +699,12 @@ document.addEventListener('click', e => {
 });
 mbtn.addEventListener('click', () => setMenu(!menu.classList.contains('on')));
 document.getElementById('tback').addEventListener('click', () => (window.formBack ? window.formBack() : back()));
+(() => {
+  const rows = [...document.querySelectorAll('#v-services .srows > li')];
+  document.querySelectorAll('.vcard').forEach(c => { const r = rows[+c.dataset.ic]; if (r) c.querySelector('.vic').innerHTML = r.querySelector('.sic').innerHTML; });
+  const ul = document.getElementById('spics');
+  rows.forEach(r => { const li = document.createElement('li'); const ic = r.querySelector('.sic').cloneNode(true); li.append(ic, r.querySelector('.skind').textContent); li.dataset.go = 'services'; ul.append(li); });
+})();
 addEventListener('hashchange', render);
 addEventListener('resize', render);
 render();
@@ -648,6 +712,10 @@ render();
 // ---------- commande en 3 écrans ----------
 const $ = id => document.getElementById(id);
 const form = $('calc');
+// mobile : depuis l'accueil, le formulaire passe en plein écran dès qu'on l'utilise
+const toFull = () => { if (mobile() && !app.classList.contains('tarif')) openTarif(); };
+form.addEventListener('focusin', toFull);
+form.addEventListener('click', toFull, true);
 const eur = n => n.toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
 const TITLES = ['Où et quoi', 'Votre prix', 'Consignes', 'Facturation', 'Vos informations'];
 const MTITLES = { a: 'Départ', b: 'Arrivée', c: 'Quoi et quand ?' };
