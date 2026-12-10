@@ -3,10 +3,31 @@
 Site vitrine une page : coursier scooter et voiture, Cannes – Monaco.
 Réglages dans `index.html` : objet `CONFIG` (numéro WhatsApp, adresse Formspree).
 
-## Paiement en ligne (Stripe + Cloudflare Pages)
+## Commande en ligne : fonctionnement
 
-- `functions/api/checkout.js` : recalcule le prix côté serveur et crée la page de paiement Stripe (carte réservée, débit à la confirmation : bouton « Capturer » dans Stripe, sous 7 jours).
-- `merci.html` : page affichée après le paiement.
-- Variable à définir dans Cloudflare Pages → Settings → Variables : `STRIPE_SECRET_KEY` (clé `sk_test_…` pour les essais, puis `sk_live_…`).
-- La grille de prix existe en deux exemplaires (index.html et functions/api/checkout.js) : toute modification doit être faite dans les deux.
-- Sur GitHub Pages, le paiement ne fonctionne pas (pas de fonction serveur) : le formulaire affiche « Paiement indisponible » avec un lien WhatsApp.
+- Le formulaire (index.html) envoie les adresses, le type, le créneau et le mobile ou l'e-mail à `/api/quote`.
+- `functions/api/quote.js` lit les règles dans le Google Sheet « Tarifs et règles » (copie gardée 5 min), détecte les zones, calcule le prix (supplément si la route réelle dépasse la médiane), applique l'anti-scan et note la demande dans l'onglet Demandes. Il renvoie un devis signé : le navigateur ne peut pas modifier le prix.
+- `functions/api/checkout.js` vérifie le devis signé et crée le paiement Stripe (carte réservée, débit avec « Capturer » dans Stripe).
+- `functions/api/stripe-webhook.js` passe la demande à « Payée » quand Stripe confirme.
+- `lib/core.js` contient le calcul et les protections.
+- Sans serveur (GitHub Pages), le formulaire passe en mode démo : prix indicatif, paiement désactivé.
+
+## Mise en route sur Cloudflare Pages
+
+Variables à ajouter (Paramètres → Variables et secrets) :
+
+| Nom | Valeur |
+|---|---|
+| SHEET_ID | 1Qn0Js33tc3J3EgsZ354AH9qd02jfhdyICbaGRQKHZlY |
+| GOOGLE_SA_EMAIL | e-mail du compte de service Google |
+| GOOGLE_SA_KEY | clé privée du compte de service (secret) |
+| TOKEN_SECRET | texte aléatoire long (secret) |
+| STRIPE_SECRET_KEY | sk_test_… puis sk_live_… (secret) |
+| STRIPE_WEBHOOK_SECRET | whsec_… (secret) |
+| GOOGLE_MAPS_KEY | facultatif : distance réelle par la route |
+
+Liaison KV facultative mais recommandée : `ANTISCAN` (compteurs anti-scan).
+
+Compte de service Google : console.cloud.google.com → créer un projet → activer « Google Sheets API » → Comptes de service → créer → Clés → JSON. Partager le Sheet avec l'e-mail du compte de service en « Éditeur ».
+
+Saisie d'adresses : `CONFIG.googleKey` dans index.html (clé Google « Places API (New) » limitée au nom de domaine du site). Vide = Base Adresse Nationale (gratuite, sans les noms d'hôtels ni Monaco, Monaco étant ajouté à la main).

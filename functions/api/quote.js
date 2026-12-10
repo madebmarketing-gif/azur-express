@@ -1,0 +1,37 @@
+// POST /api/quote : calcule le prix d'une course à partir du Google Sheet, avec les protections anti-scan.
+import { json, loadRules, quote, contactKind, screen, antiscan, sha, sign, logRow, stamp } from '../../lib/core.js';
+
+const TYPES = { pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' };
+const QUAND = { now: 'Départ dans l\'heure', today: 'Aujourd\'hui', later: 'Plus tard' };
+const place = p => p && typeof p === 'object' ? { label: String(p.label || '').slice(0, 200), city: String(p.city || '').slice(0, 80), postcode: String(p.postcode || '').slice(0, 10), lat: +p.lat || null, lng: +p.lng || null } : null;
+const WA = 'Pour ce trajet, notre équipe vous répond directement sur WhatsApp.';
+
+export async function onRequestPost({ request, env }) {
+  let b; try { b = await request.json(); } catch { return json({ error: 'Requête invalide.' }, 400); }
+  if (b.website) return json({ blocked: true, message: WA }); // champ piège invisible : robot
+  const from = place(b.from), to = place(b.to);
+  if (!from?.city || !to?.city || !TYPES[b.type] || !QUAND[b.quand]) return json({ error: 'Course incomplète.' }, 400);
+  if (b.quand === 'later' && (!/^\d{4}-\d{2}-\d{2}$/.test(b.date || '') || !/^\d{2}:\d{2}$/.test(b.heure || ''))) return json({ error: 'Date et heure à préciser.' }, 400);
+  const kind = contactKind(b.contact);
+  if (!kind) return json({ error: 'Mobile ou e-mail invalide.' }, 400);
+
+  let rules; try { rules = await loadRules(env); } catch { return json({ error: 'Tarif momentanément indisponible.', wa: true }, 503); }
+  const ip = request.headers.get('CF-Connecting-IP') || '0';
+  const idKey = await sha(String(b.contact).replace(/\s+/g, '').toLowerCase()), ipKey = await sha('ip:' + ip);
+  const id = crypto.randomUUID().slice(0, 8);
+  const base = [stamp(), '', '', '', kind === 'email' ? '' : b.contact, kind === 'email' ? b.contact : '', '', '', '', TYPES[b.type], QUAND[b.quand] + (b.quand === 'later' ? ` ${b.date} ${b.heure}` : ''), b.retour ? 'Oui' : 'Non', '', from.label, to.label, b.date || '', b.heure || '', '', '', '', ipKey, '', id];
+
+  const scr = screen(rules, { contact: b.contact });
+  if (!scr.ok) { base[1] = 'Bloquée'; base[2] = scr.why; await logRow(env, base); return json({ blocked: true, message: WA }); }
+
+  const q = await quote(env, rules, { ...b, from, to });
+  base[7] = q.zoneFrom || 'Hors zone'; base[8] = q.zoneTo || 'Hors zone';
+  if (q.horsZone) { base[1] = 'Prospect'; base[2] = 'Hors zone'; await logRow(env, base); return json({ horsZone: true, message: 'Cette adresse est hors de nos zones : prix sur demande.' }); }
+
+  const anti = await antiscan(env, rules, { idKey, ipKey, pair: q.zoneFrom + '>' + q.zoneTo + '>' + q.vehicule, from: q.zoneFrom }, scr.white);
+  if (!anti.ok) { base[1] = 'Bloquée'; base[2] = anti.why; await logRow(env, base); return json({ blocked: true, message: WA }); }
+
+  base[1] = 'Prospect'; base[12] = q.ttc; await logRow(env, base);
+  const token = await sign(env, { id, idKey, kind, contact: String(b.contact).slice(0, 120), from, to, type: b.type, quand: b.quand, date: b.date || '', heure: b.heure || '', retour: !!b.retour, ...q });
+  return json({ token, kind, zoneFrom: q.zoneFrom, zoneTo: q.zoneTo, vehicule: q.vehicule, ttc: q.ttc, ht: q.ht, aller: q.aller, remise: q.remise, extraKm: q.extraKm, supp: q.supp, maj: q.maj, retour: !!b.retour });
+}
