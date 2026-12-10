@@ -601,6 +601,11 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 .calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p{display:flex!important;gap:8px;align-items:baseline;padding:3px 2px!important}
 .calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p b{flex:none;width:58px;font-size:10px!important}
 .calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.recap p.rl span{font-weight:700}
+.recap p b{text-transform:none!important;letter-spacing:0!important}
+.calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p.rl span{white-space:normal}
+.calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p b{width:auto!important;font-size:12px!important}
+.recap .rh{font:400 20px/1.1 Anton,Impact,sans-serif!important;text-transform:uppercase;color:var(--navy);border:0!important;padding:4px 2px 2px!important}.calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p.rh{display:none!important}@media (max-width:760px){.calc[data-step="2"] .recap p.rh{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -982,10 +987,12 @@ function setStep(n, quiet) { retTo();
   if (n === 2) setT2();
   $('tprog').textContent = 'Étape ' + num + ' sur 7'; $('pbar').style.width = (num / 7 * 100) + '%';
   if (n === 2) {
-    const quand = { now: 'Urgent, dans l’heure', today: 'Aujourd’hui, 8 h – 18 h', tomorrow: 'Demain, 8 h – 18 h', later: 'Le ' + $('f-date').value.split('-').reverse().join('/') + ', ' + st.slotL }[st.quand];
-    const rows = [['Départ', st.from?.label], ['Arrivée', st.to?.label], ['Envoi', { pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' }[st.type] + (st.veh ? ', en ' + st.veh : '') + ($('f-ret').checked ? ', avec retour' : '')], ['Quand', quand]];
-    $('recap').innerHTML = rows.map(r => '<p><b>' + r[0] + '</b><span></span></p>').join('');
-    $('recap').querySelectorAll('span').forEach((s, i) => s.textContent = rows[i][1]);
+    const dl = $('f-date').value ? new Date($('f-date').value + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+    const quand = { now: 'Urgent, dans l’heure', today: 'Aujourd’hui, entre 8 h et 18 h', tomorrow: 'Demain, entre 8 h et 18 h', later: 'Le ' + dl + ', ' + (st.slotL || '') }[st.quand];
+    const what = 'Livraison ' + { pli: 'd’un pli', colis: 'd’un colis', volumineux: 'd’un envoi volumineux' }[st.type] + (st.veh ? ', en ' + st.veh : '') + ($('f-ret').checked ? ', avec retour' : '');
+    const rows = [['', what, 'rl'], ['Au départ de :', st.from?.label], ['À livrer à :', st.to?.label], ['', quand, 'rl']];
+    $('recap').innerHTML = '<p class="rh">Votre demande :</p>' + rows.map(r => '<p' + (r[2] ? ' class="rl"' : '') + '>' + (r[0] ? '<b>' + r[0] + '</b>' : '') + '<span></span></p>').join('');
+    $('recap').querySelectorAll('p:not(.rh) span').forEach((s, i) => s.textContent = rows[i][1]);
   }
   if (n === 5) { const k = st.q?.kind; $('f-telc').classList.toggle('hidden', k !== 'email'); $('f-mailf').classList.toggle('hidden', k !== 'fixe' || st.fact === 'societe'); }
   $('msg').classList.add('hidden'); updateBtn();
@@ -1001,7 +1008,7 @@ function mark(els) { els.forEach(el => el.classList.add('bad')); if (els[0]) (el
 
 function total() { const q = st.q; if (!q) return 0; const opt = ($('f-photo').checked ? q.optPhoto || 0 : 0) + ($('f-sign').checked ? q.optSign || 0 : 0); return Math.round((q.ht + opt) * (1 + (q.tvaRate || .2)) * 100) / 100; }
 function showTotal() { $('p-ttc').textContent = eur(total()); updateBtn(); }
-function setT2() { const t = st.q ? 'Votre prix' : 'Récapitulatif de votre demande'; $('st-t').textContent = t; if (mobile()) $('ctitle').textContent = t; }
+function setT2() { const t = st.q ? 'Votre prix' : 'Votre demande :'; $('st-t').textContent = t; if (mobile()) $('ctitle').textContent = t; }
 function showPrice(q) {
   st.q = q; setT2(); $('price').classList.remove('hidden');
   $('p-est').textContent = st.demo ? 'Démo : prix indicatif' : (q.extraKm ? 'Prix confirmé avec vos adresses' : 'Prix estimé, confirmé avec vos adresses');
