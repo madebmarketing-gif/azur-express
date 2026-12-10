@@ -353,6 +353,23 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 .socrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;min-height:40px}.socrow .ck{align-items:center;white-space:nowrap}
 .pick.two{grid-template-columns:78px repeat(2,minmax(0,1fr))}
 @media (max-width:760px){.pick.two{grid-template-columns:70px repeat(2,minmax(0,1fr))}}
+/* mobile : clavier ouvert, la barre du bas se retire pour laisser voir les champs et les suggestions */
+@media (max-width:760px){
+ .calc:has(.adr input:focus) .stick{display:none}
+ .calc:has(.adr input:focus){padding-bottom:60vh}
+ .sugg{max-height:46vh}
+}
+/* mobile : une question par écran pour l'étape 1 */
+.opts{display:flex;flex-direction:column;gap:12px}
+@media (max-width:760px){
+ .calc[data-step="1"] [data-p]{display:none}
+ .calc[data-step="1"][data-sub="a"] [data-p="a"],.calc[data-step="1"][data-sub="b"] [data-p="b"],.calc[data-step="1"][data-sub="c"] [data-p="c"]{display:flex}
+ .calc [data-p="a"] label,.calc [data-p="b"] label{font:400 26px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:6px 0 4px}
+ .calc [data-p="a"] input,.calc [data-p="b"] input{font-size:18px;min-height:54px}
+ .opts{gap:16px}
+}
+.pick button:disabled{opacity:.35;cursor:not-allowed}
+@media (min-width:761px) and (max-height:820px){.tog small{display:none}.opts{gap:9px}.adr label{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -433,18 +450,19 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
     <div class="tback"><button class="back" type="button" id="tback" style="margin:0">← Retour</button></div>
     <div class="tpad">
       <form class="calc" id="calc" novalidate data-step="1">
-        <div class="chead"><h2>Votre course</h2><p class="steps"><b id="st-n">1</b>/3 · <span id="st-t">Où et quoi</span></p></div>
+        <div class="chead"><h2>Votre course</h2><p class="steps"><b id="st-n">1</b>/<span id="st-tot">3</span> · <span id="st-t">Où et quoi</span></p></div>
         <div class="st" data-s="1">
-          <div class="adr"><label for="a-from">Départ</label><input id="a-from" type="text" autocomplete="off" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="s-from"><ul class="sugg" id="s-from" role="listbox"></ul></div>
-          <div class="adr"><label for="a-to">Arrivée</label><input id="a-to" type="text" autocomplete="off" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="s-to"><ul class="sugg" id="s-to" role="listbox"></ul></div>
-          <div class="pick" data-name="type" role="group" aria-label="Quoi"><span class="pl">Quoi</span><button type="button" data-v="pli">Pli</button><button type="button" data-v="colis">Colis</button><button type="button" data-v="volumineux">Volumineux</button></div>
+          <div class="adr" data-p="a"><label for="a-from">Adresse de départ</label><input id="a-from" type="text" autocomplete="off" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="s-from"><ul class="sugg" id="s-from" role="listbox"></ul></div>
+          <div class="adr" data-p="b"><label for="a-to">Adresse d'arrivée</label><input id="a-to" type="text" autocomplete="off" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="s-to"><ul class="sugg" id="s-to" role="listbox"></ul></div>
+          <div class="opts" data-p="c"><div class="pick" data-name="type" role="group" aria-label="Quoi"><span class="pl">Quoi</span><button type="button" data-v="pli">Pli</button><button type="button" data-v="colis">Colis</button><button type="button" data-v="volumineux">Volumineux</button></div>
           <div class="pick" data-name="quand" role="group" aria-label="Quand"><span class="pl">Quand</span><button type="button" data-v="now">Maintenant</button><button type="button" data-v="today" aria-pressed="true">Aujourd'hui</button><button type="button" data-v="later">Plus tard</button></div>
+          <div class="pick two" data-name="veh" role="group" aria-label="Véhicule"><span class="pl">Véhicule</span><button type="button" data-v="scooter" aria-pressed="true">Scooter</button><button type="button" data-v="voiture">Voiture</button></div>
           <div class="later g2 hidden" id="later"><input type="date" id="f-date" aria-label="Date"><input type="time" id="f-heure" step="900" aria-label="Heure"></div>
-          <label class="tog"><input type="checkbox" id="f-ret"><span><b>Retour vers le départ</b><small>Même trajet en sens inverse, dans les 30 min : −50 % sur le retour</small></span></label>
+          <label class="tog"><input type="checkbox" id="f-ret"><span><b>Retour vers le départ</b><small>Même trajet en sens inverse, dans les 30 min : −50 % sur le retour</small></span></label></div>
         </div>
         <div class="st" data-s="2">
           <p class="recap" id="recap"></p>
-          <label class="big-in">Mobile ou e-mail<input id="f-contact" type="text" inputmode="email" autocomplete="tel" placeholder="06 12 34 56 78 ou nom@mail.fr"></label>
+          <label class="big-in">Mobile ou e-mail<input id="f-contact" type="text" enterkeyhint="go" inputmode="email" autocomplete="tel" placeholder="06 12 34 56 78 ou nom@mail.fr"></label>
           <p class="hint" id="c-hint">Pour recevoir le suivi de votre course, par SMS ou par e-mail.</p>
           <input type="text" name="website" id="f-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         </div>
@@ -536,7 +554,9 @@ const $ = id => document.getElementById(id);
 const form = $('calc');
 const eur = n => n.toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
 const TITLES = ['Où et quoi', 'Votre prix', 'Réception et paiement'];
-const st = { step: 1, from: null, to: null, type: null, quand: 'today', recv: 'moi', q: null, demo: false };
+const MTITLES = { a: 'Départ', b: 'Arrivée', c: 'Quoi et quand' };
+const SUBS = ['a', 'b', 'c'];
+const st = { step: 1, sub: 'a', from: null, to: null, type: null, quand: 'today', veh: 'scooter', recv: 'moi', q: null, demo: false };
 
 // --- boutons de choix (Quoi, Quand, Qui réceptionne) ---
 form.querySelectorAll('.pick').forEach(g => g.addEventListener('click', e => {
@@ -544,6 +564,7 @@ form.querySelectorAll('.pick').forEach(g => g.addEventListener('click', e => {
   g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   st[g.dataset.name] = b.dataset.v; g.classList.remove('bad');
   if (g.dataset.name === 'quand') $('later').classList.toggle('hidden', b.dataset.v !== 'later');
+  if (g.dataset.name === 'type') { const v = form.querySelector('[data-name=veh]'), big = b.dataset.v === 'volumineux'; v.querySelector('[data-v=scooter]').disabled = big; if (big) { st.veh = 'voiture'; v.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === 'voiture')); } }
   if (g.dataset.name === 'recv') $('dest').classList.toggle('hidden', b.dataset.v !== 'autre');
   else invalidate();
 }));
@@ -590,7 +611,7 @@ function addressField(inputId, listId, key) {
     const p = items[i]; if (!p) return; close(); inp.value = p.label;
     try { st[key] = await resolve(p); } catch { st[key] = null; }
     inp.classList.toggle('bad', !st[key]?.city); invalidate();
-    if (key === 'from' && st[key]?.city) $('a-to').focus();
+    if (st[key]?.city) { if (mobile()) { inp.blur(); st.sub = key === 'from' ? 'b' : 'c'; setStep(1); } else if (key === 'from') $('a-to').focus(); }
   };
   inp.addEventListener('input', () => {
     st[key] = null; invalidate(); clearTimeout(t);
@@ -608,6 +629,7 @@ function addressField(inputId, listId, key) {
     if (e.key === 'Escape') close();
   });
   inp.addEventListener('blur', () => setTimeout(close, 150));
+  inp.addEventListener('focus', () => { if (mobile()) setTimeout(() => { const t = $('tarif'); t.scrollTo({ top: t.scrollTop + inp.closest('.adr').getBoundingClientRect().top - t.getBoundingClientRect().top - 8, behavior: 'smooth' }); }, 250); });
 }
 addressField('a-from', 's-from', 'from'); addressField('a-to', 's-to', 'to');
 
@@ -633,19 +655,22 @@ function waHref(extra) {
 function updateBtn() {
   const b = $('send');
   b.textContent = st.step === 1 ? 'Continuer →' : st.step === 2 ? (st.q ? 'Continuer →' : 'Voir mon prix →') : (st.demo ? 'Payer (désactivé en démo)' : 'Payer ' + eur(st.q?.ttc || 0) + ' →');
-  $('prev').classList.toggle('hidden', st.step === 1);
+  $('prev').classList.toggle('hidden', st.step === 1 && (!mobile() || st.sub === 'a'));
   $('qa').href = waHref(st.q ? ', prix affiché ' + eur(st.q.ttc) : '');
   $('qa').textContent = st.step === 3 ? 'Une question avant de payer ?' : 'Une question ? WhatsApp';
 }
 function setStep(n, quiet) {
-  st.step = n; form.dataset.step = n; $('st-n').textContent = n; $('st-t').textContent = TITLES[n - 1];
-  if (n === 2) $('recap').textContent = [st.from?.label, '→', st.to?.label].join(' ') + ' · ' + { pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' }[st.type] + ' · ' + { now: 'Maintenant', today: 'Aujourd’hui', later: 'Le ' + $('f-date').value.split('-').reverse().join('/') + ' à ' + $('f-heure').value }[st.quand] + ($('f-ret').checked ? ' · avec retour' : '');
+  st.step = n; form.dataset.step = n; form.dataset.sub = st.sub;
+  const mob = mobile(), num = mob ? (n === 1 ? SUBS.indexOf(st.sub) + 1 : n + 2) : n;
+  $('st-n').textContent = num; $('st-tot').textContent = mob ? 5 : 3; $('st-t').textContent = mob && n === 1 ? MTITLES[st.sub] : TITLES[n - 1];
+  if (n === 2) $('recap').textContent = [st.from?.label, '→', st.to?.label].join(' ') + ' · ' + { pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' }[st.type] + ' en ' + st.veh + ' · ' + { now: 'Maintenant', today: 'Aujourd’hui', later: 'Le ' + $('f-date').value.split('-').reverse().join('/') + ' à ' + $('f-heure').value }[st.quand] + ($('f-ret').checked ? ' · avec retour' : '');
   if (n === 3) { const k = st.q?.kind; $('f-telc').classList.toggle('hidden', k !== 'email'); $('f-mailf').classList.toggle('hidden', k !== 'fixe'); }
   $('msg').classList.add('hidden'); updateBtn();
-  const first = { 1: 'a-from', 2: 'f-contact', 3: null }[n]; if (first && !mobile() && !quiet) $(first).focus({ preventScroll: true });
+  const first = { 1: mob ? { a: 'a-from', b: 'a-to', c: null }[st.sub] : 'a-from', 2: 'f-contact', 3: null }[n]; if (first && !quiet && (!mob || n === 1)) $(first).focus({ preventScroll: true });
   $('tarif').scrollTop = 0;
 }
-$('prev').addEventListener('click', () => setStep(st.step - 1));
+function back1() { if (mobile() && st.step === 1 && st.sub !== 'a') { st.sub = SUBS[SUBS.indexOf(st.sub) - 1]; return setStep(1); } if (st.step === 2 && mobile()) st.sub = 'c'; setStep(st.step - 1); }
+$('prev').addEventListener('click', back1);
 function showMsg(html) { $('msg').innerHTML = html; $('msg').classList.remove('hidden'); }
 const waLink = txt => '<a href="' + waHref() + '" target="_blank" rel="noopener">' + txt + '</a>';
 function mark(els) { els.forEach(el => el.classList.add('bad')); if (els[0]) (els[0].focus ? els[0].focus() : null); return !els.length; }
@@ -666,7 +691,7 @@ function showPrice(q) {
 function demoQuote() {
   const r = x => x * Math.PI / 180, a = st.from, b = st.to;
   const km = 2 * 6371 * Math.asin(Math.sqrt(Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2)) * 1.5;
-  const car = st.type === 'volumineux', base = Math.round(((car ? 45 : 35) + (car ? 2.27 : 1.55) * Math.max(0, km - 8)) / 5) * 5;
+  const car = st.type === 'volumineux' || st.veh === 'voiture', base = Math.round(((car ? 45 : 35) + (car ? 2.27 : 1.55) * Math.max(0, km - 8)) / 5) * 5;
   const maj = st.quand === 'now' ? .3 : 0, aller = Math.round(base * (1 + maj)), ret = $('f-ret').checked, remise = ret ? Math.round(aller / 2) : 0, ht = aller + (ret ? aller - remise : 0);
   return { kind: kind($('f-contact').value), ttc: Math.round(ht * 120) / 100, ht, aller, remise, maj, extraKm: 0, retour: ret };
 }
@@ -674,7 +699,9 @@ function demoQuote() {
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (st.step === 1) {
-    const bad = [];
+    const bad = [], mob = mobile();
+    if (mob && st.sub === 'a') { if (!st.from) return mark([$('a-from')]); st.sub = 'b'; return setStep(1); }
+    if (mob && st.sub === 'b') { if (!st.to) return mark([$('a-to')]); st.sub = 'c'; return setStep(1); }
     if (!st.from) bad.push($('a-from')); if (!st.to) bad.push($('a-to'));
     if (!st.type) bad.push(form.querySelector('[data-name=type]'));
     if (st.quand === 'later' && (!$('f-date').value || !$('f-heure').value)) bad.push($('f-date'));
@@ -685,7 +712,7 @@ form.addEventListener('submit', async e => {
     if (st.q) return setStep(3);
     if (!kind($('f-contact').value)) return mark([$('f-contact')]);
     const btn = $('send'); btn.disabled = true; btn.textContent = 'Calcul…';
-    const body = { from: st.from, to: st.to, type: st.type, quand: st.quand, date: $('f-date').value, heure: $('f-heure').value, retour: $('f-ret').checked, contact: $('f-contact').value.trim(), website: $('f-hp').value };
+    const body = { from: st.from, to: st.to, type: st.type, vehicule: st.veh, quand: st.quand, date: $('f-date').value, heure: $('f-heure').value, retour: $('f-ret').checked, contact: $('f-contact').value.trim(), website: $('f-hp').value };
     let j = null;
     try { const r = await fetch(CONFIG.api + '/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); if ((r.headers.get('content-type') || '').includes('json')) j = await r.json(); } catch { /* démo */ }
     btn.disabled = false;

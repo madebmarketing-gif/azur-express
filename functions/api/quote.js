@@ -19,7 +19,7 @@ export async function onRequestPost({ request, env }) {
   const ip = request.headers.get('CF-Connecting-IP') || '0';
   const idKey = await sha(String(b.contact).replace(/\s+/g, '').toLowerCase()), ipKey = await sha('ip:' + ip);
   const id = crypto.randomUUID().slice(0, 8);
-  const base = [stamp(), '', '', '', kind === 'email' ? '' : b.contact, kind === 'email' ? b.contact : '', '', '', '', TYPES[b.type], QUAND[b.quand] + (b.quand === 'later' ? ` ${b.date} ${b.heure}` : ''), b.retour ? 'Oui' : 'Non', '', from.label, to.label, b.date || '', b.heure || '', '', '', '', ipKey, '', id];
+  const base = [stamp(), '', '', '', kind === 'email' ? '' : b.contact, kind === 'email' ? b.contact : '', '', '', '', TYPES[b.type] + (b.vehicule === 'voiture' || b.type === 'volumineux' ? ' · voiture' : ' · scooter'), QUAND[b.quand] + (b.quand === 'later' ? ` ${b.date} ${b.heure}` : ''), b.retour ? 'Oui' : 'Non', '', from.label, to.label, b.date || '', b.heure || '', '', '', '', ipKey, '', id];
 
   const scr = screen(rules, { contact: b.contact });
   if (!scr.ok) { base[1] = 'Bloquée'; base[2] = scr.why; await logRow(env, base); return json({ blocked: true, message: WA }); }
@@ -32,6 +32,6 @@ export async function onRequestPost({ request, env }) {
   if (!anti.ok) { base[1] = 'Bloquée'; base[2] = anti.why; await logRow(env, base); return json({ blocked: true, message: WA }); }
 
   base[1] = 'Prospect'; base[12] = q.ttc; await logRow(env, base);
-  const token = await sign(env, { id, idKey, kind, contact: String(b.contact).slice(0, 120), from, to, type: b.type, quand: b.quand, date: b.date || '', heure: b.heure || '', retour: !!b.retour, ...q });
+  const token = await sign(env, { id, idKey, kind, contact: String(b.contact).slice(0, 120), from, to, type: b.type, vehicule: q.vehicule, quand: b.quand, date: b.date || '', heure: b.heure || '', retour: !!b.retour, ...q });
   return json({ token, kind, zoneFrom: q.zoneFrom, zoneTo: q.zoneTo, vehicule: q.vehicule, ttc: q.ttc, ht: q.ht, aller: q.aller, remise: q.remise, extraKm: q.extraKm, supp: q.supp, maj: q.maj, retour: !!b.retour });
 }
