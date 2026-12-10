@@ -569,6 +569,38 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 @media (max-width:760px){.home .hserv{padding-bottom:6px!important}.home .spics .sic{width:38px;height:38px}.home .spics li{gap:4px}.home .tpad{padding-bottom:0!important}}
 @media (min-width:761px){.home .dlead{margin-bottom:0!important}.home .dsub{margin-bottom:clamp(10px,2.4vh,24px)!important}}
 .hook{white-space:nowrap}@media (min-width:761px){.home .hook{margin:10px 0 clamp(14px,3vh,28px)!important}}@media (max-width:760px){.home .hook{margin:8px 0 0!important}}
+/* formulaire façon calculette */
+.calc{border-radius:18px!important;box-shadow:0 22px 50px -18px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.12)!important}
+.calc input[type=text],.calc input[type=email],.calc input[type=tel],.calc textarea,.calc .pick button,.calc .tog.promo,.calc .bigchoice{border-radius:10px}
+.calc #send{border-radius:12px}
+.pic{display:none}.calc .warn{border-radius:10px}
+/* ticket de caisse */
+.ticket{position:relative;background:#f2f4f8!important;border:0!important;margin:8px 0;padding:10px 14px 12px!important;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace}
+.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:7px;background:linear-gradient(-45deg,transparent 5px,#f2f4f8 0) 0 0/10px 7px repeat-x,linear-gradient(45deg,transparent 5px,#f2f4f8 0) 0 0/10px 7px repeat-x}
+.ticket::before{top:-7px;transform:rotate(180deg)}.ticket::after{bottom:-7px}
+.ticket p span{flex:1;display:flex;align-items:baseline;min-width:0}
+.ticket p span::after{content:"";flex:1;border-bottom:1.5px dotted #9aa6b8;margin:0 6px 3px;min-width:8px}
+.ticket .thead{justify-content:center;border-bottom:1.5px dashed #9aa6b8;margin-bottom:4px;padding-bottom:5px!important}
+.ticket .thead span{flex:none;font-size:12px!important;font-weight:700;letter-spacing:.12em;color:var(--navy)!important}.ticket .thead span::after{display:none}
+.ticket .tot span::after,.ticket .sub span::after,.ticket .tva span::after{border-bottom-style:dotted}
+.ticket .tot{border-top:1.5px dashed #9aa6b8!important}
+.ticket .eco{font-family:Inter,system-ui,sans-serif}
+@media (max-width:760px){
+ .proof{grid-template-columns:1fr 1fr!important;gap:8px!important}
+ .proof .ck{position:relative;flex-direction:column!important;align-items:center!important;justify-content:center;gap:2px;border:1.5px solid #c7d0dd;border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer}
+ .proof .ck input{position:absolute;opacity:0;pointer-events:none}
+ .proof .ck > span{font-size:0!important}.proof .ck > span em{font-size:11px;display:block;margin:0}
+ .proof .pic{display:block;width:30px;height:30px;color:var(--navy)}.proof .pic svg{width:100%;height:100%}
+ .proof .ck:has(input:checked){border-color:var(--blue);background:#eaf1fd;box-shadow:inset 0 0 0 1.5px var(--blue)}
+ .proof .ck:has(input:checked) .pic{color:var(--blue)}
+ .proof .ck:has(input:checked)::after{content:"✓";position:absolute;top:4px;right:8px;color:var(--blue);font-weight:800;font-size:13px}
+}
+.tarif .calc{box-shadow:none!important;border-radius:0!important}
+.ticket p span{font-family:Inter,system-ui,sans-serif}.ticket .thead span{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.ticket p b{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:700}
+.calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p{display:flex!important;gap:8px;align-items:baseline;padding:3px 2px!important}
+.calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p b{flex:none;width:58px;font-size:10px!important}
+.calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -675,7 +707,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
         <div class="st" data-s="3">
           <p class="warn">Merci de bien vouloir indiquer les noms des personnes et leurs coordonnées téléphoniques chez qui déposer ou récupérer les livraisons. Merci également de préciser toute information utile pour votre coursier.</p>
           <label class="cons"><textarea id="f-cons" rows="4" aria-label="Consignes pour le coursier" placeholder="Ex. : à remettre à M. Durand, 06 12 34 56 78, code 1234, 3e étage. Au départ : à récupérer à la réception."></textarea></label>
-          <div class="proof"><span class="pl">Souhaitez-vous une preuve de livraison ?</span><label class="ck"><input type="checkbox" id="f-photo"><span>Photo à la livraison <em class="optp" id="op-photo"></em></span></label><label class="ck"><input type="checkbox" id="f-sign"><span>Signature du destinataire <em class="optp" id="op-sign"></em></span></label></div>
+          <div class="proof"><span class="pl">Souhaitez-vous une preuve de livraison ?</span><label class="ck"><input type="checkbox" id="f-photo"><i class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg></i><span>Photo à la livraison <em class="optp" id="op-photo"></em></span></label><label class="ck"><input type="checkbox" id="f-sign"><i class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3-6 5-9 6-7s-2 8 0 8 3-6 5-6 1 5 3 5 2-2 4-2"/><path d="M3 21h18"/></svg></i><span>Signature du destinataire <em class="optp" id="op-sign"></em></span></label></div>
           <label class="ck"><input type="checkbox" id="f-cgv"><span>J'accepte les <a href="#mentions" data-go="mentions">CGV</a> et l'exécution immédiate de la course</span></label>
         </div>
         <div class="st" data-s="4">
@@ -928,7 +960,7 @@ function hint() {
 
 // --- écrans ---
 function retTo() { const v = $('a-to').value.trim(), c = st.to?.city || ''; let t = 'l’adresse de livraison'; if (st.to && v) { t = v.split(',')[0].trim(); if (c && !t.toLowerCase().includes(c.toLowerCase())) t += ', ' + c; } $('ret-to').textContent = t; }
-function invalidate() { retTo(); $('gotc').classList.add('hidden'); $('c-lab').classList.remove('hidden'); $('c-hint').classList.remove('hidden'); if (st.q) { st.q = null; $('price').classList.add('hidden'); $('ticket').classList.add('hidden'); if (st.step === 3) setStep(2); } $('msg').classList.add('hidden'); updateBtn(); }
+function invalidate() { retTo(); $('gotc').classList.add('hidden'); $('c-lab').classList.remove('hidden'); $('c-hint').classList.remove('hidden'); if (st.q) { st.q = null; if (st.step === 2) setT2(); $('price').classList.add('hidden'); $('ticket').classList.add('hidden'); if (st.step === 3) setStep(2); } $('msg').classList.add('hidden'); updateBtn(); }
 function waHref(extra) {
   const f = st.from?.label || $('a-from').value, t = st.to?.label || $('a-to').value;
   return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Bonjour, une question sur une course' + (f ? ' de ' + f : '') + (t ? ' à ' + t : '') + (extra || '') + '.');
@@ -946,6 +978,7 @@ function setStep(n, quiet) { retTo();
   $('st-n').textContent = num; $('st-tot').textContent = mob ? 7 : 5; $('st-t').textContent = mob && n === 1 ? MTITLES[st.sub] : TITLES[n - 1];
   $('ctitle').textContent = mob ? (n === 1 ? MTITLES[st.sub] : n === 5 ? (st.fact === 'societe' ? 'Votre société' : 'Vos informations') : TITLES[n - 1]) : 'Votre course';
   if (!mob && n === 5) $('st-t').textContent = st.fact === 'societe' ? 'Votre société' : 'Vos informations';
+  if (n === 2) setT2();
   $('tprog').textContent = 'Étape ' + num + ' sur 7'; $('pbar').style.width = (num / 7 * 100) + '%';
   if (n === 2) {
     const quand = { now: 'Urgent, dans l’heure', today: 'Aujourd’hui, 8 h – 18 h', tomorrow: 'Demain, 8 h – 18 h', later: 'Le ' + $('f-date').value.split('-').reverse().join('/') + ', ' + st.slotL }[st.quand];
@@ -967,8 +1000,9 @@ function mark(els) { els.forEach(el => el.classList.add('bad')); if (els[0]) (el
 
 function total() { const q = st.q; if (!q) return 0; const opt = ($('f-photo').checked ? q.optPhoto || 0 : 0) + ($('f-sign').checked ? q.optSign || 0 : 0); return Math.round((q.ht + opt) * (1 + (q.tvaRate || .2)) * 100) / 100; }
 function showTotal() { $('p-ttc').textContent = eur(total()); updateBtn(); }
+function setT2() { const t = st.q ? 'Votre prix' : 'Récapitulatif de votre demande'; $('st-t').textContent = t; if (mobile()) $('ctitle').textContent = t; }
 function showPrice(q) {
-  st.q = q; $('price').classList.remove('hidden');
+  st.q = q; setT2(); $('price').classList.remove('hidden');
   $('p-est').textContent = st.demo ? 'Démo : prix indicatif' : (q.extraKm ? 'Prix confirmé avec vos adresses' : 'Prix estimé, confirmé avec vos adresses');
   const e2 = n => n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
   const z = s => String(s || '').replace(/^Zone /, '');
@@ -977,7 +1011,7 @@ function showPrice(q) {
   if (q.majAmt) L.push(['Majoration ' + (q.majLabel || '').toLowerCase() + ' +' + Math.round(q.maj * 100) + ' %', '+ ' + e2(q.majAmt)]);
   if (q.retour) L.push(['Retour vers le départ −50 %', '+ ' + e2(q.retourAmt), 'save', 'Vous économisez ' + e2(q.remise)]);
   L.push(['Total HT', e2(q.ht), 'sub'], ['TVA ' + Math.round((q.tvaRate || .2) * 100) + ' %', e2(q.tva), 'tva'], ['Total TTC', e2(q.ttc), 'tot']);
-  $('ticket').innerHTML = ''; L.forEach(r => { const p = document.createElement('p'); if (r[2]) p.className = r[2]; const a = document.createElement('span'), b = document.createElement('b'); a.textContent = r[0]; b.textContent = r[1]; p.append(a, b); $('ticket').appendChild(p); if (r[3]) { const s = document.createElement('p'); s.className = 'eco'; s.textContent = r[3]; $('ticket').appendChild(s); } });
+  $('ticket').innerHTML = '<p class="thead"><span>AZUR EXPRESS DELIVERY</span></p>'; L.forEach(r => { const p = document.createElement('p'); if (r[2]) p.className = r[2]; const a = document.createElement('span'), b = document.createElement('b'); a.textContent = r[0]; b.textContent = r[1]; p.append(a, b); $('ticket').appendChild(p); if (r[3]) { const s = document.createElement('p'); s.className = 'eco'; s.textContent = r[3]; $('ticket').appendChild(s); } });
   $('ticket').classList.remove('hidden');
   const k = q.kind || kind($('f-contact').value);
   $('gotc-t').textContent = 'Suivi ' + (k === 'mobile' ? 'par SMS' : 'par e-mail') + ' : ' + $('f-contact').value.trim();
