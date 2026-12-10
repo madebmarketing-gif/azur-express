@@ -606,6 +606,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 .calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p.rl span{white-space:normal}
 .calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p b{width:auto!important;font-size:12px!important}
 .recap .rh{font:400 20px/1.1 Anton,Impact,sans-serif!important;text-transform:uppercase;color:var(--navy);border:0!important;padding:4px 2px 2px!important}.calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p.rh{display:none!important}@media (max-width:760px){.calc[data-step="2"] .recap p.rh{display:none!important}}
+.pick.quand button{white-space:nowrap;letter-spacing:-.01em;padding-left:2px!important;padding-right:2px!important}.calc #q-today{font-size:13.5px!important}@media (max-width:760px){.calc #q-today{font-size:14px!important}.calc .pick{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:4px!important}.calc .pick.two{grid-template-columns:repeat(2,minmax(0,1fr))!important}.calc .pick .pl{grid-column:1/-1!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -695,7 +696,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
           <div class="adr" data-p="a"><label for="a-from">Où récupère-t-on ?</label><input id="a-from" type="text" autocomplete="off" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="s-from"><ul class="sugg" id="s-from" role="listbox"></ul></div>
           <div class="adr" data-p="b"><label for="a-to">Où livre-t-on ?</label><input id="a-to" type="text" autocomplete="off" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="s-to"><ul class="sugg" id="s-to" role="listbox"></ul></div>
           <div class="opts" data-p="c"><div class="pick" data-name="type" role="group" aria-label="Quoi"><span class="pl">Quoi</span><button type="button" data-v="pli">Pli</button><button type="button" data-v="colis">Colis</button><button type="button" data-v="volumineux">Volumineux</button></div>
-          <div class="pick quand" data-name="quand" role="group" aria-label="Quand"><span class="pl">Quand</span><button type="button" data-v="now">Urgent<small>dans l'heure</small></button><button type="button" data-v="today" aria-pressed="true" id="q-today">Aujourd'hui<small>8 h – 18 h</small></button><button type="button" data-v="later">Plus tard<small>jour et créneau</small></button></div>
+          <div class="pick quand" data-name="quand" role="group" aria-label="Quand"><span class="pl">Quand</span><button type="button" data-v="now">Urgent<small>dans l'heure</small></button><button type="button" data-v="today" aria-pressed="true" id="q-today">Dans la journée<small>avant 18 h</small></button><button type="button" data-v="later">Plus tard<small>jour et créneau</small></button></div>
           <div class="pick two" data-name="veh" role="group" aria-label="Véhicule"><span class="pl">Véhicule</span><button type="button" data-v="scooter" aria-pressed="false">Scooter</button><button type="button" data-v="voiture" aria-pressed="false">Voiture</button></div>
           <div class="later hidden" id="later"><input type="date" id="f-date" aria-label="Jour"><div class="slots" id="slots" role="group" aria-label="Créneau"><button type="button" data-v="07:00" data-l="Avant 8 h">Avant 8 h<small>majoré</small></button><button type="button" data-v="08:00" data-l="8 h – 10 h">8 h – 10 h</button><button type="button" data-v="10:00" data-l="10 h – 12 h" aria-pressed="true">10 h – 12 h</button><button type="button" data-v="12:00" data-l="12 h – 14 h">12 h – 14 h</button><button type="button" data-v="14:00" data-l="14 h – 16 h">14 h – 16 h</button><button type="button" data-v="16:00" data-l="16 h – 18 h">16 h – 18 h</button><button type="button" data-v="19:00" data-l="Après 18 h">Après 18 h<small>majoré</small></button></div></div>
           <label class="tog promo"><input type="checkbox" id="f-ret"><span class="tt"><b>J'ai aussi un colis ou un pli à faire revenir de <span id="ret-to">l'adresse de livraison</span></b><small>Retour vers le départ, dans les 30 min</small></span><em class="badge" id="ret-badge">−50&nbsp;%</em></label></div>
@@ -840,7 +841,7 @@ const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezon
 $('f-date').min = iso(today); $('f-date').value = iso(new Date(today.getTime() + 864e5));
 st.slot = '10:00'; st.slotL = '10 h – 12 h';
 $('slots').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('slots').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); st.slot = b.dataset.v; st.slotL = b.dataset.l; invalidate(); });
-// après 17 h 30, « Aujourd'hui 8 h – 18 h » devient « Demain 8 h – 18 h »
+// après 17 h 30, « Dans la journée / avant 18 h » devient « Demain 8 h – 18 h »
 const lateDay = (() => { const n = new Date(); return n.getHours() * 60 + n.getMinutes() >= 17 * 60 + 30; })();
 const tomorrow = new Date(today.getTime() + 864e5);
 if (lateDay) { $('q-today').innerHTML = 'Demain<small>8 h – 18 h</small>'; $('q-today').dataset.v = 'tomorrow'; st.quand = 'tomorrow'; }
@@ -988,7 +989,7 @@ function setStep(n, quiet) { retTo();
   $('tprog').textContent = 'Étape ' + num + ' sur 7'; $('pbar').style.width = (num / 7 * 100) + '%';
   if (n === 2) {
     const dl = $('f-date').value ? new Date($('f-date').value + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
-    const quand = { now: 'Urgent, dans l’heure', today: 'Aujourd’hui, entre 8 h et 18 h', tomorrow: 'Demain, entre 8 h et 18 h', later: 'Le ' + dl + ', ' + (st.slotL || '') }[st.quand];
+    const quand = { now: 'Urgent, dans l’heure', today: 'Dans la journée, avant 18 h', tomorrow: 'Demain, entre 8 h et 18 h', later: 'Le ' + dl + ', ' + (st.slotL || '') }[st.quand];
     const what = 'Livraison ' + { pli: 'd’un pli', colis: 'd’un colis', volumineux: 'd’un envoi volumineux' }[st.type] + (st.veh ? ', en ' + st.veh : '') + ($('f-ret').checked ? ', avec retour' : '');
     const rows = [['', what, 'rl'], ['Au départ de :', st.from?.label], ['À livrer à :', st.to?.label], ['', quand, 'rl']];
     $('recap').innerHTML = '<p class="rh">Votre demande :</p>' + rows.map(r => '<p' + (r[2] ? ' class="rl"' : '') + '>' + (r[0] ? '<b>' + r[0] + '</b>' : '') + '<span></span></p>').join('');
