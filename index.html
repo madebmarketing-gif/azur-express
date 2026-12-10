@@ -385,6 +385,18 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
  .calc [data-p="a"] label,.calc [data-p="b"] label{font-size:28px;margin:16px 0 8px}
  .sugg{max-height:50vh;z-index:30}
 }
+/* mobile : formulaire centré dans l'écran, avec des marges */
+@media (max-width:760px){
+ .tarif .tcol{display:flex!important;flex-direction:column}
+ .tcol .tback{flex:none}
+ .tpad{flex:1 0 auto;display:flex;flex-direction:column;padding:20px 24px 24px!important}
+ .tpad .calc{margin:auto 0;width:100%;max-width:400px;align-self:center;padding:0!important;gap:14px}
+ .tpad .calc .stick{margin:0!important;padding:12px 0 4px!important;box-shadow:none;position:static}
+ .calc[data-step="3"] .stick,.calc[data-step="2"] .stick{position:sticky!important;bottom:0;padding-bottom:12px!important}
+ .calc [data-p="a"] label,.calc [data-p="b"] label{margin:0 0 10px!important}
+ .chead{margin:0 0 2px!important}
+ .calc .go{border-radius:0}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
