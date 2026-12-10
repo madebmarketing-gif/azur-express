@@ -587,16 +587,6 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
         <ol class="srows etp"><li><span class="num" aria-hidden="true">1</span><div><h3 class="disp">Je calcule mon tarif et je paie</h3><p>Dès que le paiement est fait, la course est confirmée par SMS.</p></div></li><li><span class="num" aria-hidden="true">2</span><div><h3 class="disp">Ma course commence</h3><p>Un SMS m'indique à chaque étape l'avancée de ma course.</p></div></li><li><span class="num" aria-hidden="true">3</span><div><h3 class="disp">C'est livré</h3><p>Un SMS me confirme la livraison. Si j'ai choisi l'option photo ou signature, elle y est jointe.</p></div></li><li><span class="num" aria-hidden="true">4</span><div><h3 class="disp">Je reçois ma facture</h3><p>Par e-mail, le jour même.</p></div></li></ol>
       </div>
 
-      <div class="view" id="v-contact">
-        <h2 class="disp sr">Contact</h2>
-        <ol class="crows">
-          <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><div><span class="k">Téléphone et WhatsApp</span><p class="v tel">[TÉLÉPHONE]</p></div></li>
-          <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><span class="k">E-mail</span><p class="v">[EMAIL]</p></div></li>
-          <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><span class="k">Horaires</span><p class="v">Lun. – ven., 8 h – 18 h</p><p class="s">Réponse sous 15 minutes. Au-delà, le week-end et les jours fériés : tarif majoré.</p></div></li>
-        </ol>
-        <a class="btn wa-link cta" href="#">Écrire sur WhatsApp →</a>
-      </div>
-
       <div class="view" id="v-mentions">
         <h2 class="disp">Mentions légales et CGV</h2>
         <p>Azur Express Delivery, EURL au capital de [CAPITAL] €, siège à Cannes, SIREN [SIREN]. Transporteur inscrit au registre, licence n° [LICENCE]. Directrice de la publication : [NOM]. Hébergeur : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
@@ -663,10 +653,11 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
     <button type="button" data-go="services">Services<span aria-hidden="true">→</span></button>
     <button type="button" data-go="zone">Zone et horaires<span aria-hidden="true">→</span></button>
     <button type="button" data-go="etapes">Comment ça marche<span aria-hidden="true">→</span></button>
-    <button type="button" data-go="contact">Contact<span aria-hidden="true">→</span></button>
     <button type="button" data-go="mentions">Mentions légales et CGV<span aria-hidden="true">→</span></button>
     <p class="mut" style="margin:18px 0 4px;font-size:14px">Téléphone et WhatsApp</p>
     <p style="margin:0;font-weight:700;font-size:18px">[TÉLÉPHONE]</p>
+    <p class="mut" style="margin:12px 0 4px;font-size:14px">E-mail</p>
+    <p style="margin:0;font-weight:700;font-size:18px">[EMAIL]</p>
   </nav>
 </main>
 
@@ -688,7 +679,7 @@ const WA = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent("B
 document.querySelectorAll('.wa-link').forEach(a => { a.href = WA; a.target = '_blank'; a.rel = 'noopener'; });
 
 const app = document.getElementById('app');
-const VIEWS = ['accueil', 'services', 'zone', 'etapes', 'contact', 'mentions'];
+const VIEWS = ['accueil', 'services', 'zone', 'etapes', 'mentions'];
 const menu = document.getElementById('menu'), mbtn = document.getElementById('menubtn');
 const mobile = () => matchMedia('(max-width:760px)').matches;
 
