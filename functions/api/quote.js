@@ -33,5 +33,6 @@ export async function onRequestPost({ request, env }) {
 
   base[1] = 'Prospect'; base[12] = q.ttc; await logRow(env, base);
   const token = await sign(env, { id, idKey, kind, contact: String(b.contact).slice(0, 120), from, to, type: b.type, vehicule: q.vehicule, quand: b.quand, date: b.date || '', heure: b.heure || '', retour: !!b.retour, ...q });
-  return json({ token, kind, zoneFrom: q.zoneFrom, zoneTo: q.zoneTo, vehicule: q.vehicule, ttc: q.ttc, ht: q.ht, aller: q.aller, remise: q.remise, extraKm: q.extraKm, supp: q.supp, maj: q.maj, retour: !!b.retour });
+  const pick = ['zoneFrom', 'zoneTo', 'vehicule', 'base', 'maj', 'majLabel', 'majAmt', 'extraKm', 'supp', 'aller', 'remise', 'retourAmt', 'ht', 'tvaRate', 'tva', 'ttc'];
+  return json({ token, kind, retour: !!b.retour, ...Object.fromEntries(pick.map(k => [k, q[k]])) });
 }
