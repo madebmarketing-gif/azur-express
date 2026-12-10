@@ -430,6 +430,24 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 .calc[data-step="3"] .price{padding:6px 12px}.calc[data-step="3"] #p-est{font-size:12px}.calc[data-step="3"] .price .big{font-size:24px}
 .calc[data-step="3"] .price .pl2{flex:1}
 @media (max-width:760px){.calc .price .big small{font-size:10px}.ticket{font-size:13px}.recap p{font-size:13px}}
+/* consignes, facturation */
+.calc[data-step="4"] .st[data-s="4"],.calc[data-step="5"] .st[data-s="5"]{display:flex}
+.calc[data-step="4"] #send{display:none}
+.calc[data-step="2"] .price{display:none!important}
+.warn{margin:0;padding:10px 12px;background:var(--yel);color:var(--navy);font-size:14px;line-height:1.35;font-weight:600}.warn b{font-weight:800}
+.st[data-s="3"] .cons textarea{min-height:120px}
+.proof{display:flex;flex-direction:column;gap:8px}.proof .pl{font-size:14px;font-weight:700}.optp{font-style:normal;font-size:12.5px;opacity:.7;font-weight:500;margin-left:4px}
+.bigchoice{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;border:1.5px solid #0a0a0a;background:#fff;color:var(--navy);padding:18px 16px;cursor:pointer;font:inherit;gap:2px 10px}
+.bigchoice b{font-size:17px}.bigchoice small{grid-column:1;font-size:13px;opacity:.7}.bigchoice i{grid-row:1/3;grid-column:2;font-style:normal;font-size:22px;color:var(--blue)}
+.bigchoice:hover,.bigchoice:focus-visible{border-color:var(--blue);background:#eaf1fd}
+@media (max-width:760px){.st[data-s="3"] .cons textarea{min-height:140px}.bigchoice{padding:20px 16px}}
+@media (min-width:761px) and (max-height:820px){.st[data-s="3"] .cons textarea{min-height:90px}}
+.proof{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:6px 12px}.proof .ck{font-size:13.5px}
+@media (max-width:760px){.st[data-s="3"] .cons textarea{min-height:96px}.proof{grid-template-columns:1fr 1fr}.proof .pl{grid-column:1/-1}.warn{font-size:13px;padding:8px 10px}}
+@media (min-width:761px) and (max-height:820px){.st[data-s="3"] .cons textarea{min-height:70px}.calc[data-step="3"] .price{display:none!important}}
+.proof{grid-template-columns:1fr 1fr}.proof .pl{grid-column:1/-1}.proof .ck span{line-height:1.25}
+@media (max-width:760px){.calc[data-step="3"] .price{display:none!important}}
+@media (min-width:761px) and (max-height:820px){.st[data-s="3"] .cons textarea{height:84px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -529,16 +547,24 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
           <input type="text" name="website" id="f-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         </div>
         <div class="st" data-s="3">
-          <div class="pick two" data-name="fact" role="group" aria-label="Facture"><span class="pl">Facture</span><button type="button" data-v="moi" aria-pressed="true">À mon nom</button><button type="button" data-v="societe">Société</button></div>
+          <p class="warn"><b>Attention :</b> indiquez bien le nom de la personne à qui remettre le pli.</p>
+          <label class="cons">Consignes pour le coursier<textarea id="f-cons" rows="5" placeholder="Ex. : à remettre à M. Durand, 06 12 34 56 78, code 1234, 3e étage. Au départ : à récupérer à la réception."></textarea></label>
+          <div class="proof"><span class="pl">Preuve de remise</span><label class="ck"><input type="checkbox" id="f-photo"><span>Photo de la remise <em class="optp" id="op-photo"></em></span></label><label class="ck"><input type="checkbox" id="f-sign"><span>Signature du destinataire <em class="optp" id="op-sign"></em></span></label></div>
+          <label class="ck"><input type="checkbox" id="f-cgv"><span>J'accepte les <a href="#mentions" data-go="mentions">CGV</a> et l'exécution immédiate de la course</span></label>
+        </div>
+        <div class="st" data-s="4">
+          <button type="button" class="bigchoice" data-fact="moi"><b>Facture à mon nom</b><small>Particulier</small><i>→</i></button>
+          <button type="button" class="bigchoice" data-fact="societe"><b>Facture au nom d'une société</b><small>Raison sociale, adresse, e-mail</small><i>→</i></button>
+        </div>
+        <div class="st" data-s="5">
           <div class="fblk" id="f-moi">
             <input type="email" id="f-mailf" class="hidden" placeholder="Votre e-mail, pour le suivi et la facture" aria-label="Votre e-mail">
-            <button type="button" class="lnk" id="add-adr">+ Ajouter nom et adresse sur la facture</button>
-            <div class="fblk hidden" id="adr-blk"><input type="text" id="f-nom" placeholder="Nom et prénom" aria-label="Nom et prénom" autocomplete="name"><input type="text" id="f-adr" placeholder="Adresse" aria-label="Adresse" autocomplete="street-address"><label class="ck"><input type="checkbox" id="f-same"><span>Même adresse que le départ</span></label></div>
+            <input type="text" id="f-nom" placeholder="Nom et prénom (facultatif)" aria-label="Nom et prénom" autocomplete="name">
+            <input type="text" id="f-adr" placeholder="Adresse (facultatif)" aria-label="Adresse" autocomplete="street-address">
+            <label class="ck"><input type="checkbox" id="f-same"><span>Même adresse que le départ</span></label>
           </div>
           <div class="fblk hidden" id="f-soc-blk"><input type="text" id="f-soc" placeholder="Raison sociale" aria-label="Raison sociale" autocomplete="organization"><input type="text" id="f-socadr" placeholder="Adresse de la société" aria-label="Adresse de la société"><input type="email" id="f-socmail" placeholder="E-mail de facturation" aria-label="E-mail de facturation"></div>
           <input type="tel" id="f-telc" class="hidden" placeholder="Votre téléphone, pour le coursier" aria-label="Votre téléphone pour le coursier">
-          <label class="cons">Consignes : à qui livrer, codes, étage…<textarea id="f-cons" rows="2" placeholder="Ex. : M. Durand, 06 12 34 56 78, code 1234, 3e étage. Au départ : à la réception."></textarea></label>
-          <label class="ck"><input type="checkbox" id="f-cgv"><span>J'accepte les <a href="#mentions" data-go="mentions">CGV</a> et l'exécution immédiate de la course</span></label>
         </div>
         <div class="stick">
           <div class="price hidden" id="price"><div class="pl2"><span id="p-est">Prix estimé, confirmé avec vos adresses</span><span id="p-det"></span></div><b class="big"><span id="p-ttc"></span><small> TTC</small></b></div>
@@ -618,7 +644,7 @@ render();
 const $ = id => document.getElementById(id);
 const form = $('calc');
 const eur = n => n.toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
-const TITLES = ['Où et quoi', 'Votre prix', 'Facturation et consignes'];
+const TITLES = ['Où et quoi', 'Votre prix', 'Consignes', 'Facturation', 'Vos informations'];
 const MTITLES = { a: 'Départ', b: 'Arrivée', c: 'Quoi et quand ?' };
 const SUBS = ['a', 'b', 'c'];
 const st = { step: 1, sub: 'a', from: null, to: null, type: null, quand: 'today', veh: 'scooter', fact: 'moi', q: null, demo: false };
@@ -630,8 +656,7 @@ form.querySelectorAll('.pick').forEach(g => g.addEventListener('click', e => {
   st[g.dataset.name] = b.dataset.v; g.classList.remove('bad');
   if (g.dataset.name === 'quand') $('later').classList.toggle('hidden', b.dataset.v !== 'later');
   if (g.dataset.name === 'type') { const v = form.querySelector('[data-name=veh]'), big = b.dataset.v === 'volumineux'; v.querySelector('[data-v=scooter]').disabled = big; if (big) { st.veh = 'voiture'; v.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === 'voiture')); } }
-  if (g.dataset.name === 'fact') { $('f-moi').classList.toggle('hidden', b.dataset.v !== 'moi'); $('f-soc-blk').classList.toggle('hidden', b.dataset.v !== 'societe'); }
-  else invalidate();
+  invalidate();
 }));
 const iso = d => d.toISOString().slice(0, 10);
 const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
@@ -643,7 +668,8 @@ const lateDay = (() => { const n = new Date(); return n.getHours() * 60 + n.getM
 const tomorrow = new Date(today.getTime() + 864e5);
 if (lateDay) { $('q-today').innerHTML = 'Demain<small>8 h – 18 h</small>'; $('q-today').dataset.v = 'tomorrow'; st.quand = 'tomorrow'; }
 $('gotc-e').addEventListener('click', () => { invalidate(); $('f-contact').focus(); });
-$('add-adr').addEventListener('click', () => { $('adr-blk').classList.remove('hidden'); $('add-adr').classList.add('hidden'); $('f-nom').focus(); });
+form.querySelectorAll('.bigchoice').forEach(b => b.addEventListener('click', () => { st.fact = b.dataset.fact; $('f-moi').classList.toggle('hidden', st.fact !== 'moi'); $('f-soc-blk').classList.toggle('hidden', st.fact !== 'societe'); setStep(5); }));
+['f-photo', 'f-sign'].forEach(id => $(id).addEventListener('change', () => st.q && showTotal()));
 $('f-same').addEventListener('change', e => { if (e.target.checked && st.from) $('f-adr').value = st.from.label; });
 ['f-ret', 'f-date'].forEach(id => $(id).addEventListener('change', invalidate));
 $('f-ret').addEventListener('change', e => { $('ret-badge').innerHTML = e.target.checked ? '−50&nbsp;% appliqué ✓' : '−50&nbsp;%'; });
@@ -763,17 +789,18 @@ function waHref(extra) {
 }
 function updateBtn() {
   const b = $('send');
-  b.textContent = st.step === 1 ? 'Continuer →' : st.step === 2 ? (st.q ? 'Continuer →' : 'Voir mon prix →') : (st.demo ? 'Payer (désactivé en démo)' : 'Payer ' + eur(st.q?.ttc || 0) + ' →');
+  b.textContent = st.step === 2 ? (st.q ? 'Continuer →' : 'Voir mon prix →') : st.step === 5 ? (st.demo ? 'Payer (désactivé en démo)' : 'Payer ' + eur(total()) + ' →') : 'Continuer →';
   $('prev').classList.toggle('hidden', st.step === 1 && (!mobile() || st.sub === 'a'));
   $('qa').href = waHref(st.q ? ', prix affiché ' + eur(st.q.ttc) : '');
-  $('qa').textContent = st.step === 3 ? 'Une question avant de payer ?' : 'Une question ? WhatsApp';
+  $('qa').textContent = st.step >= 3 ? 'Une question avant de payer ?' : 'Une question ? WhatsApp';
 }
 function setStep(n, quiet) {
   st.step = n; form.dataset.step = n; form.dataset.sub = st.sub;
   const mob = mobile(), num = mob ? (n === 1 ? SUBS.indexOf(st.sub) + 1 : n + 2) : n;
-  $('st-n').textContent = num; $('st-tot').textContent = mob ? 5 : 3; $('st-t').textContent = mob && n === 1 ? MTITLES[st.sub] : TITLES[n - 1];
-  $('ctitle').textContent = mob ? (n === 1 ? MTITLES[st.sub] : TITLES[n - 1]) : 'Votre course';
-  $('tprog').textContent = 'Étape ' + num + ' sur 5'; $('pbar').style.width = (num * 20) + '%';
+  $('st-n').textContent = num; $('st-tot').textContent = mob ? 7 : 5; $('st-t').textContent = mob && n === 1 ? MTITLES[st.sub] : TITLES[n - 1];
+  $('ctitle').textContent = mob ? (n === 1 ? MTITLES[st.sub] : n === 5 ? (st.fact === 'societe' ? 'Votre société' : 'Vos informations') : TITLES[n - 1]) : 'Votre course';
+  if (!mob && n === 5) $('st-t').textContent = st.fact === 'societe' ? 'Votre société' : 'Vos informations';
+  $('tprog').textContent = 'Étape ' + num + ' sur 7'; $('pbar').style.width = (num / 7 * 100) + '%';
   if (n === 2) {
     const quand = { now: 'Urgent, dans l’heure', today: 'Aujourd’hui, 8 h – 18 h', tomorrow: 'Demain, 8 h – 18 h', later: 'Le ' + $('f-date').value.split('-').reverse().join('/') + ', ' + st.slotL }[st.quand];
     const rows = [['Départ', st.from?.label], ['Arrivée', st.to?.label], ['Envoi', { pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' }[st.type] + ', en ' + st.veh + ($('f-ret').checked ? ', avec retour' : '')], ['Quand', quand]];
@@ -781,18 +808,20 @@ function setStep(n, quiet) {
     $('recap').querySelectorAll('span').forEach((s, i) => s.textContent = rows[i][1]);
     $('mod').addEventListener('click', () => { st.sub = 'a'; setStep(1); });
   }
-  if (n === 3) { const k = st.q?.kind; $('f-telc').classList.toggle('hidden', k !== 'email'); $('f-mailf').classList.toggle('hidden', k !== 'fixe'); }
+  if (n === 5) { const k = st.q?.kind; $('f-telc').classList.toggle('hidden', k !== 'email'); $('f-mailf').classList.toggle('hidden', k !== 'fixe' || st.fact !== 'moi'); }
   $('msg').classList.add('hidden'); updateBtn();
   const first = { 1: mob ? { a: 'a-from', b: 'a-to', c: null }[st.sub] : 'a-from', 2: 'f-contact', 3: null }[n]; if (first && !quiet && (!mob || n === 1)) $(first).focus({ preventScroll: true });
   $('tarif').scrollTop = 0;
 }
-function back1() { if (mobile() && st.step === 1 && st.sub !== 'a') { st.sub = SUBS[SUBS.indexOf(st.sub) - 1]; return setStep(1); } if (st.step === 2 && mobile()) st.sub = 'c'; setStep(st.step - 1); }
+function back1() { if (st.step === 5) return setStep(4); if (mobile() && st.step === 1 && st.sub !== 'a') { st.sub = SUBS[SUBS.indexOf(st.sub) - 1]; return setStep(1); } if (st.step === 2 && mobile()) st.sub = 'c'; setStep(st.step - 1); }
 $('prev').addEventListener('click', back1);
 window.formBack = () => { if (mobile() && (st.step > 1 || st.sub !== 'a')) back1(); else back(); };
 function showMsg(html) { $('msg').innerHTML = html; $('msg').classList.remove('hidden'); }
 const waLink = txt => '<a href="' + waHref() + '" target="_blank" rel="noopener">' + txt + '</a>';
 function mark(els) { els.forEach(el => el.classList.add('bad')); if (els[0]) (els[0].focus ? els[0].focus() : null); return !els.length; }
 
+function total() { const q = st.q; if (!q) return 0; const opt = ($('f-photo').checked ? q.optPhoto || 0 : 0) + ($('f-sign').checked ? q.optSign || 0 : 0); return Math.round((q.ht + opt) * (1 + (q.tvaRate || .2)) * 100) / 100; }
+function showTotal() { $('p-ttc').textContent = eur(total()); updateBtn(); }
 function showPrice(q) {
   st.q = q; $('price').classList.remove('hidden');
   $('p-est').textContent = st.demo ? 'Démo : prix indicatif' : (q.extraKm ? 'Prix confirmé avec vos adresses' : 'Prix estimé, confirmé avec vos adresses');
@@ -809,7 +838,8 @@ function showPrice(q) {
   $('gotc-t').textContent = 'Suivi ' + (k === 'mobile' ? 'par SMS' : 'par e-mail') + ' : ' + $('f-contact').value.trim();
   $('gotc').classList.remove('hidden'); $('c-lab').classList.add('hidden'); $('c-hint').classList.add('hidden');
   $('p-det').textContent = '';
-  $('p-ttc').textContent = eur(q.ttc);
+  $('op-photo').textContent = q.optPhoto ? '+ ' + eur(q.optPhoto) + ' HT' : 'incluse'; $('op-sign').textContent = q.optSign ? '+ ' + eur(q.optSign) + ' HT' : 'incluse';
+  $('p-ttc').textContent = eur(total());
   updateBtn();
 }
 // démo (site sans serveur, ex. GitHub Pages) : estimation simple, à remplacer par le calcul serveur une fois sur Cloudflare
@@ -819,7 +849,7 @@ function demoQuote() {
   const car = st.type === 'volumineux' || st.veh === 'voiture', base = Math.round(((car ? 45 : 35) + (car ? 2.27 : 1.55) * Math.max(0, km - 8)) / 5) * 5;
   const maj = st.quand === 'now' || (st.quand === 'later' && (st.slot === '07:00' || st.slot === '19:00')) ? .3 : 0, aller = Math.round(base * (1 + maj)), ret = $('f-ret').checked, remise = ret ? Math.round(aller / 2) : 0, ht = aller + (ret ? aller - remise : 0);
   const ttc = Math.round(ht * 120) / 100;
-  return { kind: kind($('f-contact').value), base, maj, majLabel: st.quand === 'now' ? 'Urgent, dans l’heure' : 'Avant 8 h ou après 18 h', majAmt: aller - base, supp: 0, extraKm: 0, aller, remise, retourAmt: ret ? aller - remise : 0, ht, tvaRate: .2, tva: Math.round((ttc - ht) * 100) / 100, ttc, retour: ret };
+  return { optPhoto: 0, optSign: 0, kind: kind($('f-contact').value), base, maj, majLabel: st.quand === 'now' ? 'Urgent, dans l’heure' : 'Avant 8 h ou après 18 h', majAmt: aller - base, supp: 0, extraKm: 0, aller, remise, retourAmt: ret ? aller - remise : 0, ht, tvaRate: .2, tva: Math.round((ttc - ht) * 100) / 100, ttc, retour: ret };
 }
 
 form.addEventListener('submit', async e => {
@@ -849,18 +879,21 @@ form.addEventListener('submit', async e => {
     showMsg((j.message || j.error || 'Tarif indisponible.') + ' ' + waLink('Écrire sur WhatsApp →'));
     return;
   }
-  // étape 3 : paiement
+  if (st.step === 3) {
+    const bad = []; if ($('f-cons').value.trim().length < 8) bad.push($('f-cons')); if (!$('f-cgv').checked) bad.push($('f-cgv').closest('.ck'));
+    if (mark(bad)) setStep(4); return;
+  }
+  if (st.step === 4) return;
+  // étape 5 : paiement
   const k = st.q.kind, bad = [];
   if (k === 'email' && $('f-telc').value.replace(/\D/g, '').length < 10) bad.push($('f-telc'));
-  if (k === 'fixe' && kind($('f-mailf').value) !== 'email') bad.push($('f-mailf'));
+  if (k === 'fixe' && st.fact === 'moi' && kind($('f-mailf').value) !== 'email') bad.push($('f-mailf'));
   if (st.fact === 'societe') { if ($('f-soc').value.trim().length < 2) bad.push($('f-soc')); if ($('f-socadr').value.trim().length < 5) bad.push($('f-socadr')); if (kind($('f-socmail').value) !== 'email') bad.push($('f-socmail')); }
-  if ($('f-cons').value.trim().length < 8) bad.push($('f-cons'));
-  if (!$('f-cgv').checked) bad.push($('f-cgv').closest('.ck'));
   if (!mark(bad)) return;
   if (st.demo) return showMsg('Mode démo : le paiement s’activera une fois le site installé sur Cloudflare avec Stripe.');
   const btn = $('send'); btn.disabled = true; btn.textContent = 'Redirection vers le paiement…';
   try {
-    const r = await fetch(CONFIG.api + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: st.q.token, fact: st.fact, nom: $('f-nom').value, adresse: $('f-adr').value, email_facture: '', societe: $('f-soc').value, soc_adresse: $('f-socadr').value, soc_email: $('f-socmail').value, tel_coursier: $('f-telc').value, email_suivi: $('f-mailf').value, consignes: $('f-cons').value, cgv: true }) });
+    const r = await fetch(CONFIG.api + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: st.q.token, fact: st.fact, nom: $('f-nom').value, adresse: $('f-adr').value, email_facture: '', societe: $('f-soc').value, soc_adresse: $('f-socadr').value, soc_email: $('f-socmail').value, tel_coursier: $('f-telc').value, email_suivi: st.fact === 'societe' && k === 'fixe' ? $('f-socmail').value : $('f-mailf').value, consignes: $('f-cons').value, photo: $('f-photo').checked, signature: $('f-sign').checked, cgv: true }) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.url) { location.href = j.url; return; }
     showMsg((j.message || j.error || 'Paiement indisponible.') + ' ' + waLink('Écrire sur WhatsApp →'));

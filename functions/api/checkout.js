@@ -25,6 +25,10 @@ export async function onRequestPost({ request, env }) {
   }
   await markStep2(env, d.idKey);
 
+  // options de preuve de livraison (prix lus dans le devis signé, venant du Sheet)
+  const optHT = (b.photo ? +d.optPhoto || 0 : 0) + (b.signature ? +d.optSign || 0 : 0);
+  const totalTTC = Math.round((d.ht + optHT) * (1 + (d.tvaRate || 0.2)) * 100) / 100;
+  const preuve = [b.photo && 'photo', b.signature && 'signature'].filter(Boolean).join(' + ') || 'aucune';
   const email = soc ? txt(b.soc_email) : d.kind === 'email' ? d.contact : d.kind === 'fixe' ? txt(b.email_suivi) : txt(b.email_facture);
   const phone = d.kind === 'email' ? txt(b.tel_coursier, 30) : d.contact;
   const factNom = soc ? txt(b.societe, 100) : txt(b.nom, 100);
@@ -34,12 +38,12 @@ export async function onRequestPost({ request, env }) {
     demande: d.id, depart: txt(d.from.label, 300), arrivee: txt(d.to.label, 300), quand: d.quand === 'later' ? d.date + ' ' + d.heure : d.quand === 'now' ? 'urgent, dans l\'heure' : 'aujourd\'hui',
     type: d.type, retour: d.retour ? 'oui' : 'non', telephone: phone, suivi: d.kind === 'mobile' ? 'SMS' : 'e-mail', consignes: txt(b.consignes, 480),
     facture: soc ? 'société' : 'particulier', facture_nom: factNom, facture_adresse: factAdr,
-    prix_ht: String(d.ht), prix_ttc: String(d.ttc), supplement_km: String(d.extraKm || 0), cgv_et_execution_immediate: 'acceptées', cle: d.idKey
+    preuve_livraison: preuve, prix_ht: String(d.ht + optHT), prix_ttc: String(totalTTC), supplement_km: String(d.extraKm || 0), cgv_et_execution_immediate: 'acceptées', cle: d.idKey
   };
   const origin = new URL(request.url).origin;
   const f = new URLSearchParams({
     mode: 'payment', locale: 'fr', success_url: origin + '/merci.html?s={CHECKOUT_SESSION_ID}', cancel_url: origin + '/#tarif-accueil',
-    'line_items[0][quantity]': '1', 'line_items[0][price_data][currency]': 'eur', 'line_items[0][price_data][unit_amount]': String(Math.round(d.ttc * 100)),
+    'line_items[0][quantity]': '1', 'line_items[0][price_data][currency]': 'eur', 'line_items[0][price_data][unit_amount]': String(Math.round(totalTTC * 100)),
     'line_items[0][price_data][product_data][name]': 'Course Azur Express Delivery', 'line_items[0][price_data][product_data][description]': label,
     'payment_intent_data[capture_method]': 'manual', 'payment_intent_data[description]': 'Course ' + meta.quand + ' · ' + label, client_reference_id: d.id
   });
@@ -50,6 +54,6 @@ export async function onRequestPost({ request, env }) {
   const r = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' }, body: f });
   const s = await r.json().catch(() => ({}));
   if (!r.ok || !s.url) return json({ error: 'Le paiement n’a pas pu être créé. Réessayez ou écrivez-nous.' }, 502);
-  await updateRow(env, d.id, { B: 'Paiement lancé', D: factNom + (factAdr ? ' · ' + factAdr : ''), E: phone, F: email, G: soc ? 'Professionnel' : 'Particulier', T: meta.consignes, V: s.id });
+  await updateRow(env, d.id, { B: 'Paiement lancé', D: factNom + (factAdr ? ' · ' + factAdr : ''), E: phone, F: email, G: soc ? 'Professionnel' : 'Particulier', M: totalTTC, T: meta.consignes + ' · preuve : ' + preuve, V: s.id });
   return json({ url: s.url });
 }
