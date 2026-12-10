@@ -355,8 +355,6 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 @media (max-width:760px){.pick.two{grid-template-columns:70px repeat(2,minmax(0,1fr))}}
 /* mobile : clavier ouvert, la barre du bas se retire pour laisser voir les champs et les suggestions */
 @media (max-width:760px){
- .calc:has(.adr input:focus) .stick{display:none}
- .calc:has(.adr input:focus){padding-bottom:60vh}
  .sugg{max-height:46vh}
 }
 /* mobile : une question par écran pour l'étape 1 */
@@ -370,6 +368,23 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 }
 .pick button:disabled{opacity:.35;cursor:not-allowed}
 @media (min-width:761px) and (max-height:820px){.tog small{display:none}.opts{gap:9px}.adr label{font-size:13px}}
+/* mobile : barre du haut épurée, une question par écran */
+.tprog,.pbar{display:none}
+.sugg li.none{cursor:default;color:#55607a;font-size:14px;background:#f6f8fc}
+@media (max-width:760px){
+ .tcol .tback{position:relative;justify-content:space-between;min-height:48px;padding:0 16px}
+ .tcol .tback .back{font-size:15px}
+ .tprog{display:block;color:var(--mut);font-size:13px;font-weight:600}
+ .pbar{display:block;position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15)}.pbar b{display:block;height:100%;width:20%;background:var(--yel);transition:width .3s}
+ .calc .steps,.calc .prev{display:none!important}
+ .chead{margin-top:8px}.chead h2{font:400 28px/1.05 Anton,Impact,sans-serif!important}
+ .calc[data-step="1"][data-sub="a"] .chead,.calc[data-step="1"][data-sub="b"] .chead{display:none}
+ .calc[data-step="1"] .stick{position:static;box-shadow:none;margin-top:4px}
+ .calc:has(.adr input:focus) .stick{display:flex!important}
+ .calc:has(.adr input:focus){padding-bottom:0!important}
+ .calc [data-p="a"] label,.calc [data-p="b"] label{font-size:28px;margin:16px 0 8px}
+ .sugg{max-height:50vh;z-index:30}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -447,13 +462,13 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
   </section>
 
   <aside class="tcol" id="tarif" aria-label="Calculateur de tarif">
-    <div class="tback"><button class="back" type="button" id="tback" style="margin:0">← Retour</button></div>
+    <div class="tback"><button class="back" type="button" id="tback" style="margin:0">← Retour</button><span class="tprog" id="tprog"></span><i class="pbar"><b id="pbar"></b></i></div>
     <div class="tpad">
       <form class="calc" id="calc" novalidate data-step="1">
-        <div class="chead"><h2>Votre course</h2><p class="steps"><b id="st-n">1</b>/<span id="st-tot">3</span> · <span id="st-t">Où et quoi</span></p></div>
+        <div class="chead"><h2 id="ctitle">Votre course</h2><p class="steps"><b id="st-n">1</b>/<span id="st-tot">3</span> · <span id="st-t">Où et quoi</span></p></div>
         <div class="st" data-s="1">
-          <div class="adr" data-p="a"><label for="a-from">Adresse de départ</label><input id="a-from" type="text" autocomplete="off" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="s-from"><ul class="sugg" id="s-from" role="listbox"></ul></div>
-          <div class="adr" data-p="b"><label for="a-to">Adresse d'arrivée</label><input id="a-to" type="text" autocomplete="off" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="s-to"><ul class="sugg" id="s-to" role="listbox"></ul></div>
+          <div class="adr" data-p="a"><label for="a-from">Où récupère-t-on l’envoi ?</label><input id="a-from" type="text" autocomplete="off" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="s-from"><ul class="sugg" id="s-from" role="listbox"></ul></div>
+          <div class="adr" data-p="b"><label for="a-to">Où le livre-t-on ?</label><input id="a-to" type="text" autocomplete="off" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="s-to"><ul class="sugg" id="s-to" role="listbox"></ul></div>
           <div class="opts" data-p="c"><div class="pick" data-name="type" role="group" aria-label="Quoi"><span class="pl">Quoi</span><button type="button" data-v="pli">Pli</button><button type="button" data-v="colis">Colis</button><button type="button" data-v="volumineux">Volumineux</button></div>
           <div class="pick" data-name="quand" role="group" aria-label="Quand"><span class="pl">Quand</span><button type="button" data-v="now">Maintenant</button><button type="button" data-v="today" aria-pressed="true">Aujourd'hui</button><button type="button" data-v="later">Plus tard</button></div>
           <div class="pick two" data-name="veh" role="group" aria-label="Véhicule"><span class="pl">Véhicule</span><button type="button" data-v="scooter" aria-pressed="true">Scooter</button><button type="button" data-v="voiture">Voiture</button></div>
@@ -544,7 +559,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-tarif]')) { e.preventDefault(); openTarif(); }
 });
 mbtn.addEventListener('click', () => setMenu(!menu.classList.contains('on')));
-document.getElementById('tback').addEventListener('click', back);
+document.getElementById('tback').addEventListener('click', () => (window.formBack ? window.formBack() : back()));
 addEventListener('hashchange', render);
 addEventListener('resize', render);
 render();
@@ -554,7 +569,7 @@ const $ = id => document.getElementById(id);
 const form = $('calc');
 const eur = n => n.toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
 const TITLES = ['Où et quoi', 'Votre prix', 'Réception et paiement'];
-const MTITLES = { a: 'Départ', b: 'Arrivée', c: 'Quoi et quand' };
+const MTITLES = { a: 'Départ', b: 'Arrivée', c: 'Quoi et quand ?' };
 const SUBS = ['a', 'b', 'c'];
 const st = { step: 1, sub: 'a', from: null, to: null, type: null, quand: 'today', veh: 'scooter', recv: 'moi', q: null, demo: false };
 
@@ -579,10 +594,39 @@ form.addEventListener('input', e => e.target.classList?.remove('bad'));
 form.addEventListener('change', e => e.target.closest?.('.ck')?.classList.remove('bad'));
 
 // --- saisie d'adresses : Google si une clé est fournie, sinon Base Adresse Nationale (+ Monaco) ---
-const MONACO = [{ label: 'Monaco (Principauté)', city: 'Monaco', postcode: '98000', lat: 43.7384, lng: 7.4246 }];
+// lieux connus, trouvés par leur nom en attendant la clé Google (coordonnées approximatives)
+const PLACES = [
+  ['carlton', 'Carlton, 58 boulevard de la Croisette, Cannes', 'Cannes', '06400', 43.5513, 7.0283],
+  ['martinez', 'Hôtel Martinez, 73 boulevard de la Croisette, Cannes', 'Cannes', '06400', 43.5490, 7.0306],
+  ['majestic', 'Majestic Barrière, 10 boulevard de la Croisette, Cannes', 'Cannes', '06400', 43.5512, 7.0193],
+  ['palais des festivals', 'Palais des Festivals, Cannes', 'Cannes', '06400', 43.5509, 7.0174],
+  ['port canto', 'Port Pierre Canto, Cannes', 'Cannes', '06400', 43.5466, 7.0375],
+  ['vieux port cannes', 'Vieux-Port de Cannes, quai Saint-Pierre', 'Cannes', '06400', 43.5507, 7.0118],
+  ['gare de cannes', 'Gare de Cannes, rue Jean-Jaurès', 'Cannes', '06400', 43.5534, 7.0196],
+  ['aeroport cannes mandelieu', 'Aéroport Cannes-Mandelieu', 'Cannes', '06150', 43.5470, 6.9535],
+  ['port vauban', 'Port Vauban, Antibes', 'Antibes', '06600', 43.5866, 7.1278],
+  ['eden roc', 'Hôtel du Cap-Eden-Roc, Antibes', 'Antibes', '06160', 43.5435, 7.1214],
+  ['port gallice', 'Port Gallice, Juan-les-Pins', 'Antibes', '06160', 43.5640, 7.1140],
+  ['sophia antipolis', 'Sophia Antipolis, Valbonne', 'Valbonne', '06560', 43.6163, 7.0553],
+  ['gare de grasse', 'Gare de Grasse', 'Grasse', '06130', 43.6510, 6.9260],
+  ['aeroport nice', 'Aéroport Nice Côte d\u2019Azur', 'Nice', '06200', 43.6584, 7.2159],
+  ['negresco', 'Hôtel Negresco, promenade des Anglais, Nice', 'Nice', '06000', 43.6947, 7.2580],
+  ['gare de nice', 'Gare de Nice-Ville', 'Nice', '06000', 43.7046, 7.2619],
+  ['port de nice', 'Port Lympia, Nice', 'Nice', '06300', 43.6955, 7.2847],
+  ['hotel de paris', 'Hôtel de Paris, Monte-Carlo', 'Monaco', '98000', 43.7393, 7.4268],
+  ['casino monte carlo', 'Casino de Monte-Carlo', 'Monaco', '98000', 43.7397, 7.4277],
+  ['port hercule', 'Port Hercule, Monaco', 'Monaco', '98000', 43.7350, 7.4250],
+  ['monaco', 'Monaco (Principauté)', 'Monaco', '98000', 43.7384, 7.4246],
+  ['port de saint tropez', 'Port de Saint-Tropez', 'Saint-Tropez', '83990', 43.2727, 6.6375],
+  ['byblos', 'Hôtel Byblos, Saint-Tropez', 'Saint-Tropez', '83990', 43.2716, 6.6403],
+  ['port de frejus', 'Port de Fréjus', 'Fréjus', '83600', 43.4210, 6.7590],
+  ['santa lucia', 'Port Santa Lucia, Saint-Raphaël', 'Saint-Raphaël', '83700', 43.4180, 6.7890],
+  ['gare de saint raphael', 'Gare de Saint-Raphaël-Valescure', 'Saint-Raphaël', '83700', 43.4232, 6.7683]
+].map(([k, label, city, postcode, lat, lng]) => ({ k, label, city, postcode, lat, lng }));
+const flat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 async function suggest(q) {
   const out = [];
-  if (/^mona|^monte|principaut/i.test(q.trim())) out.push(...MONACO);
+  const fq = flat(q); if (fq.length >= 3) out.push(...PLACES.filter(p => p.k.split(' ').every(w => fq.includes(w.slice(0, Math.max(3, Math.min(w.length, fq.length))))) || p.k.startsWith(fq)).slice(0, 3));
   if (CONFIG.googleKey) {
     try {
       const r = await fetch('https://places.googleapis.com/v1/places:autocomplete', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': CONFIG.googleKey }, body: JSON.stringify({ input: q, languageCode: 'fr', includedRegionCodes: ['fr', 'mc'], locationBias: { circle: { center: { latitude: 43.6, longitude: 7.05 }, radius: 50000 } } }) });
@@ -604,6 +648,13 @@ async function resolve(p) {
   const j = await r.json(), c = t => (j.addressComponents || []).find(x => x.types.includes(t))?.longText || '';
   return { label: p.label, city: c('locality') || c('administrative_area_level_2'), postcode: c('postal_code'), lat: j.location?.latitude, lng: j.location?.longitude };
 }
+async function autoPick(key, inputId) {
+  if (st[key]) return true;
+  const v = $(inputId).value.trim(); if (v.length < 4) return false;
+  const r = (await suggest(v))[0]; if (!r) return false;
+  try { st[key] = await resolve(r); $(inputId).value = r.label; } catch { return false; }
+  return !!st[key]?.city;
+}
 function addressField(inputId, listId, key) {
   const inp = $(inputId), ul = $(listId); let t = 0, items = [], sel = -1;
   const close = () => { ul.innerHTML = ''; inp.setAttribute('aria-expanded', 'false'); sel = -1; };
@@ -618,7 +669,8 @@ function addressField(inputId, listId, key) {
     const q = inp.value.trim(); if (q.length < 3) return close();
     t = setTimeout(async () => {
       items = await suggest(q); ul.innerHTML = '';
-      items.forEach((p, i) => { const li = document.createElement('li'); li.role = 'option'; li.textContent = p.label; li.addEventListener('mousedown', e => { e.preventDefault(); choose(i); }); ul.appendChild(li); });
+      items.forEach((p, i) => { const li = document.createElement('li'); li.role = 'option'; li.textContent = p.label; li.addEventListener('mousedown', e => e.preventDefault()); li.addEventListener('click', () => choose(i)); ul.appendChild(li); });
+      if (!items.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = 'Adresse introuvable : essayez le numéro et la rue, par exemple « 58 boulevard de la Croisette Cannes ».'; ul.appendChild(li); }
       inp.setAttribute('aria-expanded', items.length > 0);
     }, 220);
   });
@@ -628,8 +680,7 @@ function addressField(inputId, listId, key) {
     if (e.key === 'Enter') { e.preventDefault(); choose(sel < 0 ? 0 : sel); }
     if (e.key === 'Escape') close();
   });
-  inp.addEventListener('blur', () => setTimeout(close, 150));
-  inp.addEventListener('focus', () => { if (mobile()) setTimeout(() => { const t = $('tarif'); t.scrollTo({ top: t.scrollTop + inp.closest('.adr').getBoundingClientRect().top - t.getBoundingClientRect().top - 8, behavior: 'smooth' }); }, 250); });
+  inp.addEventListener('blur', () => setTimeout(close, 300));
 }
 addressField('a-from', 's-from', 'from'); addressField('a-to', 's-to', 'to');
 
@@ -663,6 +714,8 @@ function setStep(n, quiet) {
   st.step = n; form.dataset.step = n; form.dataset.sub = st.sub;
   const mob = mobile(), num = mob ? (n === 1 ? SUBS.indexOf(st.sub) + 1 : n + 2) : n;
   $('st-n').textContent = num; $('st-tot').textContent = mob ? 5 : 3; $('st-t').textContent = mob && n === 1 ? MTITLES[st.sub] : TITLES[n - 1];
+  $('ctitle').textContent = mob ? (n === 1 ? MTITLES[st.sub] : TITLES[n - 1]) : 'Votre course';
+  $('tprog').textContent = 'Étape ' + num + ' sur 5'; $('pbar').style.width = (num * 20) + '%';
   if (n === 2) $('recap').textContent = [st.from?.label, '→', st.to?.label].join(' ') + ' · ' + { pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' }[st.type] + ' en ' + st.veh + ' · ' + { now: 'Maintenant', today: 'Aujourd’hui', later: 'Le ' + $('f-date').value.split('-').reverse().join('/') + ' à ' + $('f-heure').value }[st.quand] + ($('f-ret').checked ? ' · avec retour' : '');
   if (n === 3) { const k = st.q?.kind; $('f-telc').classList.toggle('hidden', k !== 'email'); $('f-mailf').classList.toggle('hidden', k !== 'fixe'); }
   $('msg').classList.add('hidden'); updateBtn();
@@ -671,6 +724,7 @@ function setStep(n, quiet) {
 }
 function back1() { if (mobile() && st.step === 1 && st.sub !== 'a') { st.sub = SUBS[SUBS.indexOf(st.sub) - 1]; return setStep(1); } if (st.step === 2 && mobile()) st.sub = 'c'; setStep(st.step - 1); }
 $('prev').addEventListener('click', back1);
+window.formBack = () => { if (mobile() && (st.step > 1 || st.sub !== 'a')) back1(); else back(); };
 function showMsg(html) { $('msg').innerHTML = html; $('msg').classList.remove('hidden'); }
 const waLink = txt => '<a href="' + waHref() + '" target="_blank" rel="noopener">' + txt + '</a>';
 function mark(els) { els.forEach(el => el.classList.add('bad')); if (els[0]) (els[0].focus ? els[0].focus() : null); return !els.length; }
@@ -700,8 +754,9 @@ form.addEventListener('submit', async e => {
   e.preventDefault();
   if (st.step === 1) {
     const bad = [], mob = mobile();
-    if (mob && st.sub === 'a') { if (!st.from) return mark([$('a-from')]); st.sub = 'b'; return setStep(1); }
-    if (mob && st.sub === 'b') { if (!st.to) return mark([$('a-to')]); st.sub = 'c'; return setStep(1); }
+    if (mob && st.sub === 'a') { if (!(await autoPick('from', 'a-from'))) return mark([$('a-from')]); st.sub = 'b'; return setStep(1); }
+    if (mob && st.sub === 'b') { if (!(await autoPick('to', 'a-to'))) return mark([$('a-to')]); st.sub = 'c'; return setStep(1); }
+    if (!mob) { await autoPick('from', 'a-from'); await autoPick('to', 'a-to'); }
     if (!st.from) bad.push($('a-from')); if (!st.to) bad.push($('a-to'));
     if (!st.type) bad.push(form.querySelector('[data-name=type]'));
     if (st.quand === 'later' && (!$('f-date').value || !$('f-heure').value)) bad.push($('f-date'));
