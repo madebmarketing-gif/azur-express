@@ -36,7 +36,7 @@ export async function onRequestPost({ request, env }) {
   const meta = {
     demande: d.id, depart: txt(d.from.label, 300), arrivee: txt(d.to.label, 300), quand: d.quand === 'later' ? d.date + ' ' + d.heure : d.quand === 'now' ? 'urgent, dans l\'heure' : 'aujourd\'hui',
     type: d.type, retour: d.retour ? 'oui' : 'non', telephone: phone, suivi: d.kind === 'mobile' ? 'SMS' : 'e-mail', consignes: txt(b.consignes, 480) || 'Aucune consigne',
-    facture: soc ? 'société' : 'particulier', facture_nom: factNom, facture_adresse: factAdr,
+    facture: soc ? 'société' : b.fact === 'aucune' ? 'aucune' : 'particulier', facture_nom: factNom, facture_adresse: factAdr,
     preuve_livraison: preuve, prix_ht: String(d.ht + optHT), prix_ttc: String(totalTTC), supplement_km: String(d.extraKm || 0), cgv_et_execution_immediate: 'acceptées', cle: d.idKey
   };
   const origin = new URL(request.url).origin;

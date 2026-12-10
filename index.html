@@ -551,6 +551,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 .ticket .tva{padding-top:0}.ticket .tva span{font-size:12px}.ticket .tva b{font-weight:600}
 .ticket .tot{border-top:1px solid #c8d3e3;margin-top:4px;padding-top:6px}.ticket .tot span{font-size:15px;color:var(--blue)}
 @media (min-width:761px) and (max-height:820px){.calc[data-step="2"] .st{gap:6px}.calc[data-step="2"] .stick{padding-top:6px!important;gap:4px}.recap p{padding:3px 2px!important;font-size:13px}.recap p b{font-size:10px}.calc[data-step="2"] .chead{margin-bottom:0}}
+#f-moi.nofact #f-nom,#f-moi.nofact #f-adr,#f-moi.nofact .ck{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -654,12 +655,13 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
           <input type="text" name="website" id="f-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         </div>
         <div class="st" data-s="3">
-          <p class="warn"><b>Attention :</b> indiquez bien le nom de la personne à qui remettre le pli ou chez qui le récupérer, ses numéros de téléphone, et toute précision utile pour le coursier.</p>
+          <p class="warn">Merci de bien vouloir indiquer les noms des personnes et leurs coordonnées téléphoniques chez qui déposer ou récupérer les livraisons. Merci également de préciser toute information utile pour votre coursier.</p>
           <label class="cons"><textarea id="f-cons" rows="4" aria-label="Consignes pour le coursier" placeholder="Ex. : à remettre à M. Durand, 06 12 34 56 78, code 1234, 3e étage. Au départ : à récupérer à la réception."></textarea></label>
           <div class="proof"><span class="pl">Souhaitez-vous une preuve de livraison ?</span><label class="ck"><input type="checkbox" id="f-photo"><span>Photo à la livraison <em class="optp" id="op-photo"></em></span></label><label class="ck"><input type="checkbox" id="f-sign"><span>Signature du destinataire <em class="optp" id="op-sign"></em></span></label></div>
           <label class="ck"><input type="checkbox" id="f-cgv"><span>J'accepte les <a href="#mentions" data-go="mentions">CGV</a> et l'exécution immédiate de la course</span></label>
         </div>
         <div class="st" data-s="4">
+          <button type="button" class="bigchoice" data-fact="aucune"><b>Pas besoin de facture</b><small>Je paie et c'est tout</small><i>→</i></button>
           <button type="button" class="bigchoice" data-fact="moi"><b>Facture à mon nom</b><small>Particulier</small><i>→</i></button>
           <button type="button" class="bigchoice" data-fact="societe"><b>Facture au nom d'une société</b><small>Raison sociale, adresse, e-mail</small><i>→</i></button>
         </div>
@@ -787,7 +789,7 @@ const lateDay = (() => { const n = new Date(); return n.getHours() * 60 + n.getM
 const tomorrow = new Date(today.getTime() + 864e5);
 if (lateDay) { $('q-today').innerHTML = 'Demain<small>8 h – 18 h</small>'; $('q-today').dataset.v = 'tomorrow'; st.quand = 'tomorrow'; }
 $('gotc-e').addEventListener('click', () => { invalidate(); $('f-contact').focus(); });
-form.querySelectorAll('.bigchoice').forEach(b => b.addEventListener('click', () => { st.fact = b.dataset.fact; $('f-moi').classList.toggle('hidden', st.fact !== 'moi'); $('f-soc-blk').classList.toggle('hidden', st.fact !== 'societe'); setStep(5); }));
+form.querySelectorAll('.bigchoice').forEach(b => b.addEventListener('click', () => { st.fact = b.dataset.fact; $('f-moi').classList.toggle('hidden', st.fact === 'societe'); $('f-moi').classList.toggle('nofact', st.fact === 'aucune'); $('f-soc-blk').classList.toggle('hidden', st.fact !== 'societe'); setStep(5); if (st.fact === 'aucune' && st.q?.kind === 'mobile') form.requestSubmit(); }));
 ['f-photo', 'f-sign'].forEach(id => $(id).addEventListener('change', () => st.q && showTotal()));
 $('f-same').addEventListener('change', e => { if (e.target.checked && st.from) $('f-adr').value = st.from.label; });
 ['f-ret', 'f-date'].forEach(id => $(id).addEventListener('change', invalidate));
@@ -933,7 +935,7 @@ function setStep(n, quiet) { retTo();
     $('recap').querySelectorAll('span').forEach((s, i) => s.textContent = rows[i][1]);
     $('mod').addEventListener('click', () => { st.sub = 'a'; setStep(1); });
   }
-  if (n === 5) { const k = st.q?.kind; $('f-telc').classList.toggle('hidden', k !== 'email'); $('f-mailf').classList.toggle('hidden', k !== 'fixe' || st.fact !== 'moi'); }
+  if (n === 5) { const k = st.q?.kind; $('f-telc').classList.toggle('hidden', k !== 'email'); $('f-mailf').classList.toggle('hidden', k !== 'fixe' || st.fact === 'societe'); }
   $('msg').classList.add('hidden'); updateBtn();
   const first = { 1: mob ? { a: 'a-from', b: 'a-to', c: null }[st.sub] : 'a-from', 2: 'f-contact', 3: null }[n]; if (first && !quiet && (!mob || n === 1)) $(first).focus({ preventScroll: true });
   $('tarif').scrollTop = 0;
@@ -1013,7 +1015,7 @@ form.addEventListener('submit', async e => {
   // étape 5 : paiement
   const k = st.q.kind, bad = [];
   if (k === 'email' && $('f-telc').value.replace(/\D/g, '').length < 10) bad.push($('f-telc'));
-  if (k === 'fixe' && st.fact === 'moi' && kind($('f-mailf').value) !== 'email') bad.push($('f-mailf'));
+  if (k === 'fixe' && st.fact !== 'societe' && kind($('f-mailf').value) !== 'email') bad.push($('f-mailf'));
   if (st.fact === 'societe') { if ($('f-soc').value.trim().length < 2) bad.push($('f-soc')); if ($('f-socadr').value.trim().length < 5) bad.push($('f-socadr')); if (kind($('f-socmail').value) !== 'email') bad.push($('f-socmail')); }
   if (!mark(bad)) return;
   if (st.demo) return showMsg('Mode démo : le paiement s’activera une fois le site installé sur Cloudflare avec Stripe.');
