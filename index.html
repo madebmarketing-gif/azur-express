@@ -448,6 +448,10 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 .proof{grid-template-columns:1fr 1fr}.proof .pl{grid-column:1/-1}.proof .ck span{line-height:1.25}
 @media (max-width:760px){.calc[data-step="3"] .price{display:none!important}.st[data-s="3"] .cons textarea{min-height:0;height:88px}}
 @media (min-width:761px) and (max-height:820px){.st[data-s="3"] .cons textarea{height:84px}}
+.modal{position:fixed;inset:0;z-index:200;background:rgba(6,29,69,.72);display:flex;align-items:center;justify-content:center;padding:20px}.modal[hidden]{display:none}
+.mbox{background:#fff;color:var(--navy);max-width:400px;width:100%;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.35)}.mbox p{margin:0 0 6px;font-size:15px;line-height:1.45}.mbox b{font-size:18px}
+.mok,.mno{font:700 16px Inter,sans-serif;padding:14px;border:0;cursor:pointer}.mok{background:var(--blue);color:#fff}.mno{background:none;color:var(--blue);text-decoration:underline}
+@media (max-width:760px){.modal{align-items:flex-end;padding:0}.mbox{max-width:none;padding:24px 20px calc(20px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -594,6 +598,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 </footer>
 </div>
 
+<div class="modal" id="nocons" hidden role="dialog" aria-modal="true" aria-labelledby="nc-t"><div class="mbox"><p id="nc-t"><b>Aucune consigne pour le coursier ?</b><br>Le nom et le téléphone de la personne sur place l’aident à livrer sans attente.</p><button type="button" class="mok" id="nc-ok">Oui, continuer</button><button type="button" class="mno" id="nc-no">Ajouter une consigne</button></div></div>
 <script>
 {
 const CONFIG = {
@@ -674,7 +679,11 @@ $('f-same').addEventListener('change', e => { if (e.target.checked && st.from) $
 ['f-ret', 'f-date'].forEach(id => $(id).addEventListener('change', invalidate));
 $('f-ret').addEventListener('change', e => { $('ret-badge').innerHTML = e.target.checked ? '−50&nbsp;% appliqué ✓' : '−50&nbsp;%'; });
 $('f-contact').addEventListener('input', () => { invalidate(); hint(); });
-form.addEventListener('input', e => { e.target.classList?.remove('bad'); if (e.target.id === 'f-cons') st.noCons = false; });
+form.addEventListener('input', e => e.target.classList?.remove('bad'));
+$('nc-ok').addEventListener('click', () => { $('nocons').hidden = true; $('msg').classList.add('hidden'); setStep(4); });
+$('nc-no').addEventListener('click', () => { $('nocons').hidden = true; $('f-cons').focus(); });
+$('nocons').addEventListener('click', e => { if (e.target.id === 'nocons') $('nocons').hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('nocons').hidden) $('nocons').hidden = true; });
 form.addEventListener('change', e => { if (e.target.id === 'f-cgv' && e.target.checked) { e.target.closest('.ck').classList.remove('bad'); $('msg').classList.add('hidden'); } });
 form.addEventListener('change', e => e.target.closest?.('.ck')?.classList.remove('bad'));
 
@@ -882,7 +891,7 @@ form.addEventListener('submit', async e => {
   }
   if (st.step === 3) {
     if (!$('f-cgv').checked) { mark([$('f-cgv').closest('.ck')]); $('f-cgv').closest('.ck').scrollIntoView({ block: 'center', behavior: 'smooth' }); return showMsg('Cochez l’acceptation des CGV pour continuer.'); }
-    if (!$('f-cons').value.trim() && !st.noCons) { st.noCons = true; $('f-cons').classList.add('bad'); $('f-cons').scrollIntoView({ block: 'center', behavior: 'smooth' }); return showMsg('Êtes-vous sûr de n’avoir aucune consigne pour le coursier ? Si oui, appuyez de nouveau sur « Continuer ».'); }
+    if (!$('f-cons').value.trim()) { $('nocons').hidden = false; $('nc-ok').focus(); return; }
     $('msg').classList.add('hidden'); setStep(4); return;
   }
   if (st.step === 4) return;
