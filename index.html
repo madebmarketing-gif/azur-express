@@ -502,7 +502,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 @media (max-width:760px){.tog.promo .tt b{font-size:13.5px}}
 @media (min-width:761px){
  .home .hleft h1.disp,.home .hleft .lead{display:none}
- .home .dsub{display:block;margin:0 0 clamp(14px,3vh,28px);font-size:16px;font-weight:600;color:var(--mut)}
+ .home .dsub{display:block;margin:0 0 clamp(14px,3vh,28px);font-size:14px;font-weight:600;color:var(--mut)}
  .home .dlead{display:block;margin:0 0 clamp(16px,3.4vh,32px);font:400 clamp(28px,2.6vw,40px)/1.08 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase}
 }
 @media (min-width:761px) and (max-height:820px){
@@ -562,7 +562,12 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 @media (max-width:760px){.calc[data-step="2"] .st{gap:5px!important}.calc[data-step="2"] .chead{margin-bottom:0!important}.calc[data-step="2"] .chead h2{font-size:22px!important}}
 @media (min-width:761px) and (max-height:820px){.calc[data-step="2"] .chead{display:none}.calc[data-step="2"] .st{gap:5px!important}}
 .warn{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-@media (max-width:760px){.home .hleft{padding-top:30px!important}.home .tpad{padding-top:26px!important}.home .hserv{padding-top:26px!important}}
+@media (max-width:760px){.home .hleft{padding-top:22px!important}.home .tpad{padding-top:18px!important}.home .hserv{padding-top:18px!important}}
+.hook{margin:10px 0 6px;font-size:17px;font-weight:700;color:var(--yel)}
+@media (max-width:760px){.home .dsub{display:block;margin:0;font-size:13px;font-weight:600;color:var(--mut)}.dkl{display:none}.home .hook{font-size:15px;margin:8px 0 4px}}
+@media (min-width:761px) and (max-height:700px){.home .hleft{padding-top:4px!important;padding-bottom:4px!important}.home .hook{margin:4px 0 2px;font-size:15px}.home .dsub{margin-bottom:6px}.home .hh{margin-bottom:6px}}
+@media (max-width:760px){.home .hserv{padding-bottom:6px!important}.home .spics .sic{width:38px;height:38px}.home .spics li{gap:4px}.home .tpad{padding-bottom:0!important}}
+@media (min-width:761px){.home .dlead{margin-bottom:0!important}.home .dsub{margin-bottom:clamp(10px,2.4vh,24px)!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -585,8 +590,9 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 
       <div class="view" id="v-accueil">
         <div class="hleft">
-          <h1 class="dlead" id="dlead"><span>Coursier en scooter et en voiture</span><span>sur les Alpes-Maritimes, le Var et Monaco</span></h1>
-          <p class="dsub">Pour particuliers et professionnels</p>
+          <h1 class="dlead" id="dlead"><span>Votre partenaire livraison,</span><span>au quotidien</span></h1>
+          <p class="hook">Un prix en quelques clics, un coursier en moins d'1 h.</p>
+          <p class="dsub">Coursier en scooter et en voiture · Alpes-Maritimes, Var, Monaco<span class="dkl"> · Pour particuliers et professionnels</span></p>
           <div class="hsteps"><p class="hh">Comment ça marche</p>
             <ol>
               <li><span class="num">1</span><div><b>Je calcule mon tarif et je paie</b><small>Dès que le paiement est fait, la course est confirmée par SMS.</small></div></li>
@@ -763,7 +769,7 @@ document.getElementById('tback').addEventListener('click', () => (window.formBac
   const ul = document.getElementById('spics');
   rows.forEach(r => { const li = document.createElement('li'); const ic = r.querySelector('.sic').cloneNode(true); const k = r.querySelector('.skind').textContent; li.append(ic, k === 'Régulier' ? 'Tournée' : k); li.dataset.go = 'services'; ul.append(li); });
 })();
-function fitLead() { const el = document.getElementById('dlead'); if (!el || !el.offsetParent) return; el.style.fontSize = '100px'; const w = el.lastElementChild.scrollWidth, av = el.clientWidth; el.style.fontSize = Math.floor(100 * av / w) + 'px'; }
+function fitLead() { const el = document.getElementById('dlead'); if (!el || !el.offsetParent) return; el.style.fontSize = '100px'; const w = Math.max(...[...el.children].map(c => c.scrollWidth)), av = el.clientWidth; el.style.fontSize = Math.min(innerHeight < 700 && !mobile() ? 26 : 64, Math.floor(100 * av / w)) + 'px'; }
 addEventListener('resize', fitLead); document.fonts && document.fonts.ready.then(fitLead);
 addEventListener('hashchange', render);
 addEventListener('resize', render);
