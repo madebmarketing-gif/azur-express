@@ -2,7 +2,7 @@
 import { json, loadRules, quote, contactKind, screen, antiscan, sha, sign, logRow, stamp } from '../../lib/core.js';
 
 const TYPES = { pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' };
-const QUAND = { now: 'Départ dans l\'heure', today: 'Aujourd\'hui', later: 'Plus tard' };
+const QUAND = { now: 'Urgent, dans l\'heure', today: 'Aujourd\'hui 8 h – 18 h', later: 'Le' };
 const place = p => p && typeof p === 'object' ? { label: String(p.label || '').slice(0, 200), city: String(p.city || '').slice(0, 80), postcode: String(p.postcode || '').slice(0, 10), lat: +p.lat || null, lng: +p.lng || null } : null;
 const WA = 'Pour ce trajet, notre équipe vous répond directement sur WhatsApp.';
 
@@ -19,7 +19,7 @@ export async function onRequestPost({ request, env }) {
   const ip = request.headers.get('CF-Connecting-IP') || '0';
   const idKey = await sha(String(b.contact).replace(/\s+/g, '').toLowerCase()), ipKey = await sha('ip:' + ip);
   const id = crypto.randomUUID().slice(0, 8);
-  const base = [stamp(), '', '', '', kind === 'email' ? '' : b.contact, kind === 'email' ? b.contact : '', '', '', '', TYPES[b.type] + (b.vehicule === 'voiture' || b.type === 'volumineux' ? ' · voiture' : ' · scooter'), QUAND[b.quand] + (b.quand === 'later' ? ` ${b.date} ${b.heure}` : ''), b.retour ? 'Oui' : 'Non', '', from.label, to.label, b.date || '', b.heure || '', '', '', '', ipKey, '', id];
+  const base = [stamp(), '', '', '', kind === 'email' ? '' : b.contact, kind === 'email' ? b.contact : '', '', '', '', TYPES[b.type] + (b.vehicule === 'voiture' || b.type === 'volumineux' ? ' · voiture' : ' · scooter'), QUAND[b.quand] + (b.quand === 'later' ? ` ${b.date} ${String(b.creneau || b.heure).slice(0, 30)}` : ''), b.retour ? 'Oui' : 'Non', '', from.label, to.label, b.date || '', b.heure || '', '', '', '', ipKey, '', id];
 
   const scr = screen(rules, { contact: b.contact });
   if (!scr.ok) { base[1] = 'Bloquée'; base[2] = scr.why; await logRow(env, base); return json({ blocked: true, message: WA }); }

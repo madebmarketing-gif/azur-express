@@ -397,6 +397,15 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
  .chead{margin:0 0 2px!important}
  .calc .go{border-radius:0}
 }
+/* Quand : boutons sur deux lignes, créneaux */
+.pick.quand button{min-height:52px;line-height:1.15}
+.pick button small,.slots button small{display:block;font-size:11.5px;font-weight:500;opacity:.8}
+.later{display:flex;flex-direction:column;gap:8px}.later.hidden{display:none}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.slots button{min-height:40px;border:1.5px solid #0a0a0a;background:#fff;color:#0f1a2b;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:2px 4px;line-height:1.1}
+.slots button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+@media (max-width:760px){.slots button{font-size:12.5px;min-height:38px}.pick.quand button{min-height:50px;font-size:13.5px}}
+@media (min-width:761px) and (max-height:820px){.pick.quand button{min-height:46px}.slots button{min-height:34px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -482,10 +491,10 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
           <div class="adr" data-p="a"><label for="a-from">Où récupère-t-on l’envoi ?</label><input id="a-from" type="text" autocomplete="off" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="s-from"><ul class="sugg" id="s-from" role="listbox"></ul></div>
           <div class="adr" data-p="b"><label for="a-to">Où le livre-t-on ?</label><input id="a-to" type="text" autocomplete="off" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="s-to"><ul class="sugg" id="s-to" role="listbox"></ul></div>
           <div class="opts" data-p="c"><div class="pick" data-name="type" role="group" aria-label="Quoi"><span class="pl">Quoi</span><button type="button" data-v="pli">Pli</button><button type="button" data-v="colis">Colis</button><button type="button" data-v="volumineux">Volumineux</button></div>
-          <div class="pick" data-name="quand" role="group" aria-label="Quand"><span class="pl">Quand</span><button type="button" data-v="now">Maintenant</button><button type="button" data-v="today" aria-pressed="true">Aujourd'hui</button><button type="button" data-v="later">Plus tard</button></div>
+          <div class="pick quand" data-name="quand" role="group" aria-label="Quand"><span class="pl">Quand</span><button type="button" data-v="now">Urgent<small>dans l'heure</small></button><button type="button" data-v="today" aria-pressed="true" id="q-today">Aujourd'hui<small>8 h – 18 h</small></button><button type="button" data-v="later">Plus tard<small>jour et créneau</small></button></div>
           <div class="pick two" data-name="veh" role="group" aria-label="Véhicule"><span class="pl">Véhicule</span><button type="button" data-v="scooter" aria-pressed="true">Scooter</button><button type="button" data-v="voiture">Voiture</button></div>
-          <div class="later g2 hidden" id="later"><input type="date" id="f-date" aria-label="Date"><input type="time" id="f-heure" step="900" aria-label="Heure"></div>
-          <label class="tog"><input type="checkbox" id="f-ret"><span><b>Retour vers le départ</b><small>Même trajet en sens inverse, dans les 30 min : −50 % sur le retour</small></span></label></div>
+          <div class="later hidden" id="later"><input type="date" id="f-date" aria-label="Jour"><div class="slots" id="slots" role="group" aria-label="Créneau"><button type="button" data-v="07:00" data-l="Avant 8 h">Avant 8 h<small>majoré</small></button><button type="button" data-v="08:00" data-l="8 h – 10 h">8 h – 10 h</button><button type="button" data-v="10:00" data-l="10 h – 12 h" aria-pressed="true">10 h – 12 h</button><button type="button" data-v="12:00" data-l="12 h – 14 h">12 h – 14 h</button><button type="button" data-v="14:00" data-l="14 h – 16 h">14 h – 16 h</button><button type="button" data-v="16:00" data-l="16 h – 18 h">16 h – 18 h</button><button type="button" data-v="19:00" data-l="Après 18 h">Après 18 h<small>majoré</small></button></div></div>
+          <label class="tog"><input type="checkbox" id="f-ret"><span><b>J'ai aussi un envoi à faire revenir</b><small>De l'arrivée vers le départ, dans les 30 min : −50&nbsp;% sur le retour</small></span></label></div>
         </div>
         <div class="st" data-s="2">
           <p class="recap" id="recap"></p>
@@ -598,9 +607,14 @@ form.querySelectorAll('.pick').forEach(g => g.addEventListener('click', e => {
 const iso = d => d.toISOString().slice(0, 10);
 const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
 $('f-date').min = iso(today); $('f-date').value = iso(new Date(today.getTime() + 864e5));
-$('f-heure').value = '10:00';
+st.slot = '10:00'; st.slotL = '10 h – 12 h';
+$('slots').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('slots').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); st.slot = b.dataset.v; st.slotL = b.dataset.l; invalidate(); });
+// après 17 h 30, « Aujourd'hui 8 h – 18 h » devient « Demain 8 h – 18 h »
+const lateDay = (() => { const n = new Date(); return n.getHours() * 60 + n.getMinutes() >= 17 * 60 + 30; })();
+const tomorrow = new Date(today.getTime() + 864e5);
+if (lateDay) { $('q-today').innerHTML = 'Demain<small>8 h – 18 h</small>'; $('q-today').dataset.v = 'tomorrow'; st.quand = 'tomorrow'; }
 $('f-soc-on').addEventListener('change', e => $('f-soc').classList.toggle('hidden', !e.target.checked));
-['f-ret', 'f-date', 'f-heure'].forEach(id => $(id).addEventListener('change', invalidate));
+['f-ret', 'f-date'].forEach(id => $(id).addEventListener('change', invalidate));
 $('f-contact').addEventListener('input', () => { invalidate(); hint(); });
 form.addEventListener('input', e => e.target.classList?.remove('bad'));
 form.addEventListener('change', e => e.target.closest?.('.ck')?.classList.remove('bad'));
@@ -728,7 +742,7 @@ function setStep(n, quiet) {
   $('st-n').textContent = num; $('st-tot').textContent = mob ? 5 : 3; $('st-t').textContent = mob && n === 1 ? MTITLES[st.sub] : TITLES[n - 1];
   $('ctitle').textContent = mob ? (n === 1 ? MTITLES[st.sub] : TITLES[n - 1]) : 'Votre course';
   $('tprog').textContent = 'Étape ' + num + ' sur 5'; $('pbar').style.width = (num * 20) + '%';
-  if (n === 2) $('recap').textContent = [st.from?.label, '→', st.to?.label].join(' ') + ' · ' + { pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' }[st.type] + ' en ' + st.veh + ' · ' + { now: 'Maintenant', today: 'Aujourd’hui', later: 'Le ' + $('f-date').value.split('-').reverse().join('/') + ' à ' + $('f-heure').value }[st.quand] + ($('f-ret').checked ? ' · avec retour' : '');
+  if (n === 2) $('recap').textContent = [st.from?.label, '→', st.to?.label].join(' ') + ' · ' + { pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' }[st.type] + ' en ' + st.veh + ' · ' + { now: 'Urgent, dans l’heure', today: 'Aujourd’hui 8 h – 18 h', tomorrow: 'Demain 8 h – 18 h', later: 'Le ' + $('f-date').value.split('-').reverse().join('/') + ', ' + st.slotL }[st.quand] + ($('f-ret').checked ? ' · avec retour' : '');
   if (n === 3) { const k = st.q?.kind; $('f-telc').classList.toggle('hidden', k !== 'email'); $('f-mailf').classList.toggle('hidden', k !== 'fixe'); }
   $('msg').classList.add('hidden'); updateBtn();
   const first = { 1: mob ? { a: 'a-from', b: 'a-to', c: null }[st.sub] : 'a-from', 2: 'f-contact', 3: null }[n]; if (first && !quiet && (!mob || n === 1)) $(first).focus({ preventScroll: true });
@@ -758,7 +772,7 @@ function demoQuote() {
   const r = x => x * Math.PI / 180, a = st.from, b = st.to;
   const km = 2 * 6371 * Math.asin(Math.sqrt(Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2)) * 1.5;
   const car = st.type === 'volumineux' || st.veh === 'voiture', base = Math.round(((car ? 45 : 35) + (car ? 2.27 : 1.55) * Math.max(0, km - 8)) / 5) * 5;
-  const maj = st.quand === 'now' ? .3 : 0, aller = Math.round(base * (1 + maj)), ret = $('f-ret').checked, remise = ret ? Math.round(aller / 2) : 0, ht = aller + (ret ? aller - remise : 0);
+  const maj = st.quand === 'now' || (st.quand === 'later' && (st.slot === '07:00' || st.slot === '19:00')) ? .3 : 0, aller = Math.round(base * (1 + maj)), ret = $('f-ret').checked, remise = ret ? Math.round(aller / 2) : 0, ht = aller + (ret ? aller - remise : 0);
   return { kind: kind($('f-contact').value), ttc: Math.round(ht * 120) / 100, ht, aller, remise, maj, extraKm: 0, retour: ret };
 }
 
@@ -771,7 +785,7 @@ form.addEventListener('submit', async e => {
     if (!mob) { await autoPick('from', 'a-from'); await autoPick('to', 'a-to'); }
     if (!st.from) bad.push($('a-from')); if (!st.to) bad.push($('a-to'));
     if (!st.type) bad.push(form.querySelector('[data-name=type]'));
-    if (st.quand === 'later' && (!$('f-date').value || !$('f-heure').value)) bad.push($('f-date'));
+    if (st.quand === 'later' && !$('f-date').value) bad.push($('f-date'));
     if (mark(bad)) setStep(2);
     return;
   }
@@ -779,7 +793,7 @@ form.addEventListener('submit', async e => {
     if (st.q) return setStep(3);
     if (!kind($('f-contact').value)) return mark([$('f-contact')]);
     const btn = $('send'); btn.disabled = true; btn.textContent = 'Calcul…';
-    const body = { from: st.from, to: st.to, type: st.type, vehicule: st.veh, quand: st.quand, date: $('f-date').value, heure: $('f-heure').value, retour: $('f-ret').checked, contact: $('f-contact').value.trim(), website: $('f-hp').value };
+    const body = { from: st.from, to: st.to, type: st.type, vehicule: st.veh, quand: st.quand === 'tomorrow' ? 'later' : st.quand, date: st.quand === 'tomorrow' ? iso(tomorrow) : $('f-date').value, heure: st.quand === 'tomorrow' ? '08:00' : st.slot, creneau: st.quand === 'later' ? st.slotL : st.quand === 'tomorrow' ? 'Demain 8 h – 18 h' : '', retour: $('f-ret').checked, contact: $('f-contact').value.trim(), website: $('f-hp').value };
     let j = null;
     try { const r = await fetch(CONFIG.api + '/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); if ((r.headers.get('content-type') || '').includes('json')) j = await r.json(); } catch { /* démo */ }
     btn.disabled = false;
