@@ -115,6 +115,7 @@ h2.disp{margin:0 0 18px;font-size:clamp(30px,4vw,44px);line-height:1}
 .menu button span{color:var(--yel)}
 footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 .fdesk{padding:8px max(2vw,14px);display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;font-size:14px;color:var(--mut)}
+.fdesk .fct b{color:#fff;font-weight:700;margin-left:4px}
 .fdesk button{background:none;border:0;padding:0;color:var(--yel);min-height:32px}
 .bbar{display:none;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px}
 .pill{background:var(--yel);color:var(--navy);border:0;border-radius:999px;min-height:44px;padding:0 20px;font-size:15px;font-weight:800}
@@ -524,7 +525,6 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
     <button class="tab" type="button" data-go="services">Services</button>
     <button class="tab" type="button" data-go="zone">Zone et horaires</button>
     <button class="tab" type="button" data-go="etapes">Comment ça marche</button>
-    <button class="tab" type="button" data-go="contact">Contact</button>
   </nav>
   <a class="wa desk wa-link" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/></svg>WhatsApp</a>
 </header>
@@ -670,7 +670,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 </main>
 
 <footer>
-  <div class="fdesk"><span>EURL · Cannes · Licence n° [LICENCE]</span><button type="button" data-go="mentions">Mentions légales et CGV</button></div>
+  <div class="fdesk"><span class="fct">Tél. et WhatsApp <b>[TÉLÉPHONE]</b></span><span class="fct">E-mail <b>[EMAIL]</b></span><span>EURL · Cannes · Licence n° [LICENCE]</span><button type="button" data-go="mentions">Mentions légales et CGV</button></div>
   <div class="bbar"><button class="pill" type="button" data-tarif>Mon tarif →</button><a class="round wa-link" href="#" aria-label="Écrire sur WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/></svg></a></div>
 </footer>
 </div>
