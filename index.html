@@ -569,10 +569,10 @@ async function suggest(q) {
       return out.concat((j.suggestions || []).slice(0, 5).map(s => ({ label: s.placePrediction.text.text, placeId: s.placePrediction.placeId })));
     } catch { /* repli BAN */ }
   }
-  for (const url of ['https://data.geopf.fr/geocodage/search?limit=5&lat=43.6&lon=7.05&q=', 'https://api-adresse.data.gouv.fr/search/?limit=5&lat=43.6&lon=7.05&q=']) {
+  for (const url of ['https://data.geopf.fr/geocodage/search?limit=15&lat=43.6&lon=7.05&q=', 'https://api-adresse.data.gouv.fr/search/?limit=15&lat=43.6&lon=7.05&q=']) {
     try {
       const j = await (await fetch(url + encodeURIComponent(q))).json();
-      return out.concat((j.features || []).map(f => ({ label: f.properties.label, city: f.properties.city, postcode: f.properties.postcode, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] })));
+      return out.concat((j.features || []).filter(f => /^(06|83)/.test(f.properties.postcode || '')).slice(0, 6).map(f => ({ label: f.properties.label, city: f.properties.city, postcode: f.properties.postcode, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] })));
     } catch { /* service suivant */ }
   }
   return out;
