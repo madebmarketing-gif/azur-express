@@ -62,6 +62,14 @@ h2.disp{margin:0 0 18px;font-size:clamp(30px,4vw,44px);line-height:1}
 .grid2 div{border-left:5px solid var(--yel);padding-left:12px}
 .grid2 h3{margin:0 0 4px;font-size:16px;font-weight:800}.grid2 p{margin:0;color:var(--mut);font-size:15px}
 .mut{color:var(--mut)}
+.srows{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.srows>li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;align-items:start;padding:26px 0;border-bottom:1px solid var(--rule)}
+.sic{color:var(--yel);display:block;width:96px;height:96px}.sic svg{width:100%;height:100%}
+.skind{display:block;color:var(--yel);font-weight:800;font-size:14px;margin-bottom:2px}
+.srows h3{margin:0 0 6px;font-size:34px;line-height:1.05}
+.srows p{margin:0 0 10px;color:var(--mut);font-size:16px;max-width:36em}
+.sfacts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:700;font-size:15px}
+.sfacts li::before{content:"";display:inline-block;width:7px;height:7px;background:var(--yel);transform:rotate(45deg);margin-right:8px;vertical-align:2px}
 .icards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .icard{background:var(--navy);padding:18px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
 .icard .ic{width:44px;height:44px;border-radius:50%;background:var(--yel);color:var(--navy);display:grid;place-items:center}
@@ -125,6 +133,12 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
  .back{min-height:36px;margin-bottom:2px}
  h2.disp{font-size:30px;margin-bottom:12px}
  .grid2{grid-template-columns:1fr 1fr;gap:14px 14px}
+ .srows>li{grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0}
+ .sic{width:44px;height:44px}
+ .srows h3{font-size:22px;margin-bottom:3px}
+ .srows p{display:none}
+ .sfacts{font-size:13px;gap:2px 12px}
+ .skind{font-size:12px}
  .icards{grid-template-columns:1fr;gap:8px}
  .icard{padding:12px 14px;grid-template-columns:36px minmax(0,1fr);gap:12px}
  .icard .ic{width:36px;height:36px}
@@ -197,11 +211,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 
       <div class="view" id="v-services">
         <h2 class="disp">Services</h2>
-        <div class="cards">
-          <article class="card"><span class="tag">Scooter</span><h3 class="disp">Course express</h3><p>Plis, contrats, prélèvements, clés. <b>Jusqu'à 20 kg</b></p></article>
-          <article class="card"><span class="tag">Voiture</span><h3 class="disp">Livraison soignée</h3><p>Caisses de vin, cartons, matériel. <b>Jusqu'à 300 kg</b></p></article>
-          <article class="card"><span class="tag">Contrat</span><h3 class="disp">Navettes régulières</h3><p>Chaque semaine, une facture par mois. <b>Tournée : 10 arrêts</b></p></article>
-        </div>
+        <ol class="srows"><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="46" r="8"/><circle cx="50" cy="46" r="8"/><path d="M22 46h16l8-20h-8"/><path d="M14 38l8-10h14"/><path d="M44 26l-3-10h7"/><rect x="6" y="20" width="16" height="12" rx="2"/></svg></span><div><span class="skind">Scooter</span><h3 class="disp">Course express</h3><p>Plis, contrats, prélèvements, clés : le plus rapide en ville et sur le littoral, même aux heures de pointe.</p><ul class="sfacts"><li>Jusqu'à 20 kg</li><li>Top case fermé</li><li>Urgence en moins d'1 h</li></ul></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42V32l7-12h30l12 12h3v10"/><circle cx="17" cy="44" r="6"/><circle cx="47" cy="44" r="6"/><path d="M23 44h18M10 32h48M30 20v12"/></svg></span><div><span class="skind">Voiture</span><h3 class="disp">Livraison soignée</h3><p>Caisses de vin, cartons, matériel : calés, protégés et remis en main propre.</p><ul class="sfacts"><li>Jusqu'à 10 caisses</li><li>≈ 300 kg</li><li>Plusieurs arrêts</li></ul></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30c-6 0-10-5-10-10a10 10 0 0 1 20 0c0 5-4 10-10 10z"/><circle cx="16" cy="20" r="3"/><path d="M48 54c-6 0-10-5-10-10a10 10 0 0 1 20 0c0 5-4 10-10 10z"/><circle cx="48" cy="44" r="3"/><path d="M16 34v6c0 6 4 10 10 10h6" stroke-dasharray="3 5"/><path d="M48 30v-6c0-6-4-10-10-10h-6" stroke-dasharray="3 5"/></svg></span><div><span class="skind">Contrat</span><h3 class="disp">Navettes régulières</h3><p>Une ou plusieurs courses par semaine entre vos sites, avec une facture unique en fin de mois.</p><ul class="sfacts"><li>Tournée : 10 arrêts, 4 h</li><li>Facture mensuelle</li><li>−10 % en contrat</li></ul></div></li></ol>
       </div>
 
       <div class="view" id="v-zone">
