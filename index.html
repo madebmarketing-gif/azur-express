@@ -502,15 +502,16 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
  .home .dlead{display:block;margin:0 0 clamp(16px,3.4vh,32px);font:400 clamp(28px,2.6vw,40px)/1.08 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase}
 }
 @media (min-width:761px) and (max-height:820px){
- .home .calc .chead{margin-bottom:0}.home .calc .st[data-s="1"]{gap:8px}
- .home .calc .adr input{min-height:42px}.home .calc .pick button{min-height:40px}
- .home .calc .tog.promo{padding-top:8px;padding-bottom:8px}
- .home .tpad{padding-top:8px!important;padding-bottom:8px!important}
- .home .calc{padding:12px 18px!important}
- .home .calc[data-step="1"] .chead{display:none}
- .home .calc[data-step="1"] .stick{padding:6px 0 0!important;gap:6px}
- .home .calc[data-step="1"] #send{min-height:46px}
+ .calc .chead{margin-bottom:0}.calc .st[data-s="1"]{gap:8px}
+ .calc .adr input{min-height:42px}.calc .pick button{min-height:40px}
+ .calc .tog.promo{padding-top:8px;padding-bottom:8px}
+ .tpad{padding-top:8px!important;padding-bottom:8px!important}
+ .calc{padding:12px 18px!important}
+ .calc[data-step="1"] .chead{display:none}
+ .calc[data-step="1"] .stick{padding:6px 0 0!important;gap:6px}
+ .calc[data-step="1"] #send{min-height:46px}
 }
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -548,8 +549,8 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
         </div>
         <div class="hright">
           <div class="veh">
-            <div class="vcard" data-ic="1"><span class="vic"></span><b>Scooter</b><small>Jusqu'à 30 kg · plis et colis</small></div>
-            <div class="vcard" data-ic="2"><span class="vic"></span><b>Voiture</b><small>Jusqu'à 300 kg</small></div>
+            <div class="vcard"><span class="vic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="46" r="8"/><circle cx="50" cy="46" r="8"/><path d="M22 46h16l8-20h-8"/><path d="M14 38l8-10h14"/><path d="M44 26l-3-10h7"/><rect x="6" y="20" width="16" height="12" rx="2"/></svg></span><b>Scooter</b><small>Jusqu'à 30 kg · plis et colis</small></div>
+            <div class="vcard"><span class="vic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42V32l7-12h30l12 12h3v10"/><circle cx="17" cy="44" r="6"/><circle cx="47" cy="44" r="6"/><path d="M23 44h18M10 32h48M30 20v12"/></svg></span><b>Voiture</b><small>Jusqu'à 300 kg</small></div>
           </div>
           <p class="nav">Service de navette sur demande, du lundi au vendredi</p>
           <ul class="keys">
@@ -567,12 +568,12 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
       </div>
 
       <div class="view" id="v-services">
-        <h2 class="disp">Services</h2>
-        <ol class="srows"><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 46h44"/><path d="M14 46a18 18 0 0 1 36 0"/><path d="M32 28v-4"/><circle cx="32" cy="21" r="3"/><path d="M6 52h52"/></svg></span><div><span class="skind">Conciergerie</span><h3 class="disp">Oubli &amp; dernière minute</h3><p>Pour les conciergeries, hôtels et yachts : on récupère et on livre l'objet oublié ou urgent, en main propre.</p><ul class="sfacts"><li>Téléphone oublié sur un yacht</li><li>Passeport resté à l'hôtel</li><li>Invitation pour une soirée privée</li></ul></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="46" r="8"/><circle cx="50" cy="46" r="8"/><path d="M22 46h16l8-20h-8"/><path d="M14 38l8-10h14"/><path d="M44 26l-3-10h7"/><rect x="6" y="20" width="16" height="12" rx="2"/></svg></span><div><span class="skind">Scooter</span><h3 class="disp">Course express</h3><p>Plis, contrats, prélèvements, clés : le plus rapide en ville et sur le littoral, même aux heures de pointe.</p><ul class="sfacts"><li>Jusqu'à 30 kg</li><li>Urgence en moins d'1 h</li></ul></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42V32l7-12h30l12 12h3v10"/><circle cx="17" cy="44" r="6"/><circle cx="47" cy="44" r="6"/><path d="M23 44h18M10 32h48M30 20v12"/></svg></span><div><span class="skind">Voiture</span><h3 class="disp">Livraison soignée</h3><p>Caisses de vin, cartons, matériel : calés, protégés et remis en main propre.</p><ul class="sfacts"><li>Jusqu'à 300 kg</li><li>Chargement et déchargement inclus</li><li>Marchandise protégée</li></ul></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30c-6 0-10-5-10-10a10 10 0 0 1 20 0c0 5-4 10-10 10z"/><circle cx="16" cy="20" r="3"/><path d="M48 54c-6 0-10-5-10-10a10 10 0 0 1 20 0c0 5-4 10-10 10z"/><circle cx="48" cy="44" r="3"/><path d="M16 34v6c0 6 4 10 10 10h6" stroke-dasharray="3 5"/><path d="M48 30v-6c0-6-4-10-10-10h-6" stroke-dasharray="3 5"/></svg></span><div><span class="skind">Contrat</span><h3 class="disp">Navettes régulières</h3><p>Une tournée chaque jour entre vos sites, aux mêmes horaires, avec le même coursier.</p><ul class="sfacts"><li>Tournée journalière</li><li>Coursier dédié</li><li>Tarif fixe, sans surprise</li></ul></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24L32 12l24 12v28H8z"/><path d="M8 24h48"/><rect x="18" y="32" width="12" height="10"/><rect x="34" y="32" width="12" height="10"/><rect x="26" y="42" width="12" height="10"/></svg></span><div><span class="skind">Logistique</span><h3 class="disp">Stockage &amp; livraison programmée</h3><p>Faites-nous livrer votre colis : on le garde en lieu sûr et on le livre le jour et à l'heure que vous choisissez.</p><ul class="sfacts"><li>Réception de vos colis</li><li>Stockage sécurisé</li><li>Livraison le jour choisi</li></ul></div></li></ol>
+        <h2 class="disp sr">Services</h2>
+        <ol class="srows"><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 46h44"/><path d="M14 46a18 18 0 0 1 36 0"/><path d="M32 28v-4"/><circle cx="32" cy="21" r="3"/><path d="M6 52h52"/></svg></span><div><span class="skind">Conciergerie</span><h3 class="disp">Oubli &amp; dernière minute</h3><p>Pour les conciergeries, hôtels et yachts : on récupère et on livre l'objet oublié ou urgent, en main propre.</p><ul class="sfacts"><li>Téléphone oublié sur un yacht</li><li>Passeport resté à l'hôtel</li><li>Invitation pour une soirée privée</li><li>Clés d'appartement livrées à la conciergerie</li></ul></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30c-6 0-10-5-10-10a10 10 0 0 1 20 0c0 5-4 10-10 10z"/><circle cx="16" cy="20" r="3"/><path d="M48 54c-6 0-10-5-10-10a10 10 0 0 1 20 0c0 5-4 10-10 10z"/><circle cx="48" cy="44" r="3"/><path d="M16 34v6c0 6 4 10 10 10h6" stroke-dasharray="3 5"/><path d="M48 30v-6c0-6-4-10-10-10h-6" stroke-dasharray="3 5"/></svg></span><div><span class="skind">Navette</span><h3 class="disp">Navette régulière sur demande</h3><p>Un aller-retour entre vos sites, aux horaires qui vous conviennent, avec le même coursier.</p><ul class="sfacts"><li>Coursier dédié</li><li>Tarif fixe, sans surprise</li></ul></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="48" height="44" rx="3"/><path d="M8 24h48M20 6v12M44 6v12"/><path d="M22 40l7 7 13-14"/></svg></span><div><span class="skind">Tournées</span><h3 class="disp">Tournées régulières</h3><p>Plusieurs arrêts sur un même parcours, au rythme dont vous avez besoin.</p><ul class="sfacts"><li>Journalière</li><li>Hebdomadaire</li><li>Mensuelle</li><li>Sur demande</li></ul></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24L32 12l24 12v28H8z"/><path d="M8 24h48"/><rect x="18" y="32" width="12" height="10"/><rect x="34" y="32" width="12" height="10"/><rect x="26" y="42" width="12" height="10"/></svg></span><div><span class="skind">Logistique</span><h3 class="disp">Stockage &amp; livraison programmée</h3><p>Faites-nous livrer votre colis : on le garde en lieu sûr et on le livre le jour et à l'heure que vous choisissez.</p><ul class="sfacts"><li>Réception de vos colis</li><li>Stockage sécurisé</li><li>Livraison le jour choisi</li></ul></div></li></ol>
       </div>
 
       <div class="view" id="v-zone">
-        <h2 class="disp">Zone et horaires</h2>
+        <h2 class="disp sr">Zone et horaires</h2>
         <div class="zwrap"><div class="mapl"><img class="map" src="carte-zone.svg" width="1600" height="1268" alt="Carte des délais depuis Cannes : moins de 30 minutes pour Cannes, Grasse et Antibes, 30 à 60 minutes pour Nice, Monaco, Fréjus, Fayence et Draguignan, plus d'une heure pour Saint-Tropez"></div><div class="zinfo">
         <div class="leg"><span><i style="background:#ffe680"></i>– 30 min</span><span><i style="background:#ffcc00"></i>30 – 60 min</span><span><i style="background:#ff9a3c"></i>+ 1 h</span></div>
         <p class="zl"><b>Alpes-Maritimes et Monaco :</b> de Grasse à Monaco.</p>
@@ -581,12 +582,12 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
       </div>
 
       <div class="view" id="v-etapes">
-        <h2 class="disp">Comment ça marche</h2>
-        <ol class="srows etp"><li><span class="num" aria-hidden="true">1</span><div><h3 class="disp">Je réserve et je paie</h3><p>Prix affiché tout de suite, paiement en ligne sécurisé. E-mail de confirmation immédiat.</p></div></li><li><span class="num" aria-hidden="true">2</span><div><h3 class="disp">Mon coursier est confirmé</h3><p>SMS sous 15 minutes avec le prénom du coursier. Ma carte n'est débitée qu'à ce moment.</p></div></li><li><span class="num" aria-hidden="true">3</span><div><h3 class="disp">Je suis ma course</h3><p>Un SMS à chaque étape : colis récupéré, en route, à l'approche.</p></div></li><li><span class="num" aria-hidden="true">4</span><div><h3 class="disp">C'est livré</h3><p>Remise en main propre. Sur demande : photo ou signature du destinataire.</p></div></li><li><span class="num" aria-hidden="true">5</span><div><h3 class="disp">Je reçois ma facture</h3><p>Par e-mail, le jour même. C'est terminé.</p></div></li></ol>
+        <h2 class="disp sr">Comment ça marche</h2>
+        <ol class="srows etp"><li><span class="num" aria-hidden="true">1</span><div><h3 class="disp">Je calcule mon tarif et je paie</h3><p>Dès que le paiement est fait, la course est confirmée par SMS.</p></div></li><li><span class="num" aria-hidden="true">2</span><div><h3 class="disp">Ma course commence</h3><p>Un SMS m'indique à chaque étape l'avancée de ma course.</p></div></li><li><span class="num" aria-hidden="true">3</span><div><h3 class="disp">C'est livré</h3><p>Un SMS me confirme la livraison. Si j'ai choisi l'option photo ou signature, elle y est jointe.</p></div></li><li><span class="num" aria-hidden="true">4</span><div><h3 class="disp">Je reçois ma facture</h3><p>Par e-mail, le jour même.</p></div></li></ol>
       </div>
 
       <div class="view" id="v-contact">
-        <h2 class="disp">Contact</h2>
+        <h2 class="disp sr">Contact</h2>
         <ol class="crows">
           <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><div><span class="k">Téléphone et WhatsApp</span><p class="v tel">[TÉLÉPHONE]</p></div></li>
           <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><span class="k">E-mail</span><p class="v">[EMAIL]</p></div></li>
@@ -720,7 +721,6 @@ mbtn.addEventListener('click', () => setMenu(!menu.classList.contains('on')));
 document.getElementById('tback').addEventListener('click', () => (window.formBack ? window.formBack() : back()));
 (() => {
   const rows = [...document.querySelectorAll('#v-services .srows > li')];
-  document.querySelectorAll('.vcard').forEach(c => { const r = rows[+c.dataset.ic]; if (r) c.querySelector('.vic').innerHTML = r.querySelector('.sic').innerHTML; });
   const ul = document.getElementById('spics');
   rows.forEach(r => { const li = document.createElement('li'); const ic = r.querySelector('.sic').cloneNode(true); li.append(ic, r.querySelector('.skind').textContent); li.dataset.go = 'services'; ul.append(li); });
 })();
