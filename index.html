@@ -277,6 +277,21 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 .calc:is([data-phase="2"],[data-phase="3"]) .price{padding:8px 14px;flex-wrap:nowrap;align-items:center}
 .calc:is([data-phase="2"],[data-phase="3"]) .price>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%}
 .calc:is([data-phase="2"],[data-phase="3"]) .price .big{font-size:26px;margin:0}
+/* comment ça marche */
+.etp .num{display:block;font:400 40px/1 Anton,Impact,sans-serif;color:var(--yel);text-align:center}
+.etp>li{grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0}
+.etp h3{font-size:22px;margin:0 0 3px}
+#v-etapes .etp p{display:block;margin:0;font-size:14.5px;color:var(--mut)}
+@media (min-width:761px){
+ #v-etapes.on{flex:1;display:flex;flex-direction:column;min-height:0}
+ #v-etapes h2.disp{font-size:clamp(34px,6vh,60px);margin-bottom:clamp(8px,2vh,22px)}
+ #v-etapes .etp{flex:1;display:flex;flex-direction:column}
+ #v-etapes .etp>li{flex:1;padding:clamp(4px,1vh,12px) 0;gap:clamp(18px,2vw,32px);grid-template-columns:clamp(48px,9vh,100px) minmax(0,1fr)}
+ #v-etapes .num{font-size:clamp(36px,8vh,92px)}
+ #v-etapes .etp h3{font-size:clamp(20px,3.6vh,40px);margin-bottom:clamp(2px,.6vh,8px)}
+ #v-etapes .etp p{font-size:clamp(14px,2vh,19px)}
+}
+@media (max-width:760px){.etp>li{padding:9px 0;grid-template-columns:34px minmax(0,1fr);gap:12px}.etp .num{font-size:32px}.etp h3{font-size:19px;margin-bottom:1px}#v-etapes .etp p{font-size:13.5px;line-height:1.35}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -288,7 +303,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
   <nav class="tabs" aria-label="Rubriques">
     <button class="tab" type="button" data-go="services">Services</button>
     <button class="tab" type="button" data-go="zone">Zone et horaires</button>
-    <button class="tab" type="button" data-go="infos">Infos pratiques</button>
+    <button class="tab" type="button" data-go="etapes">Comment ça marche</button>
     <button class="tab" type="button" data-go="contact">Contact</button>
   </nav>
   <a class="wa desk wa-link" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/></svg>WhatsApp</a>
@@ -329,9 +344,9 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
         <p class="zl"><b>Lun. – sam., 8 h – 19 h.</b> <span class="mut">Soir et dimanche sur demande.</span></p></div></div>
       </div>
 
-      <div class="view" id="v-infos">
-        <h2 class="disp">Infos pratiques</h2>
-        <ol class="srows info"><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><div><h3 class="disp">Paiement</h3><p>Carte ou virement. Pros : facture mensuelle à 30 jours.</p></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3 class="disp">Assurance</h3><p>Marchandises couvertes. Objets de valeur : déclaration à 1 %.</p></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg></span><div><h3 class="disp">Remise</h3><p>En main propre, avec photo et nom du destinataire.</p></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><h3 class="disp">Urgence</h3><p>Prise en charge en moins d'une heure, sur demande.</p></div></li></ol>
+      <div class="view" id="v-etapes">
+        <h2 class="disp">Comment ça marche</h2>
+        <ol class="srows etp"><li><span class="num" aria-hidden="true">1</span><div><h3 class="disp">Je réserve et je paie</h3><p>Prix affiché tout de suite, paiement en ligne sécurisé. E-mail de confirmation immédiat.</p></div></li><li><span class="num" aria-hidden="true">2</span><div><h3 class="disp">Mon coursier est confirmé</h3><p>SMS sous 15 minutes avec le prénom du coursier. Ma carte n'est débitée qu'à ce moment.</p></div></li><li><span class="num" aria-hidden="true">3</span><div><h3 class="disp">Je suis ma course</h3><p>Un SMS à chaque étape : colis récupéré, en route, à l'approche.</p></div></li><li><span class="num" aria-hidden="true">4</span><div><h3 class="disp">C'est livré</h3><p>Remise en main propre. Sur demande : photo ou signature du destinataire.</p></div></li><li><span class="num" aria-hidden="true">5</span><div><h3 class="disp">Je reçois ma facture</h3><p>Par e-mail, le jour même. C'est terminé.</p></div></li></ol>
       </div>
 
       <div class="view" id="v-contact">
@@ -404,7 +419,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
     <button type="button" data-go="accueil">Accueil<span aria-hidden="true">→</span></button>
     <button type="button" data-go="services">Services<span aria-hidden="true">→</span></button>
     <button type="button" data-go="zone">Zone et horaires<span aria-hidden="true">→</span></button>
-    <button type="button" data-go="infos">Infos pratiques<span aria-hidden="true">→</span></button>
+    <button type="button" data-go="etapes">Comment ça marche<span aria-hidden="true">→</span></button>
     <button type="button" data-go="contact">Contact<span aria-hidden="true">→</span></button>
     <button type="button" data-go="mentions">Mentions légales et CGV<span aria-hidden="true">→</span></button>
     <p class="mut" style="margin:18px 0 4px;font-size:14px">Téléphone et WhatsApp</p>
@@ -429,7 +444,7 @@ const WA = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent("B
 document.querySelectorAll('.wa-link').forEach(a => { a.href = WA; a.target = '_blank'; a.rel = 'noopener'; });
 
 const app = document.getElementById('app');
-const VIEWS = ['accueil', 'services', 'zone', 'infos', 'contact', 'mentions'];
+const VIEWS = ['accueil', 'services', 'zone', 'etapes', 'contact', 'mentions'];
 const menu = document.getElementById('menu'), mbtn = document.getElementById('menubtn');
 const mobile = () => matchMedia('(max-width:760px)').matches;
 
