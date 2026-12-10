@@ -691,7 +691,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
           <div class="adr" data-p="b"><label for="a-to">Où le livre-t-on ?</label><input id="a-to" type="text" autocomplete="off" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="s-to"><ul class="sugg" id="s-to" role="listbox"></ul></div>
           <div class="opts" data-p="c"><div class="pick" data-name="type" role="group" aria-label="Quoi"><span class="pl">Quoi</span><button type="button" data-v="pli">Pli</button><button type="button" data-v="colis">Colis</button><button type="button" data-v="volumineux">Volumineux</button></div>
           <div class="pick quand" data-name="quand" role="group" aria-label="Quand"><span class="pl">Quand</span><button type="button" data-v="now">Urgent<small>dans l'heure</small></button><button type="button" data-v="today" aria-pressed="true" id="q-today">Aujourd'hui<small>8 h – 18 h</small></button><button type="button" data-v="later">Plus tard<small>jour et créneau</small></button></div>
-          <div class="pick two" data-name="veh" role="group" aria-label="Véhicule"><span class="pl">Véhicule</span><button type="button" data-v="scooter" aria-pressed="true">Scooter</button><button type="button" data-v="voiture">Voiture</button></div>
+          <div class="pick two" data-name="veh" role="group" aria-label="Véhicule"><span class="pl">Véhicule</span><button type="button" data-v="scooter" aria-pressed="false">Scooter</button><button type="button" data-v="voiture" aria-pressed="false">Voiture</button></div>
           <div class="later hidden" id="later"><input type="date" id="f-date" aria-label="Jour"><div class="slots" id="slots" role="group" aria-label="Créneau"><button type="button" data-v="07:00" data-l="Avant 8 h">Avant 8 h<small>majoré</small></button><button type="button" data-v="08:00" data-l="8 h – 10 h">8 h – 10 h</button><button type="button" data-v="10:00" data-l="10 h – 12 h" aria-pressed="true">10 h – 12 h</button><button type="button" data-v="12:00" data-l="12 h – 14 h">12 h – 14 h</button><button type="button" data-v="14:00" data-l="14 h – 16 h">14 h – 16 h</button><button type="button" data-v="16:00" data-l="16 h – 18 h">16 h – 18 h</button><button type="button" data-v="19:00" data-l="Après 18 h">Après 18 h<small>majoré</small></button></div></div>
           <label class="tog promo"><input type="checkbox" id="f-ret"><span class="tt"><b>J'ai aussi un colis ou un pli à faire revenir de <span id="ret-to">l'adresse de livraison</span></b><small>Retour vers le départ, dans les 30 min</small></span><em class="badge" id="ret-badge">−50&nbsp;%</em></label></div>
         </div>
@@ -818,11 +818,12 @@ const eur = n => n.toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 
 const TITLES = ['Où et quoi', 'Votre prix', 'Consignes', 'Facturation', 'Vos informations'];
 const MTITLES = { a: 'Départ', b: 'Arrivée', c: 'Votre demande' };
 const SUBS = ['a', 'b', 'c'];
-const st = { step: 1, sub: 'a', from: null, to: null, type: null, quand: 'today', veh: 'scooter', fact: 'moi', q: null, demo: false };
+const st = { step: 1, sub: 'a', from: null, to: null, type: null, quand: 'today', veh: null, fact: 'moi', q: null, demo: false };
 
 // --- boutons de choix (Quoi, Quand, Qui réceptionne) ---
 form.querySelectorAll('.pick').forEach(g => g.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (g.dataset.name === 'veh' && st.veh === b.dataset.v && st.type !== 'volumineux') { st.veh = null; b.setAttribute('aria-pressed', 'false'); invalidate(); return; }
   g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   st[g.dataset.name] = b.dataset.v; g.classList.remove('bad');
   if (g.dataset.name === 'quand') $('later').classList.toggle('hidden', b.dataset.v !== 'later');
@@ -982,7 +983,7 @@ function setStep(n, quiet) { retTo();
   $('tprog').textContent = 'Étape ' + num + ' sur 7'; $('pbar').style.width = (num / 7 * 100) + '%';
   if (n === 2) {
     const quand = { now: 'Urgent, dans l’heure', today: 'Aujourd’hui, 8 h – 18 h', tomorrow: 'Demain, 8 h – 18 h', later: 'Le ' + $('f-date').value.split('-').reverse().join('/') + ', ' + st.slotL }[st.quand];
-    const rows = [['Départ', st.from?.label], ['Arrivée', st.to?.label], ['Envoi', { pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' }[st.type] + ', en ' + st.veh + ($('f-ret').checked ? ', avec retour' : '')], ['Quand', quand]];
+    const rows = [['Départ', st.from?.label], ['Arrivée', st.to?.label], ['Envoi', { pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' }[st.type] + (st.veh ? ', en ' + st.veh : '') + ($('f-ret').checked ? ', avec retour' : '')], ['Quand', quand]];
     $('recap').innerHTML = rows.map(r => '<p><b>' + r[0] + '</b><span></span></p>').join('');
     $('recap').querySelectorAll('span').forEach((s, i) => s.textContent = rows[i][1]);
   }
@@ -1048,7 +1049,7 @@ form.addEventListener('submit', async e => {
     if (st.q) return setStep(3);
     if (!kind($('f-contact').value)) return mark([$('f-contact')]);
     const btn = $('send'); btn.disabled = true; btn.textContent = 'Calcul…';
-    const body = { from: st.from, to: st.to, type: st.type, vehicule: st.veh, quand: st.quand === 'tomorrow' ? 'later' : st.quand, date: st.quand === 'tomorrow' ? iso(tomorrow) : $('f-date').value, heure: st.quand === 'tomorrow' ? '08:00' : st.slot, creneau: st.quand === 'later' ? st.slotL : st.quand === 'tomorrow' ? 'Demain 8 h – 18 h' : '', retour: $('f-ret').checked, contact: $('f-contact').value.trim(), website: $('f-hp').value };
+    const body = { from: st.from, to: st.to, type: st.type, vehicule: st.veh || (st.type === 'volumineux' ? 'voiture' : 'scooter'), quand: st.quand === 'tomorrow' ? 'later' : st.quand, date: st.quand === 'tomorrow' ? iso(tomorrow) : $('f-date').value, heure: st.quand === 'tomorrow' ? '08:00' : st.slot, creneau: st.quand === 'later' ? st.slotL : st.quand === 'tomorrow' ? 'Demain 8 h – 18 h' : '', retour: $('f-ret').checked, contact: $('f-contact').value.trim(), website: $('f-hp').value };
     let j = null;
     try { const r = await fetch(CONFIG.api + '/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); if ((r.headers.get('content-type') || '').includes('json')) j = await r.json(); } catch { /* démo */ }
     btn.disabled = false;
