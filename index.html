@@ -494,7 +494,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
  .hlinks{display:flex;flex-direction:column;gap:8px;margin:0}
  .hlinks button{background:none;border:1px solid var(--rule);color:#fff;font-weight:700;font-size:15px;min-height:46px;text-align:left;padding:0 14px}
 }
-.dlead{display:none}
+.dlead{display:none}.dlead span{display:block;white-space:nowrap}
 .nav{margin:-6px 0 18px;border:1.5px solid var(--yel);color:var(--yel);font-weight:800;padding:12px 14px;text-align:center;font-size:15px}
 .hright .keys small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 #ret-to{white-space:normal}.tog.promo .tt b{padding-right:58px}
@@ -537,7 +537,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
         <div class="hleft">
           <h1 class="disp">Livré. Point.</h1>
           <p class="lead">Coursier en scooter et en voiture.<br><b>Zone desservie :</b> Alpes-Maritimes, Var, Monaco.</p>
-          <p class="dlead">Coursier en scooter et en voiture sur les Alpes-Maritimes, le Var et Monaco.</p>
+          <p class="dlead" id="dlead"><span>Coursier</span><span>en scooter et en voiture</span><span>sur les Alpes-Maritimes, le Var et Monaco</span></p>
           <div class="hsteps"><p class="hh">Comment ça marche</p>
             <ol>
               <li><span class="num">1</span><div><b>Je calcule mon tarif et je paie</b><small>Dès que le paiement est fait, la course est confirmée par SMS.</small></div></li>
@@ -707,6 +707,7 @@ function render() {
   app.classList.toggle('hl', tarif && !mobile());
   app.classList.toggle('home', view === 'accueil' && !(tarif && mobile()));
   setMenu(false);
+  if (window.fitLead) requestAnimationFrame(fitLead);
   if (tarif && !mobile()) document.getElementById('a-from').focus({ preventScroll: true });
 }
 function go(v) { location.hash = v === 'accueil' ? '' : v; if (v === 'accueil') render(); }
@@ -724,6 +725,8 @@ document.getElementById('tback').addEventListener('click', () => (window.formBac
   const ul = document.getElementById('spics');
   rows.forEach(r => { const li = document.createElement('li'); const ic = r.querySelector('.sic').cloneNode(true); li.append(ic, r.querySelector('.skind').textContent); li.dataset.go = 'services'; ul.append(li); });
 })();
+function fitLead() { const el = document.getElementById('dlead'); if (!el || !el.offsetParent) return; el.style.fontSize = '100px'; const w = el.lastElementChild.scrollWidth, av = el.clientWidth; el.style.fontSize = Math.floor(100 * av / w) + 'px'; }
+addEventListener('resize', fitLead); document.fonts && document.fonts.ready.then(fitLead);
 addEventListener('hashchange', render);
 addEventListener('resize', render);
 render();
