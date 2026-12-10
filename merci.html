@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061d45">
+<meta name="robots" content="noindex">
+<title>Course réservée · Azur Express Delivery</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0a3d91;--navy:#061d45;--yel:#ffcc00;--mut:#d4e3ff;--rule:#285aa8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--blue);color:#fff;display:grid;grid-template-rows:auto 1fr;min-height:100dvh}
+header{background:var(--navy);padding:8px max(2vw,14px);display:flex;align-items:center}
+.logo{color:#fff;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.logo span{position:relative;display:inline-block;padding:3px 10px 4px;line-height:.88}
+.logo i{position:absolute;left:0;right:0;top:50%;height:9px;background:var(--yel);transform:skewX(-18deg)}
+.logo b{position:relative;display:block;font:italic 400 26px Anton,Impact,sans-serif}
+.logo small{position:relative;display:block;font:italic 400 11px Anton,Impact,sans-serif;margin-top:2px}
+main{padding:clamp(24px,6vh,72px) max(5vw,18px);max-width:900px}
+.tick{width:clamp(56px,10vh,96px);height:clamp(56px,10vh,96px);color:var(--yel)}
+h1{font:400 clamp(40px,8vh,84px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:clamp(10px,2vh,20px) 0 clamp(14px,3vh,28px)}
+ol{list-style:none;margin:0 0 clamp(18px,4vh,40px);padding:0;border-top:1px solid var(--rule)}
+li{display:grid;grid-template-columns:clamp(34px,5vh,48px) 1fr;gap:14px;align-items:baseline;padding:clamp(10px,2vh,18px) 0;border-bottom:1px solid var(--rule);font-size:clamp(15px,2.2vh,20px)}
+li b{font:400 clamp(22px,3.4vh,32px)/1 Anton,Impact,sans-serif;color:var(--yel)}
+li span{color:var(--mut)}li strong{color:#fff}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;background:var(--yel);color:var(--navy);font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<header><a class="logo" href="./"><span><i></i><b>AZUR</b><small>EXPRESS DELIVERY</small></span></a></header>
+<main>
+  <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+  <h1>Course réservée</h1>
+  <ol>
+    <li><b>1</b><span><strong>Paiement enregistré.</strong> Votre carte est réservée ; elle n'est débitée qu'à la confirmation de la course.</span></li>
+    <li><b>2</b><span><strong>Confirmation par SMS</strong> sous 15 minutes, avec le nom du coursier.</span></li>
+    <li><b>3</b><span><strong>Reçu par e-mail</strong> à l'adresse indiquée.</span></li>
+  </ol>
+  <a class="btn" href="./">Retour au site</a>
+</main>
+</body>
+</html>

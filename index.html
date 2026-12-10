@@ -257,6 +257,26 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
  #v-zone .zinfo{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);align-items:start;padding:0}
  #v-zone .zl{font-size:clamp(15px,2.2vh,21px)}
 }
+/* parcours en 3 étapes */
+.steps{margin:0;font-size:13px;font-weight:700;color:#0a3d91;letter-spacing:.04em;text-transform:uppercase}
+.p2,.p3,[data-phase="2"] #p1,[data-phase="3"] #p1,[data-phase="3"] #p2{display:none}
+[data-phase="2"] #p2,[data-phase="3"] #p3{display:grid}
+.calc input[type=date],.calc input[type=time]{min-height:44px;padding:0 10px;border:1.5px solid #0a0a0a;border-radius:0;font-size:16px;background:#fff;color:#0f1a2b;width:100%}
+.seg{display:flex;gap:8px}.seg label{flex:1;flex-direction:row!important;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1.5px solid #0a0a0a;font-weight:600;cursor:pointer}
+.seg label:has(input:checked){background:#0a3d91;color:#fff;border-color:#0a3d91}.seg input{accent-color:#ffcc00}
+.cg2{display:flex;flex-direction:column;gap:8px}.cg2 label{flex-direction:row!important;align-items:flex-start;gap:8px;font-weight:500;font-size:13.5px;line-height:1.35}
+.cg2 input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--blue)}.cg2 a{color:#0a3d91}
+.calc .bad{border-color:#c0262d!important;box-shadow:0 0 0 2px rgba(192,38,45,.2)}
+.nav2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;font-size:13px}
+.prev{background:none;border:0;padding:0;color:#0a3d91;font:inherit;font-weight:700;cursor:pointer}
+.qa{margin-left:auto;color:#0a3d91;font-weight:600}
+.err{color:#c0262d;font-size:13px;margin:0}
+@media (min-width:761px) and (max-height:820px){.calc input[type=date],.calc input[type=time],#p2 input{min-height:38px}#p2{gap:6px 12px}.seg label{min-height:38px}}
+@media (max-width:760px){.cg2 label{font-size:13px}}
+.calc:is([data-phase="2"],[data-phase="3"]) :is(h2,.who,#p-ht,.snote){display:none!important}
+.calc:is([data-phase="2"],[data-phase="3"]) .price{padding:8px 14px;flex-wrap:nowrap;align-items:center}
+.calc:is([data-phase="2"],[data-phase="3"]) .price>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%}
+.calc:is([data-phase="2"],[data-phase="3"]) .price .big{font-size:26px;margin:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -277,7 +297,6 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 <main>
   <section class="ccol" aria-live="polite">
     <div class="inner">
-      <button class="back hidden" type="button" id="back">← Retour</button>
 
       <div class="view" id="v-accueil">
         <h1 class="disp">Livré. Point.</h1>
@@ -347,17 +366,32 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
         </div>
         <div class="lock" id="lock"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p>Tarif verrouillé. Il manque : <b id="miss">nom, téléphone, e-mail</b>.</p></div>
         <div id="step2" class="s2 hidden">
-          <div class="g">
+          <p class="steps" id="steps"><b id="st-n">1</b>/3 · <span id="st-t">Votre tarif</span></p>
+          <div class="g" id="p1">
             <label>Destination<select id="f-dest"></select></label>
             <label>Type d'envoi<select id="f-type"><option value="pli">Pli ou document</option><option value="colis">Petit colis, moins de 20 kg</option><option value="caisses">Caisses ou cartons</option><option value="contrat">Contrat régulier</option></select></label>
             <label>Créneau<select id="f-cren"><option value="jour">Semaine, 8 h – 19 h</option><option value="soir">Soir ou samedi</option><option value="dim">Dimanche ou férié</option></select></label>
             <div class="chk"><label><input type="checkbox" id="f-ar">Aller-retour</label><label><input type="checkbox" id="f-urg">Urgent, moins d'1 h</label></div>
+          </div>
+          <div class="g p2" id="p2">
+            <label class="full">Adresse d'enlèvement *<input type="text" id="f-from" autocomplete="off" placeholder="N°, rue, ville (ou hôtel, port, yacht)"></label>
+            <label class="full">Adresse de livraison *<input type="text" id="f-to" autocomplete="off" placeholder="N°, rue, ville"></label>
+            <label>Date *<input type="date" id="f-date"></label>
+            <label>Heure d'enlèvement *<input type="time" id="f-heure" step="900"></label>
+            <label class="full"><input type="text" id="f-note" aria-label="Précisions" placeholder="Précisions : code, étage, bateau, objet…"></label>
+          </div>
+          <div class="g p3" id="p3">
+            <label>Nom du destinataire *<input type="text" id="f-dnom"></label>
+            <label>Tél. du destinataire *<input type="tel" id="f-dtel" placeholder="06 12 34 56 78"></label>
+            <div class="full seg" role="radiogroup" aria-label="Vous êtes"><label><input type="radio" name="statut" value="pro" checked>Professionnel</label><label><input type="radio" name="statut" value="part">Particulier</label></div>
+            <div class="full cg2"><label><input type="checkbox" id="f-cgv">J'accepte les <a href="#mentions" data-go="mentions">CGV</a> *</label><label id="l-exec" class="hidden"><input type="checkbox" id="f-exec">Je demande l'exécution immédiate de la course et renonce à mon droit de rétractation *</label></div>
           </div>
           <div class="stick">
           <div class="price" id="price"><div><p id="p-sub"></p><p class="big" id="p-ttc"></p></div><p id="p-ht" style="text-align:right"></p></div>
           <div class="price hidden" id="devis"><p><b>Contrat régulier : sur devis.</b> Nous vous rappelons sous 2 heures avec une proposition.</p></div>
           <button class="go" type="submit" id="send">Valider et réserver</button>
           <div class="ok hidden" id="ok" role="status"></div>
+          <p class="nav2"><button type="button" class="prev hidden" id="prev">← Étape précédente</button><a class="qa wa-q" id="qa" href="#" target="_blank" rel="noopener">Une question avant de payer ?</a></p>
             <p class="sm snote">Prix TTC · attente 15 min incluse</p>
           </div>
         </div>
@@ -388,7 +422,8 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 {
 const CONFIG = {
   whatsapp: '33XXXXXXXXX',            // numéro au format international, sans + ni espaces
-  formEndpoint: ''                     // adresse Formspree (https://formspree.io/f/xxxx) pour recevoir les demandes
+  formEndpoint: '',                    // adresse Formspree (https://formspree.io/f/xxxx) pour les demandes de contrat sur devis
+  checkoutEndpoint: '/api/checkout'    // fonction Cloudflare qui crée le paiement Stripe
 };
 const WA = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent("Bonjour, je souhaite une course.\nDépart : \nArrivée : \nHeure souhaitée : \nType d'envoi : ");
 document.querySelectorAll('.wa-link').forEach(a => { a.href = WA; a.target = '_blank'; a.rel = 'noopener'; });
@@ -412,7 +447,6 @@ function render() {
   document.querySelectorAll('[data-go]').forEach(b => b.dataset.go === view && !b.classList.contains('logo') ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   app.classList.toggle('tarif', tarif && mobile());
   app.classList.toggle('hl', tarif && !mobile());
-  document.getElementById('back').classList.toggle('hidden', view === 'accueil' || history.length < 2);
   setMenu(false);
   if (tarif && !mobile()) document.getElementById('f-nom').focus({ preventScroll: true });
 }
@@ -425,7 +459,6 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-tarif]')) { e.preventDefault(); openTarif(); }
 });
 mbtn.addEventListener('click', () => setMenu(!menu.classList.contains('on')));
-document.getElementById('back').addEventListener('click', back);
 document.getElementById('tback').addEventListener('click', back);
 addEventListener('hashchange', render);
 addEventListener('resize', render);
@@ -465,28 +498,99 @@ function calc() {
   const ttc = Math.round(ht * 120) / 100;
   $('price').classList.toggle('hidden', devis);
   $('devis').classList.toggle('hidden', !devis);
-  $('send').textContent = devis ? 'Être rappelé' : 'Valider et réserver';
   $('p-sub').textContent = (car ? 'Voiture' : 'Scooter') + ' · ' + d[0];
   $('p-ttc').textContent = eur(ttc);
   $('p-ht').textContent = eur(ht) + ' HT · ' + ($('f-ar').checked ? 'aller-retour' : 'aller simple') + (maj ? ', majoration ' + Math.round(maj * 100) + ' %' : '');
   quote = { nom: $('f-nom').value.trim(), telephone: $('f-tel').value.trim(), email: $('f-email').value.trim(), destination: d[0], type, creneau: cren, aller_retour: $('f-ar').checked, urgent: $('f-urg').checked, vehicule: car ? 'voiture' : 'scooter', prix_ht: devis ? 'devis' : ht, prix_ttc: devis ? 'devis' : ttc };
+  quote.ttcNum = ttc; quote.devis = devis;
   $('ok').classList.add('hidden'); $('send').classList.remove('hidden');
+  if (devis && phase > 1) setPhase(1); else updateBtn();
 }
-$('calc').addEventListener('input', calc);
+$('calc').addEventListener('input', e => { e.target.classList.remove('bad'); calc(); });
 $('calc').addEventListener('change', calc);
+
+// parcours : 1 tarif · 2 où et quand · 3 destinataire et paiement
+let phase = 1;
+const TITLES = ['Votre tarif', 'Où et quand', 'Destinataire et paiement'];
+function updateBtn() {
+  if (!quote) return;
+  $('send').textContent = quote.devis ? 'Être rappelé' : phase < 3 ? 'Continuer →' : 'Payer ' + eur(quote.ttcNum) + ' →';
+  $('steps').classList.toggle('hidden', !!quote.devis);
+  $('prev').classList.toggle('hidden', phase === 1);
+  const msg = 'Bonjour, une question avant de payer ma course : ' + quote.vehicule + ', ' + quote.destination + (quote.devis ? '' : ', ' + quote.prix_ttc + ' € TTC') + '.';
+  $('qa').href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg);
+  $('qa').textContent = quote.devis ? 'Une question ?' : 'Une question avant de payer ?';
+}
+function setPhase(n) {
+  phase = n; $('calc').dataset.phase = n;
+  $('st-n').textContent = n; $('st-t').textContent = TITLES[n - 1];
+  $('ok').classList.add('hidden'); $('send').classList.remove('hidden');
+  updateBtn();
+  const first = { 2: 'f-from', 3: 'f-dnom' }[n]; if (first && !mobile()) $(first).focus({ preventScroll: true });
+  $('tarif').scrollTop = 0;
+}
+$('prev').addEventListener('click', () => setPhase(phase - 1));
+const iso = d => d.toISOString().slice(0, 10);
+const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+const maxD = new Date(today); maxD.setDate(maxD.getDate() + 6);
+$('f-date').min = iso(today); $('f-date').max = iso(maxD); $('f-date').value = iso(today);
+document.querySelectorAll('input[name=statut]').forEach(r => r.addEventListener('change', () => $('l-exec').classList.toggle('hidden', statut() !== 'part')));
+const statut = () => document.querySelector('input[name=statut]:checked').value;
+function check(n) {
+  const bad = [];
+  const need = (id, ok) => { if (!ok) bad.push($(id)); };
+  if (n === 2) {
+    need('f-from', $('f-from').value.trim().length >= 5);
+    need('f-to', $('f-to').value.trim().length >= 5);
+    const d = $('f-date').value; need('f-date', d && d >= $('f-date').min && d <= $('f-date').max);
+    need('f-heure', !!$('f-heure').value);
+  }
+  if (n === 3) {
+    need('f-dnom', $('f-dnom').value.trim().length >= 2);
+    need('f-dtel', $('f-dtel').value.replace(/\D/g, '').length >= 10);
+    need('f-cgv', $('f-cgv').checked);
+    if (statut() === 'part') need('f-exec', $('f-exec').checked);
+  }
+  bad.forEach(el => el.classList.add('bad'));
+  if (bad.length) bad[0].focus();
+  return !bad.length;
+}
+function showMsg(title, text, wa) {
+  const okBox = $('ok'); okBox.textContent = '';
+  const b = document.createElement('b'); b.textContent = title + ' '; okBox.append(b, text);
+  if (wa) { const a = document.createElement('a'); a.href = $('qa').href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ' Écrivez-nous sur WhatsApp.'; a.style.color = '#0a3d91'; okBox.append(a); }
+  okBox.classList.remove('hidden');
+}
 $('calc').addEventListener('submit', async e => {
   e.preventDefault(); if (!quote) return;
-  const okBox = $('ok'); $('send').disabled = true;
-  let sent = false;
-  if (CONFIG.formEndpoint) {
-    try { const r = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(quote) }); sent = r.ok; } catch (err) { sent = false; }
+  if (quote.devis) {
+    $('send').disabled = true; let sent = false;
+    if (CONFIG.formEndpoint) {
+      try { const r = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(quote) }); sent = r.ok; } catch (err) { sent = false; }
+    }
+    $('send').disabled = false;
+    if (sent) { showMsg('Demande reçue.', 'Nous vous rappelons sous 2 heures au ' + quote.telephone + '.'); $('send').classList.add('hidden'); }
+    else showMsg('Envoi impossible pour le moment.', '', true);
+    return;
   }
-  okBox.textContent = '';
-  const b = document.createElement('b');
-  if (sent) { b.textContent = 'Demande reçue. '; okBox.append(b, 'Nous confirmons la prise en charge par SMS au ' + quote.telephone + ' sous 15 minutes.'); }
-  else { b.textContent = 'Dernière étape : '; const a = document.createElement('a'); a.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Bonjour, je valide ma course : ' + quote.destination + ', ' + quote.vehicule + ', ' + (quote.prix_ttc === 'devis' ? 'contrat sur devis' : quote.prix_ttc + ' € TTC') + '. ' + quote.nom + ', ' + quote.telephone); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'envoyez votre validation sur WhatsApp'; a.style.color = '#0a3d91'; okBox.append(b, a, '.'); }
-  okBox.classList.remove('hidden'); $('send').classList.add('hidden'); $('send').disabled = false;
+  if (phase < 3) { if (phase === 1 || check(2)) setPhase(phase + 1); return; }
+  if (!check(3)) return;
+  const body = {
+    nom: quote.nom, telephone: quote.telephone, email: quote.email,
+    dest: +sel.value, type: $('f-type').value, creneau: $('f-cren').value, aller_retour: $('f-ar').checked, urgent: $('f-urg').checked,
+    depart: $('f-from').value.trim(), arrivee: $('f-to').value.trim(), date: $('f-date').value, heure: $('f-heure').value, note: $('f-note').value.trim(),
+    dest_nom: $('f-dnom').value.trim(), dest_tel: $('f-dtel').value.trim(), statut: statut(), cgv: $('f-cgv').checked, execution_immediate: $('f-exec').checked
+  };
+  $('send').disabled = true; $('send').textContent = 'Redirection vers le paiement…';
+  try {
+    const r = await fetch(CONFIG.checkoutEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.url) { location.href = j.url; return; }
+    showMsg('Paiement indisponible.', j.error || 'Le paiement en ligne n’est pas encore activé.', true);
+  } catch (err) { showMsg('Paiement indisponible.', 'Vérifiez votre connexion.', true); }
+  $('send').disabled = false; updateBtn();
 });
+setPhase(1);
 }
 </script>
 </body>
