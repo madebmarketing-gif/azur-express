@@ -14,7 +14,6 @@ export async function onRequestPost({ request, env }) {
 
   const bad = [];
   if (!b.cgv) bad.push('acceptation des CGV');
-  if (txt(b.consignes, 600).length < 8) bad.push('consignes pour le coursier');
   if (d.kind === 'email' && digits(b.tel_coursier).length < 10) bad.push('votre téléphone');
   if (d.kind === 'fixe' && contactKind(b.email_suivi) !== 'email') bad.push('votre e-mail');
   if (soc && (txt(b.societe).length < 2 || txt(b.soc_adresse).length < 5 || contactKind(b.soc_email) !== 'email')) bad.push('raison sociale, adresse et e-mail de la société');
@@ -36,7 +35,7 @@ export async function onRequestPost({ request, env }) {
   const label = (d.vehicule === 'voiture' ? 'Voiture' : 'Scooter') + ' · ' + d.zoneFrom + ' → ' + d.zoneTo + (d.retour ? ' · aller-retour' : '');
   const meta = {
     demande: d.id, depart: txt(d.from.label, 300), arrivee: txt(d.to.label, 300), quand: d.quand === 'later' ? d.date + ' ' + d.heure : d.quand === 'now' ? 'urgent, dans l\'heure' : 'aujourd\'hui',
-    type: d.type, retour: d.retour ? 'oui' : 'non', telephone: phone, suivi: d.kind === 'mobile' ? 'SMS' : 'e-mail', consignes: txt(b.consignes, 480),
+    type: d.type, retour: d.retour ? 'oui' : 'non', telephone: phone, suivi: d.kind === 'mobile' ? 'SMS' : 'e-mail', consignes: txt(b.consignes, 480) || 'Aucune consigne',
     facture: soc ? 'société' : 'particulier', facture_nom: factNom, facture_adresse: factAdr,
     preuve_livraison: preuve, prix_ht: String(d.ht + optHT), prix_ttc: String(totalTTC), supplement_km: String(d.extraKm || 0), cgv_et_execution_immediate: 'acceptées', cle: d.idKey
   };

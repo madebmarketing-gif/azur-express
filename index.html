@@ -446,7 +446,7 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
 @media (max-width:760px){.st[data-s="3"] .cons textarea{min-height:96px}.proof{grid-template-columns:1fr 1fr}.proof .pl{grid-column:1/-1}.warn{font-size:13px;padding:8px 10px}}
 @media (min-width:761px) and (max-height:820px){.st[data-s="3"] .cons textarea{min-height:70px}.calc[data-step="3"] .price{display:none!important}}
 .proof{grid-template-columns:1fr 1fr}.proof .pl{grid-column:1/-1}.proof .ck span{line-height:1.25}
-@media (max-width:760px){.calc[data-step="3"] .price{display:none!important}}
+@media (max-width:760px){.calc[data-step="3"] .price{display:none!important}.st[data-s="3"] .cons textarea{min-height:0;height:88px}}
 @media (min-width:761px) and (max-height:820px){.st[data-s="3"] .cons textarea{height:84px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -547,9 +547,9 @@ footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
           <input type="text" name="website" id="f-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         </div>
         <div class="st" data-s="3">
-          <p class="warn"><b>Attention :</b> indiquez bien le nom de la personne à qui remettre le pli.</p>
-          <label class="cons">Consignes pour le coursier<textarea id="f-cons" rows="5" placeholder="Ex. : à remettre à M. Durand, 06 12 34 56 78, code 1234, 3e étage. Au départ : à récupérer à la réception."></textarea></label>
-          <div class="proof"><span class="pl">Preuve de remise</span><label class="ck"><input type="checkbox" id="f-photo"><span>Photo de la remise <em class="optp" id="op-photo"></em></span></label><label class="ck"><input type="checkbox" id="f-sign"><span>Signature du destinataire <em class="optp" id="op-sign"></em></span></label></div>
+          <p class="warn"><b>Attention :</b> indiquez bien le nom de la personne à qui remettre le pli ou chez qui le récupérer, ses numéros de téléphone, et toute précision utile pour le coursier.</p>
+          <label class="cons"><textarea id="f-cons" rows="4" aria-label="Consignes pour le coursier" placeholder="Ex. : à remettre à M. Durand, 06 12 34 56 78, code 1234, 3e étage. Au départ : à récupérer à la réception."></textarea></label>
+          <div class="proof"><span class="pl">Souhaitez-vous une preuve de livraison ?</span><label class="ck"><input type="checkbox" id="f-photo"><span>Photo à la livraison <em class="optp" id="op-photo"></em></span></label><label class="ck"><input type="checkbox" id="f-sign"><span>Signature du destinataire <em class="optp" id="op-sign"></em></span></label></div>
           <label class="ck"><input type="checkbox" id="f-cgv"><span>J'accepte les <a href="#mentions" data-go="mentions">CGV</a> et l'exécution immédiate de la course</span></label>
         </div>
         <div class="st" data-s="4">
@@ -674,7 +674,8 @@ $('f-same').addEventListener('change', e => { if (e.target.checked && st.from) $
 ['f-ret', 'f-date'].forEach(id => $(id).addEventListener('change', invalidate));
 $('f-ret').addEventListener('change', e => { $('ret-badge').innerHTML = e.target.checked ? '−50&nbsp;% appliqué ✓' : '−50&nbsp;%'; });
 $('f-contact').addEventListener('input', () => { invalidate(); hint(); });
-form.addEventListener('input', e => e.target.classList?.remove('bad'));
+form.addEventListener('input', e => { e.target.classList?.remove('bad'); if (e.target.id === 'f-cons') st.noCons = false; });
+form.addEventListener('change', e => { if (e.target.id === 'f-cgv' && e.target.checked) { e.target.closest('.ck').classList.remove('bad'); $('msg').classList.add('hidden'); } });
 form.addEventListener('change', e => e.target.closest?.('.ck')?.classList.remove('bad'));
 
 // --- saisie d'adresses : Google si une clé est fournie, sinon Base Adresse Nationale (+ Monaco) ---
@@ -880,8 +881,9 @@ form.addEventListener('submit', async e => {
     return;
   }
   if (st.step === 3) {
-    const bad = []; if ($('f-cons').value.trim().length < 8) bad.push($('f-cons')); if (!$('f-cgv').checked) bad.push($('f-cgv').closest('.ck'));
-    if (mark(bad)) setStep(4); return;
+    if (!$('f-cgv').checked) { mark([$('f-cgv').closest('.ck')]); $('f-cgv').closest('.ck').scrollIntoView({ block: 'center', behavior: 'smooth' }); return showMsg('Cochez l’acceptation des CGV pour continuer.'); }
+    if (!$('f-cons').value.trim() && !st.noCons) { st.noCons = true; $('f-cons').classList.add('bad'); $('f-cons').scrollIntoView({ block: 'center', behavior: 'smooth' }); return showMsg('Êtes-vous sûr de n’avoir aucune consigne pour le coursier ? Si oui, appuyez de nouveau sur « Continuer ».'); }
+    $('msg').classList.add('hidden'); setStep(4); return;
   }
   if (st.step === 4) return;
   // étape 5 : paiement
