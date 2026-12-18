@@ -31,3 +31,8 @@ Liaison KV facultative mais recommandée : `ANTISCAN` (compteurs anti-scan).
 Compte de service Google : console.cloud.google.com → créer un projet → activer « Google Sheets API » → Comptes de service → créer → Clés → JSON. Partager le Sheet avec l'e-mail du compte de service en « Éditeur ».
 
 Saisie d'adresses : `CONFIG.googleKey` dans index.html (clé Google « Places API (New) » limitée au nom de domaine du site). Vide = Base Adresse Nationale (gratuite, sans les noms d'hôtels ni Monaco, Monaco étant ajouté à la main).
+
+
+## Calculette interne /cotation (Cloudflare Access)
+Variables supplémentaires : ACCESS_TEAM (nom de l'équipe Zero Trust, ex. « azurexpress »), ACCESS_AUD (Application Audience tag de l'application Access), ADMIN_EMAIL (e-mail(s) autorisé(s)), SUMUP_API_KEY, SUMUP_MERCHANT_CODE.
+Application Access à protéger : `/cotation*`, `/api/cote*`, `/api/sumup*`.

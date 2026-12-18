@@ -49,7 +49,7 @@ td.off{opacity:.35;cursor:not-allowed}
 @media (min-width:761px){body{padding:32px}.wrap{max-width:900px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.top,.demo{grid-column:1/-1}.card{margin:0 0 16px}}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Cotation</h1><span>Usage interne · non référencé</span></div>
-<p class="demo">Estimation (mode démo) : les prix réels de la grille arriveront avec le serveur Cloudflare.</p>
+<p class="demo" id="mode">Connexion à la grille…</p>
 <div>
 <div class="card">
  <div class="adr"><label class="f" for="a-from">Départ</label><input id="a-from" autocomplete="off" placeholder="Adresse, hôtel, port…"><ul id="s-from"></ul></div>
@@ -74,7 +74,8 @@ td.off{opacity:.35;cursor:not-allowed}
 <div class="card pay" id="pay">
  <label class="f">À encaisser</label>
  <div class="amt" id="p-amt"></div><div class="det" id="p-det"></div>
- <a class="btn" id="sumup" href="https://me.sumup.com/" target="_blank" rel="noopener">Ouvrir SumUp (montant copié) →</a>
+ <button type="button" class="btn" id="sumup">Créer le lien de paiement SumUp →</button>
+ <div id="link" hidden><input id="l-url" readonly style="width:100%;margin:10px 0 6px;padding:10px;border:1.5px solid var(--line);border-radius:10px;font:14px Inter,sans-serif"><a class="btn sec" id="l-sms" href="#">Envoyer par SMS</a><button type="button" class="btn sec" id="l-copy">Copier le lien</button><p class="hint">Lien valable 30 minutes.</p></div>
  <button type="button" class="btn sec" id="copy">Copier le montant</button>
 </div>
 </div>
@@ -82,7 +83,7 @@ td.off{opacity:.35;cursor:not-allowed}
 <script>
 const $ = id => document.getElementById(id);
 const eur = n => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 });
-const st = { from: null, to: null, type: 'pli', marge: 0, sel: null };
+const st = { from: null, to: null, type: 'pli', marge: 0, sel: null, srv: null, live: null, seq: 0 };
 const PLACES = [
   ['carlton', 'Carlton, 58 boulevard de la Croisette, Cannes', 'Cannes', '06400', 43.5513, 7.0283],
   ['martinez', 'Hôtel Martinez, 73 boulevard de la Croisette, Cannes', 'Cannes', '06400', 43.5490, 7.0306],
@@ -124,7 +125,7 @@ async function suggest(q) {
 }
 function field(inp, ul, key) {
   let t = 0, items = [];
-  const choose = p => { ul.innerHTML = ''; inp.value = p.label; st[key] = p; calc(); if (key === 'from') $('a-to').focus(); else inp.blur(); };
+  const choose = p => { ul.innerHTML = ''; inp.value = p.label; st[key] = p; fetchSrv(); if (key === 'from') $('a-to').focus(); else inp.blur(); };
   inp.addEventListener('input', () => { st[key] = null; calc(); clearTimeout(t); const v = inp.value.trim(); if (v.length < 3) { ul.innerHTML = ''; return; }
     t = setTimeout(async () => { items = await suggest(v); ul.innerHTML = ''; items.forEach(p => { const li = document.createElement('li'); li.textContent = p.label; li.addEventListener('mousedown', e => e.preventDefault()); li.addEventListener('click', () => choose(p)); ul.append(li); }); }, 250); });
   inp.addEventListener('blur', () => setTimeout(() => ul.innerHTML = '', 150));
@@ -133,6 +134,7 @@ function field(inp, ul, key) {
 field($('a-from'), $('s-from'), 'from'); field($('a-to'), $('s-to'), 'to');
 // même estimation que le formulaire du site (démo), marge appliquée au HT puis arrondie à 5 €
 function price(veh, quand) {
+  if (st.live && st.srv) { const q = st.srv[veh + '_' + quand]; if (!q) return null; const ht = Math.max(5, Math.round(q.ht * (1 + st.marge / 100) / 5) * 5); return { ht, ttc: Math.round(ht * (1 + (st.srv.tva ?? .2)) * 100) / 100, km: null, maj: q.majLabel }; }
   const r = x => x * Math.PI / 180, a = st.from, b = st.to;
   const km = 2 * 6371 * Math.asin(Math.sqrt(Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2)) * 1.5;
   const car = veh === 'voiture', base = Math.round(((car ? 45 : 35) + (car ? 2.27 : 1.55) * Math.max(0, km - 8)) / 5) * 5;
@@ -141,16 +143,29 @@ function price(veh, quand) {
   ht = Math.max(5, Math.round(ht * (1 + st.marge / 100) / 5) * 5);
   return { ht, ttc: Math.round(ht * 120) / 100, km: Math.round(km) };
 }
+async function fetchSrv() {
+  st.srv = null; if (!(st.from && st.to) || st.live === false) return calc();
+  const n = ++st.seq; $('hint').textContent = 'Calcul avec la grille…';
+  try {
+    const r = await fetch('/api/cote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ from: st.from, to: st.to, type: st.type, retour: $('ret').checked }) });
+    if (r.status === 404 || r.status === 405) { st.live = false; setMode(); return calc(); }
+    const j = await r.json(); if (n !== st.seq) return;
+    if (j.error) { $('hint').textContent = j.error; return; }
+    if (j.horsZone) { $('hint').textContent = 'Hors zone : prix sur devis.'; return; }
+    st.live = true; st.srv = j; setMode(); calc();
+  } catch { st.live = false; setMode(); calc(); }
+}
+function setMode() { $('mode').textContent = st.live ? 'Prix de la grille (Google Sheet), marge appliquée au HT.' : 'Estimation (mode démo) : la grille n’est pas encore branchée sur ce site.'; $('mode').style.background = st.live ? '#c8f0d4' : ''; }
 function calc() {
-  const ok = st.from && st.to;
+  const ok = st.from && st.to && (st.live === false || st.srv);
   document.querySelectorAll('td').forEach(td => {
     const off = st.type === 'volumineux' && td.dataset.v === 'scooter';
     td.classList.toggle('off', off);
     if (!ok || off) { td.innerHTML = off ? '<small>non adapté</small>' : '—'; return; }
-    const p = price(td.dataset.v, td.dataset.q);
+    const p = price(td.dataset.v, td.dataset.q); if (!p) { td.innerHTML = '—'; return; }
     td.innerHTML = '<b>' + eur(p.ttc) + '</b><small>' + eur(p.ht) + ' HT</small>';
   });
-  $('hint').textContent = ok ? 'Environ ' + price('scooter', 'today').km + ' km par la route. Touchez un prix pour l’encaisser.' : 'Saisissez les deux adresses.';
+  if (ok) $('hint').textContent = st.srv ? 'Zone ' + st.srv.zoneFrom + ' → Zone ' + st.srv.zoneTo + '. Touchez un prix pour l’encaisser.' : 'Environ ' + price('scooter', 'today').km + ' km par la route. Touchez un prix pour l’encaisser.'; else if (!(st.from && st.to)) $('hint').textContent = 'Saisissez les deux adresses.';
   if (st.sel && (!ok || (st.type === 'volumineux' && st.sel.dataset.v === 'scooter'))) st.sel = null;
   document.querySelectorAll('td').forEach(td => td.classList.toggle('sel', td === st.sel));
   $('pay').classList.toggle('on', !!st.sel);
@@ -161,8 +176,8 @@ function calc() {
   }
 }
 document.querySelectorAll('td').forEach(td => td.addEventListener('click', () => { if (td.classList.contains('off') || !st.from || !st.to) return; st.sel = td; calc(); if (innerWidth < 761) $('pay').scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
-$('type').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.type = b.dataset.v; $('type').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); calc(); });
-$('ret').addEventListener('change', calc);
+$('type').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.type = b.dataset.v; $('type').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fetchSrv(); });
+$('ret').addEventListener('change', fetchSrv);
 for (let m = -20; m <= 50; m += 5) $('m-sel').add(new Option((m > 0 ? '+' : '') + m + ' %', m));
 const setM = m => { st.marge = Math.max(-20, Math.min(50, m)); $('m-out').textContent = (st.marge > 0 ? '+' : '') + st.marge + ' %'; $('m-sel').value = st.marge; calc(); };
 $('m-').addEventListener('click', () => setM(st.marge - 5)); $('m+').addEventListener('click', () => setM(st.marge + 5));
@@ -170,5 +185,20 @@ $('m-sel').addEventListener('change', e => setM(+e.target.value)); $('m0').addEv
 const amount = () => st.sel ? price(st.sel.dataset.v, st.sel.dataset.q).ttc.toFixed(2).replace('.', ',') : '';
 const copy = async () => { try { await navigator.clipboard.writeText(amount()); } catch {} };
 $('copy').addEventListener('click', async () => { await copy(); $('copy').textContent = 'Copié : ' + amount() + ' €'; setTimeout(() => $('copy').textContent = 'Copier le montant', 1500); });
-$('sumup').addEventListener('click', copy);
+$('sumup').addEventListener('click', async () => {
+  if (!st.sel) return;
+  if (!st.live) { await copy(); window.open('https://me.sumup.com/', '_blank'); return; }
+  const btn = $('sumup'); btn.disabled = true; btn.textContent = 'Création du lien…';
+  try {
+    const r = await fetch('/api/sumup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amount: price(st.sel.dataset.v, st.sel.dataset.q).ttc, description: 'Course Azur Express · ' + $('p-det').textContent }) });
+    const j = await r.json();
+    if (!j.url) throw new Error(j.error || 'Erreur SumUp');
+    $('link').hidden = false; $('l-url').value = j.url;
+    $('l-sms').href = 'sms:?&body=' + encodeURIComponent('Azur Express Delivery – votre lien de paiement (' + $('p-amt').textContent + ') : ' + j.url);
+    btn.textContent = 'Nouveau lien SumUp →';
+  } catch (e) { btn.textContent = e.message + ' – réessayer'; }
+  btn.disabled = false;
+});
+$('l-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('l-url').value); $('l-copy').textContent = 'Lien copié'; } catch {} });
+fetch('/api/cote', { method: 'OPTIONS' }).then(r => { st.live = r.status === 404 ? false : null; if (st.live === false) setMode(); else $('mode').textContent = 'Grille prête.'; }).catch(() => { st.live = false; setMode(); });
 </script></body></html>
