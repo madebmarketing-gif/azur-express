@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Cotation · Azur Express</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0a3d91;--navy:#061d45;--yel:#ffcc00;--line:#c7d0dd;--soft:#eaf1fd}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--navy);color:var(--navy);min-height:100vh;padding:16px 12px 40px}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:12px}
+.top h1{font:400 26px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;letter-spacing:.01em}
+.top span{font-size:12px;color:#d4e3ff}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 22px 50px -18px rgba(0,0,0,.55);margin-bottom:12px}
+label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
+.adr{position:relative;margin-bottom:10px}
+.adr input{width:100%;font:500 16px Inter,sans-serif;padding:12px;border:1.5px solid var(--navy);border-radius:10px}
+.adr ul{list-style:none;margin:4px 0 0;padding:0;position:absolute;left:0;right:0;z-index:5;background:#fff;border:1.5px solid var(--navy);border-radius:10px;overflow:hidden}
+.adr ul:empty{display:none}.adr li{padding:10px 12px;font-size:14px;cursor:pointer;border-bottom:1px solid #eef}
+.adr li:hover{background:var(--soft)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.row button{flex:1;min-height:44px;border:1.5px solid var(--navy);border-radius:10px;background:#fff;font:700 14px Inter,sans-serif;color:var(--navy);cursor:pointer}
+.row button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.ret{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;font-weight:600}
+.ret input{width:20px;height:20px}
+.marge{display:flex;align-items:center;gap:8px;margin-top:4px}
+.marge button{width:72px;white-space:nowrap;height:44px;border-radius:10px;border:1.5px solid var(--navy);background:#fff;font:800 16px Inter,sans-serif;cursor:pointer}
+.marge output{flex:1;text-align:center;font:400 28px Anton,Impact,sans-serif}
+.marge2{display:flex;gap:8px;margin-top:8px;align-items:center}
+.marge2 select{flex:1;height:40px;border-radius:10px;border:1.5px solid var(--navy);font:600 15px Inter,sans-serif;padding:0 8px;background:#fff}
+.marge2 button{height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:600 13px Inter,sans-serif;padding:0 12px;cursor:pointer}
+table{width:100%;border-collapse:separate;border-spacing:6px;margin:0 -6px;width:calc(100% + 12px)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#4a5a75;text-align:left;font-weight:700}
+thead th{text-align:center}
+td{border:1.5px solid var(--line);border-radius:12px;text-align:center;padding:10px 4px;cursor:pointer;background:#fff}
+td b{display:block;font:400 26px/1.1 Anton,Impact,sans-serif}
+td small{font-size:12px;color:#4a5a75}
+td.sel{border-color:var(--blue);background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--blue)}
+td.off{opacity:.35;cursor:not-allowed}
+.hint{font-size:12px;color:#4a5a75;margin:8px 0 0}
+.pay{display:none}.pay.on{display:block}
+.pay .amt{font:400 34px Anton,Impact,sans-serif;margin:2px 0 4px}
+.pay .det{font-size:13px;color:#4a5a75;margin-bottom:12px}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:700 17px Inter,sans-serif;cursor:pointer;text-align:center;text-decoration:none;line-height:52px}
+.btn.sec{background:#fff;color:var(--blue);border:1.5px solid var(--blue);margin-top:8px}
+.demo{background:var(--yel);border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:600;margin-bottom:12px}
+@media (min-width:761px){body{padding:32px}.wrap{max-width:900px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.top,.demo{grid-column:1/-1}.card{margin:0 0 16px}}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Cotation</h1><span>Usage interne · non référencé</span></div>
+<p class="demo">Estimation (mode démo) : les prix réels de la grille arriveront avec le serveur Cloudflare.</p>
+<div>
+<div class="card">
+ <div class="adr"><label class="f" for="a-from">Départ</label><input id="a-from" autocomplete="off" placeholder="Adresse, hôtel, port…"><ul id="s-from"></ul></div>
+ <div class="adr"><label class="f" for="a-to">Arrivée</label><input id="a-to" autocomplete="off" placeholder="Adresse, hôtel, port…"><ul id="s-to"></ul></div>
+ <label class="f">Envoi</label>
+ <div class="row" id="type"><button type="button" data-v="pli" aria-pressed="true">Pli</button><button type="button" data-v="colis" aria-pressed="false">Colis</button><button type="button" data-v="volumineux" aria-pressed="false">Volumineux</button></div>
+ <label class="ret"><input type="checkbox" id="ret"> Avec retour (−50 % sur le retour)</label>
+</div>
+<div class="card">
+ <label class="f">Marge</label>
+ <div class="marge"><button type="button" id="m-">−5 %</button><output id="m-out">0 %</output><button type="button" id="m+">+5 %</button></div>
+ <div class="marge2"><select id="m-sel" aria-label="Marge"></select><button type="button" id="m0">Remettre à 0 %</button></div>
+</div>
+</div>
+<div>
+<div class="card">
+ <table><thead><tr><th></th><th>Scooter</th><th>Voiture</th></tr></thead>
+ <tbody><tr><th>Urgent<br><small>dans l'heure</small></th><td data-v="scooter" data-q="now">—</td><td data-v="voiture" data-q="now">—</td></tr>
+ <tr><th>Dans la journée<br><small>avant 18 h</small></th><td data-v="scooter" data-q="today">—</td><td data-v="voiture" data-q="today">—</td></tr></tbody></table>
+ <p class="hint" id="hint">Saisissez les deux adresses.</p>
+</div>
+<div class="card pay" id="pay">
+ <label class="f">À encaisser</label>
+ <div class="amt" id="p-amt"></div><div class="det" id="p-det"></div>
+ <a class="btn" id="sumup" href="https://me.sumup.com/" target="_blank" rel="noopener">Ouvrir SumUp (montant copié) →</a>
+ <button type="button" class="btn sec" id="copy">Copier le montant</button>
+</div>
+</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const eur = n => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 });
+const st = { from: null, to: null, type: 'pli', marge: 0, sel: null };
+const PLACES = [
+  ['carlton', 'Carlton, 58 boulevard de la Croisette, Cannes', 'Cannes', '06400', 43.5513, 7.0283],
+  ['martinez', 'Hôtel Martinez, 73 boulevard de la Croisette, Cannes', 'Cannes', '06400', 43.5490, 7.0306],
+  ['majestic', 'Majestic Barrière, 10 boulevard de la Croisette, Cannes', 'Cannes', '06400', 43.5512, 7.0193],
+  ['palais des festivals', 'Palais des Festivals, Cannes', 'Cannes', '06400', 43.5509, 7.0174],
+  ['port canto', 'Port Pierre Canto, Cannes', 'Cannes', '06400', 43.5466, 7.0375],
+  ['vieux port cannes', 'Vieux-Port de Cannes, quai Saint-Pierre', 'Cannes', '06400', 43.5507, 7.0118],
+  ['gare de cannes', 'Gare de Cannes, rue Jean-Jaurès', 'Cannes', '06400', 43.5534, 7.0196],
+  ['aeroport cannes mandelieu', 'Aéroport Cannes-Mandelieu', 'Cannes', '06150', 43.5470, 6.9535],
+  ['port vauban', 'Port Vauban, Antibes', 'Antibes', '06600', 43.5866, 7.1278],
+  ['eden roc', 'Hôtel du Cap-Eden-Roc, Antibes', 'Antibes', '06160', 43.5435, 7.1214],
+  ['port gallice', 'Port Gallice, Juan-les-Pins', 'Antibes', '06160', 43.5640, 7.1140],
+  ['sophia antipolis', 'Sophia Antipolis, Valbonne', 'Valbonne', '06560', 43.6163, 7.0553],
+  ['gare de grasse', 'Gare de Grasse', 'Grasse', '06130', 43.6510, 6.9260],
+  ['aeroport nice', 'Aéroport Nice Côte d\u2019Azur', 'Nice', '06200', 43.6584, 7.2159],
+  ['negresco', 'Hôtel Negresco, promenade des Anglais, Nice', 'Nice', '06000', 43.6947, 7.2580],
+  ['gare de nice', 'Gare de Nice-Ville', 'Nice', '06000', 43.7046, 7.2619],
+  ['port de nice', 'Port Lympia, Nice', 'Nice', '06300', 43.6955, 7.2847],
+  ['hotel de paris', 'Hôtel de Paris, Monte-Carlo', 'Monaco', '98000', 43.7393, 7.4268],
+  ['casino monte carlo', 'Casino de Monte-Carlo', 'Monaco', '98000', 43.7397, 7.4277],
+  ['port hercule', 'Port Hercule, Monaco', 'Monaco', '98000', 43.7350, 7.4250],
+  ['monaco', 'Monaco (Principauté)', 'Monaco', '98000', 43.7384, 7.4246],
+  ['port de saint tropez', 'Port de Saint-Tropez', 'Saint-Tropez', '83990', 43.2727, 6.6375],
+  ['byblos', 'Hôtel Byblos, Saint-Tropez', 'Saint-Tropez', '83990', 43.2716, 6.6403],
+  ['port de frejus', 'Port de Fréjus', 'Fréjus', '83600', 43.4210, 6.7590],
+  ['santa lucia', 'Port Santa Lucia, Saint-Raphaël', 'Saint-Raphaël', '83700', 43.4180, 6.7890],
+  ['gare de saint raphael', 'Gare de Saint-Raphaël-Valescure', 'Saint-Raphaël', '83700', 43.4232, 6.7683]
+].map(([k, label, city, postcode, lat, lng]) => ({ k, label, city, postcode, lat, lng }));
+const flat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+async function suggest(q) {
+  const out = [], fq = flat(q);
+  if (fq.length >= 3) out.push(...PLACES.filter(p => p.k.split(' ').every(w => fq.includes(w.slice(0, Math.max(3, Math.min(w.length, fq.length))))) || p.k.startsWith(fq)).slice(0, 3));
+  for (const url of ['https://data.geopf.fr/geocodage/search?limit=15&lat=43.6&lon=7.05&q=', 'https://api-adresse.data.gouv.fr/search/?limit=15&lat=43.6&lon=7.05&q=']) {
+    try { const j = await (await fetch(url + encodeURIComponent(q))).json();
+      return out.concat((j.features || []).filter(f => /^(06|83)/.test(f.properties.postcode || '')).slice(0, 6).map(f => ({ label: f.properties.label, city: f.properties.city, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] })));
+    } catch {}
+  }
+  return out;
+}
+function field(inp, ul, key) {
+  let t = 0, items = [];
+  const choose = p => { ul.innerHTML = ''; inp.value = p.label; st[key] = p; calc(); if (key === 'from') $('a-to').focus(); else inp.blur(); };
+  inp.addEventListener('input', () => { st[key] = null; calc(); clearTimeout(t); const v = inp.value.trim(); if (v.length < 3) { ul.innerHTML = ''; return; }
+    t = setTimeout(async () => { items = await suggest(v); ul.innerHTML = ''; items.forEach(p => { const li = document.createElement('li'); li.textContent = p.label; li.addEventListener('mousedown', e => e.preventDefault()); li.addEventListener('click', () => choose(p)); ul.append(li); }); }, 250); });
+  inp.addEventListener('blur', () => setTimeout(() => ul.innerHTML = '', 150));
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter' && items[0]) { e.preventDefault(); choose(items[0]); } });
+}
+field($('a-from'), $('s-from'), 'from'); field($('a-to'), $('s-to'), 'to');
+// même estimation que le formulaire du site (démo), marge appliquée au HT puis arrondie à 5 €
+function price(veh, quand) {
+  const r = x => x * Math.PI / 180, a = st.from, b = st.to;
+  const km = 2 * 6371 * Math.asin(Math.sqrt(Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2)) * 1.5;
+  const car = veh === 'voiture', base = Math.round(((car ? 45 : 35) + (car ? 2.27 : 1.55) * Math.max(0, km - 8)) / 5) * 5;
+  const aller = Math.round(base * (quand === 'now' ? 1.3 : 1)), ret = $('ret').checked;
+  let ht = aller + (ret ? aller - Math.round(aller / 2) : 0);
+  ht = Math.max(5, Math.round(ht * (1 + st.marge / 100) / 5) * 5);
+  return { ht, ttc: Math.round(ht * 120) / 100, km: Math.round(km) };
+}
+function calc() {
+  const ok = st.from && st.to;
+  document.querySelectorAll('td').forEach(td => {
+    const off = st.type === 'volumineux' && td.dataset.v === 'scooter';
+    td.classList.toggle('off', off);
+    if (!ok || off) { td.innerHTML = off ? '<small>non adapté</small>' : '—'; return; }
+    const p = price(td.dataset.v, td.dataset.q);
+    td.innerHTML = '<b>' + eur(p.ttc) + '</b><small>' + eur(p.ht) + ' HT</small>';
+  });
+  $('hint').textContent = ok ? 'Environ ' + price('scooter', 'today').km + ' km par la route. Touchez un prix pour l’encaisser.' : 'Saisissez les deux adresses.';
+  if (st.sel && (!ok || (st.type === 'volumineux' && st.sel.dataset.v === 'scooter'))) st.sel = null;
+  document.querySelectorAll('td').forEach(td => td.classList.toggle('sel', td === st.sel));
+  $('pay').classList.toggle('on', !!st.sel);
+  if (st.sel) {
+    const p = price(st.sel.dataset.v, st.sel.dataset.q);
+    $('p-amt').textContent = eur(p.ttc) + ' TTC';
+    $('p-det').textContent = (st.sel.dataset.v === 'voiture' ? 'Voiture' : 'Scooter') + ' · ' + (st.sel.dataset.q === 'now' ? 'Urgent' : 'Dans la journée') + ($('ret').checked ? ' · avec retour' : '') + ' · ' + eur(p.ht) + ' HT · marge ' + (st.marge > 0 ? '+' : '') + st.marge + ' %';
+  }
+}
+document.querySelectorAll('td').forEach(td => td.addEventListener('click', () => { if (td.classList.contains('off') || !st.from || !st.to) return; st.sel = td; calc(); if (innerWidth < 761) $('pay').scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+$('type').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.type = b.dataset.v; $('type').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); calc(); });
+$('ret').addEventListener('change', calc);
+for (let m = -20; m <= 50; m += 5) $('m-sel').add(new Option((m > 0 ? '+' : '') + m + ' %', m));
+const setM = m => { st.marge = Math.max(-20, Math.min(50, m)); $('m-out').textContent = (st.marge > 0 ? '+' : '') + st.marge + ' %'; $('m-sel').value = st.marge; calc(); };
+$('m-').addEventListener('click', () => setM(st.marge - 5)); $('m+').addEventListener('click', () => setM(st.marge + 5));
+$('m-sel').addEventListener('change', e => setM(+e.target.value)); $('m0').addEventListener('click', () => setM(0)); setM(0);
+const amount = () => st.sel ? price(st.sel.dataset.v, st.sel.dataset.q).ttc.toFixed(2).replace('.', ',') : '';
+const copy = async () => { try { await navigator.clipboard.writeText(amount()); } catch {} };
+$('copy').addEventListener('click', async () => { await copy(); $('copy').textContent = 'Copié : ' + amount() + ' €'; setTimeout(() => $('copy').textContent = 'Copier le montant', 1500); });
+$('sumup').addEventListener('click', copy);
+</script></body></html>
