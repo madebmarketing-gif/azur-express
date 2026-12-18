@@ -8,7 +8,7 @@ export async function onRequestPost({ request, env }) {
   let b; try { b = await request.json(); } catch { return json({ error: 'Requête invalide.' }, 400); }
   const from = place(b.from), to = place(b.to), type = ['pli', 'colis', 'volumineux'].includes(b.type) ? b.type : 'pli';
   if (!from?.city || !to?.city) return json({ error: 'Adresses incomplètes.' }, 400);
-  let rules; try { rules = await loadRules(env); } catch { return json({ error: 'Sheet inaccessible.' }, 503); }
+  let rules; try { rules = await loadRules(env); } catch (e) { return json({ error: 'Sheet inaccessible.', detail: String(e && e.message || e).slice(0, 220) }, 503); }
   const out = {};
   for (const veh of ['scooter', 'voiture']) for (const quand of ['now', 'today']) {
     if (veh === 'scooter' && type === 'volumineux') continue;
