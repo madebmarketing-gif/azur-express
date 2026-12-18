@@ -48,9 +48,9 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
 .btn.sec{background:#fff;color:var(--blue);border:1.5px solid var(--blue);margin-top:8px}
 .demo{background:var(--yel);border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:600;margin-bottom:12px}
 /* Mobile : une colonne. Adresses, Véhicule, Délai, Envoi, Marge, puis le prix. */
-.form{display:flex;flex-direction:column}#c-adr{order:1}#c-veh{order:2}#c-del{order:3}#c-env{order:4}#c-mar{order:5}
-/* Desktop : blocs à gauche (Adresses, Véhicule, Délai, Marge, Envoi), prix fixe à droite. */
-@media (min-width:761px){body{padding:32px}.wrap{max-width:980px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.top,.demo{grid-column:1/-1}.card{margin:0 0 16px}#c-mar{order:4}#c-env{order:5}.res{position:sticky;top:16px}}
+.wrap{display:flex;flex-direction:column}.form,.res{display:contents}#c-adr{order:1}#c-veh{order:2}#c-del{order:3}#c-env{order:4}#c-mar{order:5}#c-res{order:6}
+/* Desktop : à gauche Adresses, Véhicule, Délai ; à droite Marge, Envoi, puis le prix. */
+@media (min-width:761px){body{padding:32px}.wrap{max-width:980px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}.top,.demo{grid-column:1/-1}.form,.res{display:block}.card{margin:0 0 16px}.res{position:sticky;top:16px}}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Cotation</h1><span>Usage interne · non référencé</span></div>
 <p class="demo" id="mode">Connexion à la grille…</p>
@@ -68,6 +68,8 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
  <div class="row" id="quand"><button type="button" data-v="now" data-s="dans l’heure" aria-pressed="false">Urgent<small>dans l’heure</small></button><button type="button" data-v="today" data-s="avant 18 h" aria-pressed="true">Dans la journée<small>avant 18 h</small></button><button type="button" data-v="later" data-s="jour et créneau" aria-pressed="false">Plus tard<small>jour et créneau</small></button></div>
  <div class="later" id="later" hidden><input type="date" id="f-date" aria-label="Jour"><div class="slots" id="slots" role="group" aria-label="Créneau"><button type="button" data-v="07:00" data-l="avant 8 h" aria-pressed="false">Avant 8 h<small>majoré</small></button><button type="button" data-v="08:00" data-l="8 h – 10 h" aria-pressed="false">8 h – 10 h</button><button type="button" data-v="10:00" data-l="10 h – 12 h" aria-pressed="true">10 h – 12 h</button><button type="button" data-v="12:00" data-l="12 h – 14 h" aria-pressed="false">12 h – 14 h</button><button type="button" data-v="14:00" data-l="14 h – 16 h" aria-pressed="false">14 h – 16 h</button><button type="button" data-v="16:00" data-l="16 h – 18 h" aria-pressed="false">16 h – 18 h</button><button type="button" data-v="19:00" data-l="après 18 h" aria-pressed="false">Après 18 h<small>majoré</small></button></div></div>
 </div>
+</div>
+<div class="res">
 <div class="card" id="c-mar">
  <label class="f">Marge</label>
  <div class="marge"><button type="button" id="m-">−5 %</button><output id="m-out">0 %</output><button type="button" id="m+">+5 %</button></div>
@@ -79,9 +81,7 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
  <div class="row" id="type"><button type="button" data-v="pli" aria-pressed="true">Pli</button><button type="button" data-v="colis" aria-pressed="false">Colis</button><button type="button" data-v="volumineux" aria-pressed="false">Volumineux</button></div>
  <label class="ret"><input type="checkbox" id="ret"> Avec retour (−50 % sur le retour)</label>
 </div>
-</div>
-<div class="res">
-<div class="card">
+<div class="card" id="c-res">
  <label class="f">À encaisser</label>
  <div class="amt" id="p-amt">—</div><div class="det" id="p-det"></div>
  <p class="hint" id="hint" style="margin:0 0 12px">Saisissez les deux adresses.</p>
