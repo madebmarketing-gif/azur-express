@@ -1,4 +1,4 @@
-// POST /api/cote : calculette interne. 4 prix (scooter / voiture × urgent / dans la journée) depuis le Google Sheet, sans anti-scan.
+// POST /api/cote : calculette interne. 6 prix (scooter / voiture × urgent / dans la journée / plus tard) depuis le Google Sheet, sans anti-scan.
 import { json, loadRules, quote } from '../../lib/core.js';
 import { accessUser } from '../../lib/access.js';
 const place = p => p && typeof p === 'object' ? { label: String(p.label || '').slice(0, 200), city: String(p.city || '').slice(0, 80), postcode: String(p.postcode || '').slice(0, 10), lat: +p.lat || null, lng: +p.lng || null } : null;
@@ -10,9 +10,11 @@ export async function onRequestPost({ request, env }) {
   if (!from?.city || !to?.city) return json({ error: 'Adresses incomplètes.' }, 400);
   let rules; try { rules = await loadRules(env); } catch (e) { return json({ error: 'Sheet inaccessible.', detail: String(e && e.message || e).slice(0, 220) }, 503); }
   const out = {};
-  for (const veh of ['scooter', 'voiture']) for (const quand of ['now', 'today']) {
+  // « Plus tard » : jour et créneau choisis, la grille applique seule la majoration (hors 8 h – 18 h, week-end, jour férié)
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(b.date || '') ? b.date : '', heure = /^\d{2}:\d{2}$/.test(b.heure || '') ? b.heure : '10:00';
+  for (const veh of ['scooter', 'voiture']) for (const quand of date ? ['now', 'today', 'later'] : ['now', 'today']) {
     if (veh === 'scooter' && type === 'volumineux') continue;
-    const q = await quote(env, rules, { from, to, type, vehicule: veh, quand, retour: !!b.retour });
+    const q = await quote(env, rules, { from, to, type, vehicule: veh, quand, date, heure, retour: !!b.retour });
     if (q.horsZone) return json({ horsZone: true, zoneFrom: q.zoneFrom, zoneTo: q.zoneTo });
     out[veh + '_' + quand] = { ht: q.ht, ttc: q.ttc, majLabel: q.maj ? q.majLabel : '', extraKm: q.extraKm };
     out.zoneFrom = q.zoneFrom; out.zoneTo = q.zoneTo; out.tva = q.tvaRate;
