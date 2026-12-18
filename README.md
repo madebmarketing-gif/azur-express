@@ -18,7 +18,7 @@ Variables à ajouter (Paramètres → Variables et secrets) :
 
 | Nom | Valeur |
 |---|---|
-| SHEET_ID | 1Qn0Js33tc3J3EgsZ354AH9qd02jfhdyICbaGRQKHZlY |
+| SHEET_ID | 1wvezwZ5Lk2geC_lbVIQvLX4wb6YjTlV09Fg3pjcu8t8 (Sheet de jeveuxuncoursier@gmail.com) |
 | GOOGLE_SA_EMAIL | e-mail du compte de service Google |
 | GOOGLE_SA_KEY | clé privée du compte de service (secret) |
 | TOKEN_SECRET | texte aléatoire long (secret) |
