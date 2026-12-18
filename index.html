@@ -1080,7 +1080,7 @@ form.addEventListener('submit', async e => {
   if (k === 'fixe' && st.fact !== 'societe' && kind($('f-mailf').value) !== 'email') bad.push($('f-mailf'));
   if (st.fact === 'societe') { if ($('f-soc').value.trim().length < 2) bad.push($('f-soc')); if ($('f-socadr').value.trim().length < 5) bad.push($('f-socadr')); if (kind($('f-socmail').value) !== 'email') bad.push($('f-socmail')); }
   if (!mark(bad)) return;
-  if (st.demo) return showMsg('Mode démo : le paiement s’activera une fois le site installé sur Cloudflare avec Stripe.');
+  if (st.demo) return showMsg('Mode démo : le paiement en ligne n’est pas encore activé.');
   const btn = $('send'); btn.disabled = true; btn.textContent = 'Redirection vers le paiement…';
   try {
     const r = await fetch(CONFIG.api + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: st.q.token, fact: st.fact, nom: $('f-nom').value, adresse: $('f-adr').value, email_facture: '', societe: $('f-soc').value, soc_adresse: $('f-socadr').value, soc_email: $('f-socmail').value, tel_coursier: $('f-telc').value, email_suivi: st.fact === 'societe' && k === 'fixe' ? $('f-socmail').value : $('f-mailf').value, consignes: $('f-cons').value, photo: $('f-photo').checked, signature: $('f-sign').checked, cgv: true }) });

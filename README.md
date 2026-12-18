@@ -7,8 +7,9 @@ Réglages dans `index.html` : objet `CONFIG` (numéro WhatsApp, adresse Formspre
 
 - Le formulaire (index.html) envoie les adresses, le type, le créneau et le mobile ou l'e-mail à `/api/quote`.
 - `functions/api/quote.js` lit les règles dans le Google Sheet « Tarifs et règles » (copie gardée 5 min), détecte les zones, calcule le prix (supplément si la route réelle dépasse la médiane), applique l'anti-scan et note la demande dans l'onglet Demandes. Il renvoie un devis signé : le navigateur ne peut pas modifier le prix.
-- `functions/api/checkout.js` vérifie le devis signé et crée le paiement Stripe (carte réservée, débit avec « Capturer » dans Stripe).
-- `functions/api/stripe-webhook.js` passe la demande à « Payée » quand Stripe confirme.
+- `functions/api/checkout.js` vérifie le devis signé et crée le lien de paiement SumUp (débit immédiat). Stripe reste en secours si seules les clés Stripe sont présentes.
+- `functions/api/sumup-webhook.js` relit le paiement chez SumUp et passe la demande à « Payée » dans le Sheet.
+- `functions/api/stripe-webhook.js` : ancienne voie Stripe, inutilisée.
 - `lib/core.js` contient le calcul et les protections.
 - Sans serveur (GitHub Pages), le formulaire passe en mode démo : prix indicatif, paiement désactivé.
 

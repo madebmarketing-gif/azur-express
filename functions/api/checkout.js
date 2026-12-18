@@ -1,12 +1,12 @@
-// POST /api/checkout : vérifie le devis signé, la facturation et les consignes, puis crée le paiement Stripe.
-// La carte est seulement réservée (capture manuelle) : débit en cliquant « Capturer » dans Stripe à la confirmation de la course.
+// POST /api/checkout : vérifie le devis signé, la facturation et les consignes, puis crée le paiement.
+// SumUp (lien de paiement hébergé, débit immédiat) si SUMUP_API_KEY est présent ; sinon Stripe (ancienne voie, carte réservée).
 import { json, loadRules, verify, screen, contactKind, markStep2, updateRow } from '../../lib/core.js';
 
 const txt = (v, n = 200) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
 const digits = s => String(s || '').replace(/\D/g, '');
 
 export async function onRequestPost({ request, env }) {
-  if (!env.STRIPE_SECRET_KEY) return json({ error: 'Le paiement en ligne n’est pas encore activé.' }, 503);
+  if (!env.SUMUP_API_KEY && !env.STRIPE_SECRET_KEY) return json({ error: 'Le paiement en ligne n’est pas encore activé.' }, 503);
   let b; try { b = await request.json(); } catch { return json({ error: 'Requête invalide.' }, 400); }
   const d = await verify(env, b.token);
   if (!d) return json({ error: 'Votre prix a expiré, recalculez-le.' }, 400);
@@ -40,6 +40,17 @@ export async function onRequestPost({ request, env }) {
     preuve_livraison: preuve, prix_ht: String(d.ht + optHT), prix_ttc: String(totalTTC), supplement_km: String(d.extraKm || 0), cgv_et_execution_immediate: 'acceptées', cle: d.idKey
   };
   const origin = new URL(request.url).origin;
+  if (env.SUMUP_API_KEY && env.SUMUP_MERCHANT_CODE) {
+    const ref = 'AZUR-' + d.id + '-' + crypto.randomUUID().slice(0, 6);
+    const r = await fetch('https://api.sumup.com/v0.1/checkouts', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.SUMUP_API_KEY },
+      body: JSON.stringify({ checkout_reference: ref, amount: totalTTC, currency: 'EUR', merchant_code: env.SUMUP_MERCHANT_CODE, description: ('Course ' + meta.quand + ' · ' + label).slice(0, 120), redirect_url: origin + '/merci.html?d=' + d.id, return_url: origin + '/api/sumup-webhook', hosted_checkout: { enabled: true } })
+    });
+    const s = await r.json().catch(() => ({}));
+    if (!r.ok || !s.hosted_checkout_url) return json({ error: 'Le paiement n’a pas pu être créé. Réessayez ou écrivez-nous.' }, 502);
+    await updateRow(env, d.id, { B: 'Paiement lancé', D: factNom + (factAdr ? ' · ' + factAdr : ''), E: phone, F: email, G: soc ? 'Professionnel' : 'Particulier', M: totalTTC, T: meta.consignes + ' · preuve : ' + preuve + ' · facture : ' + meta.facture, V: 'SumUp ' + s.id });
+    return json({ url: s.hosted_checkout_url });
+  }
   const f = new URLSearchParams({
     mode: 'payment', locale: 'fr', success_url: origin + '/merci.html?s={CHECKOUT_SESSION_ID}', cancel_url: origin + '/#tarif-accueil',
     'line_items[0][quantity]': '1', 'line_items[0][price_data][currency]': 'eur', 'line_items[0][price_data][unit_amount]': String(Math.round(totalTTC * 100)),
