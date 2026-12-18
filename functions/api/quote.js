@@ -7,6 +7,7 @@ const place = p => p && typeof p === 'object' ? { label: String(p.label || '').s
 const WA = 'Pour ce trajet, notre équipe vous répond directement sur WhatsApp.';
 
 export async function onRequestPost({ request, env }) {
+  if (!env.SHEET_ID || !env.GOOGLE_SA_EMAIL || !env.GOOGLE_SA_KEY) return new Response('Grille non branchée', { status: 404 }); // le site passe en mode démo
   let b; try { b = await request.json(); } catch { return json({ error: 'Requête invalide.' }, 400); }
   if (b.website) return json({ blocked: true, message: WA }); // champ piège invisible : robot
   const from = place(b.from), to = place(b.to);

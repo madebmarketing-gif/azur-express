@@ -4,6 +4,7 @@ import { accessUser } from '../../lib/access.js';
 const place = p => p && typeof p === 'object' ? { label: String(p.label || '').slice(0, 200), city: String(p.city || '').slice(0, 80), postcode: String(p.postcode || '').slice(0, 10), lat: +p.lat || null, lng: +p.lng || null } : null;
 export async function onRequestPost({ request, env }) {
   if (!await accessUser(request, env)) return json({ error: 'Accès réservé.' }, 401);
+  if (!env.SHEET_ID || !env.GOOGLE_SA_EMAIL || !env.GOOGLE_SA_KEY) return new Response('Grille non branchée', { status: 404 }); // le site passe en mode démo
   let b; try { b = await request.json(); } catch { return json({ error: 'Requête invalide.' }, 400); }
   const from = place(b.from), to = place(b.to), type = ['pli', 'colis', 'volumineux'].includes(b.type) ? b.type : 'pli';
   if (!from?.city || !to?.city) return json({ error: 'Adresses incomplètes.' }, 400);
