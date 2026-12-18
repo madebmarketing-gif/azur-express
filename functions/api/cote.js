@@ -8,15 +8,20 @@ export async function onRequestPost({ request, env }) {
   let b; try { b = await request.json(); } catch { return json({ error: 'Requête invalide.' }, 400); }
   const from = place(b.from), to = place(b.to), type = ['pli', 'colis', 'volumineux'].includes(b.type) ? b.type : 'pli';
   if (!from?.city || !to?.city) return json({ error: 'Adresses incomplètes.' }, 400);
+  // adresses ajoutées : 3 collectes et 3 livraisons au plus (2 ajouts de chaque côté), au-delà devis sur mesure
+  const extras = l => (Array.isArray(l) ? l : []).map(place);
+  const extraFrom = extras(b.extraFrom), extraTo = extras(b.extraTo);
+  if (extraFrom.length > 2 || extraTo.length > 2) return json({ error: 'Plus de 3 adresses : devis sur mesure.' }, 400);
+  if ([...extraFrom, ...extraTo].some(p => !p?.city)) return json({ error: 'Adresses incomplètes.' }, 400);
   let rules; try { rules = await loadRules(env); } catch (e) { return json({ error: 'Sheet inaccessible.', detail: String(e && e.message || e).slice(0, 220) }, 503); }
   const out = {};
   // « Plus tard » : jour et créneau choisis, la grille applique seule la majoration (hors 8 h – 18 h, week-end, jour férié)
   const date = /^\d{4}-\d{2}-\d{2}$/.test(b.date || '') ? b.date : '', heure = /^\d{2}:\d{2}$/.test(b.heure || '') ? b.heure : '10:00';
   for (const veh of ['scooter', 'voiture']) for (const quand of date ? ['now', 'today', 'later'] : ['now', 'today']) {
     if (veh === 'scooter' && type === 'volumineux') continue;
-    const q = await quote(env, rules, { from, to, type, vehicule: veh, quand, date, heure, retour: !!b.retour });
+    const q = await quote(env, rules, { from, to, type, vehicule: veh, quand, date, heure, retour: !!b.retour, extraFrom, extraTo });
     if (q.horsZone) return json({ horsZone: true, zoneFrom: q.zoneFrom, zoneTo: q.zoneTo });
-    out[veh + '_' + quand] = { ht: q.ht, ttc: q.ttc, majLabel: q.maj ? q.majLabel : '', extraKm: q.extraKm };
+    out[veh + '_' + quand] = { ht: q.ht, ttc: q.ttc, majLabel: q.maj ? q.majLabel : '', extraKm: q.extraKm, stops: q.stops };
     out.zoneFrom = q.zoneFrom; out.zoneTo = q.zoneTo; out.tva = q.tvaRate;
   }
   return json(out);

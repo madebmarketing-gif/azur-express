@@ -20,6 +20,11 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
 .adr ul{list-style:none;margin:4px 0 0;padding:0;position:absolute;left:0;right:0;z-index:5;background:#fff;border:1.5px solid var(--navy);border-radius:10px;overflow:hidden}
 .adr ul:empty{display:none}.adr li{padding:10px 12px;font-size:14px;cursor:pointer;border-bottom:1px solid #eef}
 .adr li:hover{background:var(--soft)}
+.adr.x label.f{font-weight:600;font-size:12px;color:#4a5a75}.adr.x input{padding-right:52px}
+.adr .rm{position:absolute;right:5px;bottom:5px;width:38px;height:38px;border:0;border-radius:8px;background:var(--soft);color:var(--navy);font:700 20px/1 Inter,sans-serif;cursor:pointer}
+.add{display:block;width:100%;min-height:44px;margin:0 0 12px;border:1.5px dashed var(--blue);border-radius:10px;background:#fff;color:var(--blue);font:700 14px Inter,sans-serif;cursor:pointer}
+.add:disabled{border-color:var(--line);color:#4a5a75;cursor:default;font-weight:600}
+.add.last{margin-bottom:0}
 .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .row button{flex:1;min-height:44px;border:1.5px solid var(--navy);border-radius:10px;background:#fff;font:700 14px Inter,sans-serif;color:var(--navy);cursor:pointer}
 .row button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -57,7 +62,9 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
 <div class="form">
 <div class="card" id="c-adr">
  <div class="adr"><label class="f" for="a-from">Départ</label><input id="a-from" autocomplete="off" placeholder="Adresse, hôtel, port…"><ul id="s-from"></ul></div>
- <div class="adr" style="margin-bottom:0"><label class="f" for="a-to">Arrivée</label><input id="a-to" autocomplete="off" placeholder="Adresse, hôtel, port…"><ul id="s-to"></ul></div>
+ <div id="x-from"></div><button type="button" class="add" id="add-from">+ Ajouter une adresse de collecte</button>
+ <div class="adr"><label class="f" for="a-to">Arrivée</label><input id="a-to" autocomplete="off" placeholder="Adresse, hôtel, port…"><ul id="s-to"></ul></div>
+ <div id="x-to"></div><button type="button" class="add last" id="add-to">+ Ajouter une adresse de livraison</button>
 </div>
 <div class="card" id="c-veh">
  <label class="f">Véhicule</label>
@@ -97,7 +104,7 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
 <script>
 const $ = id => document.getElementById(id);
 const eur = n => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 });
-const st = { from: null, to: null, type: 'pli', veh: 'scooter', quand: 'today', date: '', slot: '10:00', slotL: '10 h – 12 h', marge: 0, srv: null, live: null, seq: 0, linked: null };
+const st = { from: null, to: null, type: 'pli', veh: 'scooter', quand: 'today', date: '', slot: '10:00', slotL: '10 h – 12 h', marge: 0, xf: [], xt: [], srv: null, live: null, seq: 0, linked: null };
 const PLACES = [
   ['carlton', 'Carlton, 58 boulevard de la Croisette, Cannes', 'Cannes', '06400', 43.5513, 7.0283],
   ['martinez', 'Hôtel Martinez, 73 boulevard de la Croisette, Cannes', 'Cannes', '06400', 43.5490, 7.0306],
@@ -137,34 +144,51 @@ async function suggest(q) {
   }
   return out;
 }
-function field(inp, ul, key) {
+function field(inp, ul, set, next) {
   let t = 0, items = [];
-  const choose = p => { ul.innerHTML = ''; inp.value = p.label; st[key] = p; fetchSrv(); if (key === 'from') $('a-to').focus(); else inp.blur(); };
-  inp.addEventListener('input', () => { st[key] = null; calc(); clearTimeout(t); const v = inp.value.trim(); if (v.length < 3) { ul.innerHTML = ''; return; }
+  const choose = p => { ul.innerHTML = ''; inp.value = p.label; set(p); fetchSrv(); if (next) next.focus(); else inp.blur(); };
+  inp.addEventListener('input', () => { set(null); calc(); clearTimeout(t); const v = inp.value.trim(); if (v.length < 3) { ul.innerHTML = ''; return; }
     t = setTimeout(async () => { items = await suggest(v); ul.innerHTML = ''; items.forEach(p => { const li = document.createElement('li'); li.textContent = p.label; li.addEventListener('mousedown', e => e.preventDefault()); li.addEventListener('click', () => choose(p)); ul.append(li); }); }, 250); });
   inp.addEventListener('blur', () => setTimeout(() => ul.innerHTML = '', 150));
   inp.addEventListener('keydown', e => { if (e.key === 'Enter' && items[0]) { e.preventDefault(); choose(items[0]); } });
 }
-field($('a-from'), $('s-from'), 'from'); field($('a-to'), $('s-to'), 'to');
+field($('a-from'), $('s-from'), p => st.from = p, $('a-to')); field($('a-to'), $('s-to'), p => st.to = p);
+// Adresses ajoutées : 3 collectes et 3 livraisons au plus (la première + 2 ajouts), au-delà devis sur mesure
+const MAXX = 2, ready = () => st.from && st.to && [...st.xf, ...st.xt].every(x => x.p);
+function addBtn(k) { const b = $('add-' + k), full = st['x' + k[0]].length >= MAXX; b.disabled = full; b.textContent = full ? 'Plus de 3 adresses : devis sur mesure' : '+ Ajouter une adresse de ' + (k === 'from' ? 'collecte' : 'livraison'); }
+function renum(k) { st['x' + k[0]].forEach((x, i) => x.lab.textContent = (k === 'from' ? 'Collecte ' : 'Livraison ') + (i + 2)); addBtn(k); }
+function addAdr(k) {
+  const list = st['x' + k[0]]; if (list.length >= MAXX) return;
+  const el = document.createElement('div'), x = { p: null }; el.className = 'adr x';
+  el.innerHTML = '<label class="f"></label><input autocomplete="off" placeholder="Adresse, hôtel, port…"><button type="button" class="rm" aria-label="Retirer cette adresse">×</button><ul></ul>';
+  x.lab = el.querySelector('label'); const inp = el.querySelector('input');
+  field(inp, el.querySelector('ul'), p => x.p = p);
+  el.querySelector('.rm').addEventListener('click', () => { list.splice(list.indexOf(x), 1); el.remove(); renum(k); fetchSrv(); });
+  list.push(x); $('x-' + k).append(el); renum(k); calc(); inp.focus();
+}
+$('add-from').addEventListener('click', () => addAdr('from')); $('add-to').addEventListener('click', () => addAdr('to'));
 // même estimation que le formulaire du site (démo), marge appliquée au HT puis arrondie à 5 €
 function price(veh, quand) {
-  if (st.live && st.srv) { const q = st.srv[veh + '_' + quand]; if (!q) return null; const ht = Math.max(5, Math.round(q.ht * (1 + st.marge / 100) / 5) * 5); return { ht, ttc: Math.round(ht * (1 + (st.srv.tva ?? .2)) * 100) / 100, km: null, maj: q.majLabel }; }
-  const r = x => x * Math.PI / 180, a = st.from, b = st.to;
-  const km = 2 * 6371 * Math.asin(Math.sqrt(Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2)) * 1.5;
-  const car = veh === 'voiture', base = Math.round(((car ? 45 : 35) + (car ? 2.27 : 1.55) * Math.max(0, km - 8)) / 5) * 5;
+  if (st.live && st.srv) { const q = st.srv[veh + '_' + quand]; if (!q) return null; const ht = Math.max(5, Math.round(q.ht * (1 + st.marge / 100) / 5) * 5); return { ht, ttc: Math.round(ht * (1 + (st.srv.tva ?? .2)) * 100) / 100, km: null, maj: q.majLabel, stops: q.stops || 0 }; }
+  const r = x => x * Math.PI / 180, dist = (a, b) => 2 * 6371 * Math.asin(Math.sqrt(Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2)) * 1.5;
+  const km = dist(st.from, st.to);
+  const car = veh === 'voiture', tarif = d => Math.round(((car ? 45 : 35) + (car ? 2.27 : 1.55) * Math.max(0, d - 8)) / 5) * 5, base = tarif(km);
+  // démo, adresses ajoutées : même ville = moitié du prix de base ; autre ville = prix du trajet vers le départ (ou depuis l'arrivée)
+  const stop = (x, ref) => x.p.city === ref.city ? Math.round(tarif(0) / 2) : tarif(dist(x.p, ref));
+  const stops = st.xf.reduce((n, x) => n + stop(x, st.from), 0) + st.xt.reduce((n, x) => n + stop(x, st.to), 0);
   // démo : +30 % en urgent, et plus tard sur un créneau hors 8 h – 18 h, le week-end ou un jour férié fixe
   const day = quand === 'later' && st.date ? new Date(st.date + 'T12:00:00Z').getUTCDay() : 1, hors = quand === 'later' && (st.slot === '07:00' || st.slot === '19:00');
   const maj = quand === 'now' ? 'Urgent, dans l’heure' : day === 0 || day === 6 ? 'Week-end et jour férié' : hors ? 'Avant 8 h ou après 18 h' : '';
-  const aller = Math.round(base * (maj ? 1.3 : 1)), ret = $('ret').checked;
+  const aller = Math.round((base + stops) * (maj ? 1.3 : 1)), ret = $('ret').checked;
   let ht = aller + (ret ? aller - Math.round(aller / 2) : 0);
   ht = Math.max(5, Math.round(ht * (1 + st.marge / 100) / 5) * 5);
-  return { ht, ttc: Math.round(ht * 120) / 100, km: Math.round(km), maj };
+  return { ht, ttc: Math.round(ht * 120) / 100, km: Math.round(km), maj, stops };
 }
 async function fetchSrv() {
-  st.srv = null; if (!(st.from && st.to) || st.live === false) return calc();
+  st.srv = null; if (!ready() || st.live === false) return calc();
   const n = ++st.seq; $('hint').textContent = 'Calcul avec la grille…';
   try {
-    const r = await fetch('/api/cote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ from: st.from, to: st.to, type: st.type, retour: $('ret').checked, date: st.date, heure: st.slot }) });
+    const r = await fetch('/api/cote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ from: st.from, to: st.to, type: st.type, retour: $('ret').checked, date: st.date, heure: st.slot, extraFrom: st.xf.map(x => x.p), extraTo: st.xt.map(x => x.p) }) });
     if (r.status === 404 || r.status === 405) { st.live = false; setMode(); return calc(); }
     const j = await r.json(); if (n !== st.seq) return;
     if (j.error) { $('hint').textContent = j.error; return; }
@@ -174,12 +198,12 @@ async function fetchSrv() {
 }
 function setMode() { $('mode').textContent = st.live ? 'Prix de la grille (Google Sheet), marge appliquée au HT.' : 'Estimation (mode démo) : la grille n’est pas encore branchée sur ce site.'; $('mode').style.background = st.live ? '#c8f0d4' : ''; }
 const QL = { now: 'Urgent', today: 'Dans la journée', later: 'Plus tard' };
-const cur = () => st.from && st.to && (st.live === false || st.srv) ? price(st.veh, st.quand) : null;
+const cur = () => ready() && (st.live === false || st.srv) ? price(st.veh, st.quand) : null;
 function calc() {
   // volumineux : voiture obligatoire
   const vol = st.type === 'volumineux', sc = $('veh').querySelector('[data-v=scooter]');
   sc.disabled = vol; if (vol && st.veh === 'scooter') { st.veh = 'voiture'; press($('veh'), $('veh').querySelector('[data-v=voiture]')); }
-  const ok = st.from && st.to && (st.live === false || st.srv);
+  const ok = ready() && (st.live === false || st.srv);
   // prix rappelé dans chaque bouton : par véhicule (délai choisi) et par délai (véhicule choisi)
   const tag = (b, p, base) => b.querySelector('small').textContent = p ? eur(p.ttc) : base;
   $('veh').querySelectorAll('button').forEach(b => tag(b, ok && !b.disabled ? price(b.dataset.v, st.quand) : null, b.disabled ? 'non adapté' : b.dataset.s));
@@ -188,10 +212,12 @@ function calc() {
   $('pay').classList.toggle('on', !!p);
   $('p-amt').textContent = p ? eur(p.ttc) + ' TTC' : '—';
   const dl = st.date ? st.date.slice(8) + '/' + st.date.slice(5, 7) : '';
-  $('p-det').textContent = p ? (st.veh === 'voiture' ? 'Voiture' : 'Scooter') + ' · ' + (st.quand === 'later' ? 'Le ' + dl + ', ' + st.slotL : QL[st.quand]) + ' · ' + ({ pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' })[st.type] + ($('ret').checked ? ' · avec retour' : '') + ' · ' + eur(p.ht) + ' HT · marge ' + (st.marge > 0 ? '+' : '') + st.marge + ' %' : '';
+  $('p-det').textContent = p ? (st.veh === 'voiture' ? 'Voiture' : 'Scooter') + ' · ' + (st.quand === 'later' ? 'Le ' + dl + ', ' + st.slotL : QL[st.quand]) + ' · ' + ({ pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' })[st.type] + (st.xf.length ? ' · ' + (st.xf.length + 1) + ' collectes' : '') + (st.xt.length ? ' · ' + (st.xt.length + 1) + ' livraisons' : '') + ($('ret').checked ? ' · avec retour' : '') + ' · ' + eur(p.ht) + ' HT · marge ' + (st.marge > 0 ? '+' : '') + st.marge + ' %' : '';
   $('maj').textContent = p ? 'Majoration appliquée : ' + (p.maj || 'aucune') + '.' : '';
   if (!(st.from && st.to)) $('hint').textContent = 'Saisissez les deux adresses.';
+  else if (!ready()) $('hint').textContent = 'Complétez ou retirez l’adresse ajoutée.';
   else if (ok) $('hint').textContent = st.srv ? 'Zone ' + st.srv.zoneFrom + ' → Zone ' + st.srv.zoneTo + '.' : 'Environ ' + price('voiture', 'today').km + ' km par la route.';
+  if (p && p.stops) $('hint').textContent += ' Adresses ajoutées : +' + eur(p.stops) + ' HT avant majoration et marge.';
   if (st.linked && st.linked !== amount()) { st.linked = null; $('link').hidden = true; $('sumup').textContent = 'Créer le lien de paiement SumUp →'; } // le montant a changé : l'ancien lien ne vaut plus
 }
 const press = (box, b) => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
