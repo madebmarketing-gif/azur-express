@@ -54,6 +54,7 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
 .cli input{width:100%;font:500 16px Inter,sans-serif;padding:11px 12px;border:1.5px solid var(--navy);border-radius:10px;margin-bottom:8px}
 .cli input:last-child{margin-bottom:0}
 .send{display:flex;gap:6px;margin-top:8px}.send .btn{flex:1;margin-top:0;font-size:15px;min-height:48px;line-height:48px}
+.calc{font-size:12.5px;color:#4a5a75;margin:0 0 8px;border-top:1px dashed var(--line);padding-top:6px}.calc:empty{display:none}.calc div{display:flex;justify-content:space-between;gap:8px;padding:1px 0}.calc b{color:var(--navy)}
 .demo{background:var(--yel);border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:600;margin-bottom:12px}
 /* Mobile : une colonne. Adresses, Véhicule, Délai, Envoi, Marge, puis le prix. */
 .wrap{display:flex;flex-direction:column}.form,.res{display:contents}#c-adr{order:1}#c-veh{order:2}#c-del{order:3}#c-env{order:4}#c-mar{order:5}#c-cli{order:6}#c-res{order:7}
@@ -100,7 +101,7 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
 <div class="card" id="c-res">
  <label class="f">À encaisser</label>
  <div class="amt" id="p-amt">—</div><div class="det" id="p-det"></div>
- <p class="hint" id="hint" style="margin:0 0 12px">Saisissez les deux adresses.</p>
+ <div class="calc" id="p-calc"></div><p class="hint" id="hint" style="margin:0 0 12px">Saisissez les deux adresses.</p>
  <div class="pay" id="pay">
  <button type="button" class="btn" id="sumup">Créer le lien de paiement SumUp →</button>
  <div id="link" hidden><input id="l-url" readonly style="width:100%;margin:10px 0 6px;padding:10px;border:1.5px solid var(--line);border-radius:10px;font:14px Inter,sans-serif"><label class="f" style="margin-top:6px">Envoyer le devis au client</label><div class="send"><a class="btn sec" id="l-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec" id="l-sms" href="#">SMS</a><a class="btn sec" id="l-mail" href="#" target="_blank" rel="noopener">Mail</a></div><button type="button" class="btn sec" id="l-copy">Copier le lien</button><p class="hint" id="m-info"></p><p class="hint">Lien valable 30 minutes.</p></div>
@@ -178,7 +179,7 @@ function addAdr(k) {
 $('add-from').addEventListener('click', () => addAdr('from')); $('add-to').addEventListener('click', () => addAdr('to'));
 // même estimation que le formulaire du site (démo), marge appliquée au HT puis arrondie à 5 €
 function price(veh, quand) {
-  if (st.live && st.srv) { const q = st.srv[veh + '_' + quand]; if (!q) return null; const ht = Math.max(5, Math.round(q.ht * (1 + st.marge / 100) / 5) * 5); return { ht, ttc: Math.round(ht * (1 + (st.srv.tva ?? .2)) * 100) / 100, km: null, maj: q.majLabel, stops: q.stops || 0 }; }
+  if (st.live && st.srv) { const q = st.srv[veh + '_' + quand]; if (!q) return null; const ht = Math.max(5, Math.round(q.ht * (1 + st.marge / 100) / 5) * 5); return { ht, ttc: Math.round(ht * (1 + (st.srv.tva ?? .2)) * 100) / 100, km: null, maj: q.majLabel, stops: q.stops || 0, q }; }
   const r = x => x * Math.PI / 180, dist = (a, b) => 2 * 6371 * Math.asin(Math.sqrt(Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2)) * 1.5;
   const km = dist(st.from, st.to);
   const car = veh === 'voiture', tarif = d => Math.round(((car ? 45 : 35) + (car ? 2.27 : 1.55) * Math.max(0, d - 8)) / 5) * 5, base = tarif(km);
@@ -206,6 +207,7 @@ async function fetchSrv() {
   } catch { st.live = false; setMode(); calc(); }
 }
 function setMode() { $('mode').textContent = st.live ? 'Prix de la grille (Google Sheet), marge appliquée au HT.' : 'Estimation (mode démo) : la grille n’est pas encore branchée sur ce site.'; $('mode').style.background = st.live ? '#c8f0d4' : ''; }
+const zn = z => 'Zone ' + String(z).replace(/^zone\s+/i, '');
 const QL = { now: 'Urgent', today: 'Dans la journée', later: 'Plus tard' };
 const cur = () => ready() && (st.live === false || st.srv) ? price(st.veh, st.quand) : null;
 function calc() {
@@ -222,10 +224,18 @@ function calc() {
   $('p-amt').textContent = p ? eur(p.ttc) + ' TTC' : '—';
   const dl = st.date ? st.date.slice(8) + '/' + st.date.slice(5, 7) : '';
   $('p-det').textContent = p ? (st.veh === 'voiture' ? 'Voiture' : 'Scooter') + ' · ' + (st.quand === 'later' ? 'Le ' + dl + ', ' + st.slotL : QL[st.quand]) + ' · ' + ({ pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' })[st.type] + (st.xf.length ? ' · ' + (st.xf.length + 1) + ' collectes' : '') + (st.xt.length ? ' · ' + (st.xt.length + 1) + ' livraisons' : '') + ($('ret').checked ? ' · avec retour' : '') + ' · ' + eur(p.ht) + ' HT · marge ' + (st.marge > 0 ? '+' : '') + st.marge + ' %' : '';
+  // Détail du calcul (contrôle) : grille, km en plus, adresses ajoutées, majoration, retour, marge, TVA
+  const q = p && p.q, L = (k, v, b) => '<div>' + (b ? '<b>' + k + '</b><b>' + v + '</b>' : '<span>' + k + '</span><span>' + v + '</span>') + '</div>', sg = n => (n < 0 ? '− ' : '+ ') + eur(Math.abs(n));
+  $('p-calc').innerHTML = q ? [L('Grille ' + zn(st.srv.zoneFrom) + ' → ' + zn(st.srv.zoneTo) + ', ' + st.veh, eur(q.base) + ' HT'),
+    q.supp ? L('Distance au-delà du prévu : ' + q.extraKm + ' km', sg(q.supp)) : '', q.stops ? L('Adresses ajoutées', sg(q.stops)) : '',
+    q.majAmt ? L('Majoration ' + (q.majLabel || '').toLowerCase() + ' (' + Math.round(q.maj * 100) + ' %)', sg(q.majAmt)) : '',
+    q.retourAmt ? L('Aller', eur(q.aller)) + L('Retour (aller − ' + eur(q.remise) + ')', sg(q.retourAmt)) : '',
+    L('Sous-total grille', eur(q.ht) + ' HT', 1), st.marge || p.ht !== q.ht ? L('Marge ' + (st.marge > 0 ? '+' : '') + st.marge + ' %, arrondi à 5 €', sg(p.ht - q.ht)) : '',
+    L('Total', eur(p.ht) + ' HT', 1), L('TVA ' + Math.round((st.srv.tva ?? .2) * 100) + ' %', sg(Math.round((p.ttc - p.ht) * 100) / 100)), L('À encaisser', eur(p.ttc) + ' TTC', 1)].join('') : '';
   $('maj').textContent = p ? 'Majoration appliquée : ' + (p.maj || 'aucune') + '.' : '';
   if (!(st.from && st.to)) $('hint').textContent = 'Saisissez les deux adresses.';
   else if (!ready()) $('hint').textContent = 'Complétez ou retirez l’adresse ajoutée.';
-  else if (ok) $('hint').textContent = st.srv ? 'Zone ' + st.srv.zoneFrom + ' → Zone ' + st.srv.zoneTo + '.' : 'Environ ' + price('voiture', 'today').km + ' km par la route.';
+  else if (ok) $('hint').textContent = st.srv ? zn(st.srv.zoneFrom) + ' → ' + zn(st.srv.zoneTo) + '.' : 'Environ ' + price('voiture', 'today').km + ' km par la route.';
   if (p && p.stops) $('hint').textContent += ' Adresses ajoutées : +' + eur(p.stops) + ' HT avant majoration et marge.';
   if (st.linked && st.linked !== amount()) { st.linked = null; st.recap = null; $('link').hidden = true; $('sumup').textContent = 'Créer le lien de paiement SumUp →'; } // le montant a changé : l'ancien lien ne vaut plus
 }

@@ -21,7 +21,7 @@ export async function onRequestPost({ request, env }) {
     if (veh === 'scooter' && type === 'volumineux') continue;
     const q = await quote(env, rules, { from, to, type, vehicule: veh, quand, date, heure, retour: !!b.retour, extraFrom, extraTo });
     if (q.horsZone) return json({ horsZone: true, zoneFrom: q.zoneFrom, zoneTo: q.zoneTo });
-    out[veh + '_' + quand] = { ht: q.ht, ttc: q.ttc, majLabel: q.maj ? q.majLabel : '', extraKm: q.extraKm, stops: q.stops };
+    out[veh + '_' + quand] = { ht: q.ht, ttc: q.ttc, majLabel: q.maj ? q.majLabel : '', extraKm: q.extraKm, stops: q.stops, base: q.base, supp: q.supp, maj: q.maj, majAmt: q.majAmt, aller: q.aller, retourAmt: q.retourAmt, remise: q.remise }; // détail affiché pour contrôle
     out.zoneFrom = q.zoneFrom; out.zoneTo = q.zoneTo; out.tva = q.tvaRate;
   }
   return json(out);
