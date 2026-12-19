@@ -103,7 +103,7 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
  <p class="hint" id="hint" style="margin:0 0 12px">Saisissez les deux adresses.</p>
  <div class="pay" id="pay">
  <button type="button" class="btn" id="sumup">Créer le lien de paiement SumUp →</button>
- <div id="link" hidden><input id="l-url" readonly style="width:100%;margin:10px 0 6px;padding:10px;border:1.5px solid var(--line);border-radius:10px;font:14px Inter,sans-serif"><label class="f" style="margin-top:6px">Envoyer le devis au client</label><div class="send"><a class="btn sec" id="l-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec" id="l-sms" href="#">SMS</a><a class="btn sec" id="l-mail" href="#">Mail</a></div><button type="button" class="btn sec" id="l-copy">Copier le lien</button><p class="hint">Lien valable 30 minutes.</p></div>
+ <div id="link" hidden><input id="l-url" readonly style="width:100%;margin:10px 0 6px;padding:10px;border:1.5px solid var(--line);border-radius:10px;font:14px Inter,sans-serif"><label class="f" style="margin-top:6px">Envoyer le devis au client</label><div class="send"><a class="btn sec" id="l-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec" id="l-sms" href="#">SMS</a><a class="btn sec" id="l-mail" href="#" target="_blank" rel="noopener">Mail</a></div><button type="button" class="btn sec" id="l-copy">Copier le lien</button><p class="hint">Lien valable 30 minutes.</p></div>
  <button type="button" class="btn sec" id="copy">Copier le montant</button>
  </div>
 </div>
@@ -268,6 +268,7 @@ function recap() {
   const env = ({ pli: 'pli', colis: 'colis', volumineux: 'volumineux' })[st.type] + ($('ret').checked ? ', avec retour' : '');
   return { date, lines: ['Date : ' + date, 'Départ : ' + adr(st.from, st.xf, 'Collecte'), 'Livraison : ' + adr(st.to, st.xt, 'Livraison'), 'Véhicule : ' + (st.veh === 'voiture' ? 'voiture' : 'scooter') + ', ' + env, 'Montant : ' + eur(p.ttc) + ' TTC'] };
 }
+const FROM_MAIL = 'jeveuxuncoursier@gmail.com';
 function sendLinks() {
   if (!st.recap) return;
   const nom = $('c-nom').value.trim(), url = $('l-url').value;
@@ -277,7 +278,8 @@ function sendLinks() {
   const e = encodeURIComponent;
   $('l-wa').href = 'https://wa.me/' + t.replace(/\D/g, '') + '?text=' + e(txt);
   $('l-sms').href = 'sms:' + t + '?&body=' + e(txt);
-  $('l-mail').href = 'mailto:' + e($('c-mail').value.trim()).replace(/%40/g, '@') + '?subject=' + e('Votre devis Azur Express, ' + st.recap.date.toLowerCase()) + '&body=' + e(txt.replace(/\n/g, '\r\n'));
+  // Mail : brouillon Gmail ouvert sur le compte de l'entreprise (expéditeur imposé)
+  $('l-mail').href = 'https://mail.google.com/mail/?authuser=' + e(FROM_MAIL) + '&view=cm&fs=1&to=' + e($('c-mail').value.trim()) + '&su=' + e('Votre devis Azur Express, ' + st.recap.date.toLowerCase()) + '&body=' + e(txt.replace(/\n/g, '\r\n'));
 }
 ['c-nom', 'c-tel', 'c-mail'].forEach(id => $(id).addEventListener('input', sendLinks));
 $('l-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('l-url').value); $('l-copy').textContent = 'Lien copié'; } catch {} });
