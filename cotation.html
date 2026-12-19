@@ -51,9 +51,12 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
 .det{font-size:13px;color:#4a5a75;margin-bottom:8px}
 .btn{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:700 17px Inter,sans-serif;cursor:pointer;text-align:center;text-decoration:none;line-height:52px}
 .btn.sec{background:#fff;color:var(--blue);border:1.5px solid var(--blue);margin-top:8px}
+.cli input{width:100%;font:500 16px Inter,sans-serif;padding:11px 12px;border:1.5px solid var(--navy);border-radius:10px;margin-bottom:8px}
+.cli input:last-child{margin-bottom:0}
+.send{display:flex;gap:6px;margin-top:8px}.send .btn{flex:1;margin-top:0;font-size:15px;min-height:48px;line-height:48px}
 .demo{background:var(--yel);border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:600;margin-bottom:12px}
 /* Mobile : une colonne. Adresses, Véhicule, Délai, Envoi, Marge, puis le prix. */
-.wrap{display:flex;flex-direction:column}.form,.res{display:contents}#c-adr{order:1}#c-veh{order:2}#c-del{order:3}#c-env{order:4}#c-mar{order:5}#c-res{order:6}
+.wrap{display:flex;flex-direction:column}.form,.res{display:contents}#c-adr{order:1}#c-veh{order:2}#c-del{order:3}#c-env{order:4}#c-mar{order:5}#c-cli{order:6}#c-res{order:7}
 /* Desktop : à gauche Adresses, Véhicule, Délai ; à droite Marge, Envoi, puis le prix. */
 @media (min-width:761px){body{padding:32px}.wrap{max-width:980px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}.top,.demo{grid-column:1/-1}.form,.res{display:block}.card{margin:0 0 16px}.res{position:sticky;top:16px}}
 </style></head><body><div class="wrap">
@@ -88,13 +91,19 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
  <div class="row" id="type"><button type="button" data-v="pli" aria-pressed="true">Pli</button><button type="button" data-v="colis" aria-pressed="false">Colis</button><button type="button" data-v="volumineux" aria-pressed="false">Volumineux</button></div>
  <label class="ret"><input type="checkbox" id="ret"> Avec retour (−50 % sur le retour)</label>
 </div>
+<div class="card cli" id="c-cli">
+ <label class="f">Client</label>
+ <input id="c-nom" autocomplete="off" placeholder="Nom ou prénom" aria-label="Nom du client">
+ <input id="c-tel" type="tel" autocomplete="off" placeholder="Téléphone (06…, +377…)" aria-label="Téléphone du client">
+ <input id="c-mail" type="email" autocomplete="off" placeholder="E-mail" aria-label="E-mail du client">
+</div>
 <div class="card" id="c-res">
  <label class="f">À encaisser</label>
  <div class="amt" id="p-amt">—</div><div class="det" id="p-det"></div>
  <p class="hint" id="hint" style="margin:0 0 12px">Saisissez les deux adresses.</p>
  <div class="pay" id="pay">
  <button type="button" class="btn" id="sumup">Créer le lien de paiement SumUp →</button>
- <div id="link" hidden><input id="l-url" readonly style="width:100%;margin:10px 0 6px;padding:10px;border:1.5px solid var(--line);border-radius:10px;font:14px Inter,sans-serif"><a class="btn sec" id="l-sms" href="#">Envoyer par SMS</a><button type="button" class="btn sec" id="l-copy">Copier le lien</button><p class="hint">Lien valable 30 minutes.</p></div>
+ <div id="link" hidden><input id="l-url" readonly style="width:100%;margin:10px 0 6px;padding:10px;border:1.5px solid var(--line);border-radius:10px;font:14px Inter,sans-serif"><label class="f" style="margin-top:6px">Envoyer le devis au client</label><div class="send"><a class="btn sec" id="l-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec" id="l-sms" href="#">SMS</a><a class="btn sec" id="l-mail" href="#">Mail</a></div><button type="button" class="btn sec" id="l-copy">Copier le lien</button><p class="hint">Lien valable 30 minutes.</p></div>
  <button type="button" class="btn sec" id="copy">Copier le montant</button>
  </div>
 </div>
@@ -218,7 +227,7 @@ function calc() {
   else if (!ready()) $('hint').textContent = 'Complétez ou retirez l’adresse ajoutée.';
   else if (ok) $('hint').textContent = st.srv ? 'Zone ' + st.srv.zoneFrom + ' → Zone ' + st.srv.zoneTo + '.' : 'Environ ' + price('voiture', 'today').km + ' km par la route.';
   if (p && p.stops) $('hint').textContent += ' Adresses ajoutées : +' + eur(p.stops) + ' HT avant majoration et marge.';
-  if (st.linked && st.linked !== amount()) { st.linked = null; $('link').hidden = true; $('sumup').textContent = 'Créer le lien de paiement SumUp →'; } // le montant a changé : l'ancien lien ne vaut plus
+  if (st.linked && st.linked !== amount()) { st.linked = null; st.recap = null; $('link').hidden = true; $('sumup').textContent = 'Créer le lien de paiement SumUp →'; } // le montant a changé : l'ancien lien ne vaut plus
 }
 const press = (box, b) => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
 $('veh').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; st.veh = b.dataset.v; press($('veh'), b); calc(); });
@@ -241,15 +250,36 @@ $('sumup').addEventListener('click', async () => {
   if (!st.live) { await copy(); window.open('https://me.sumup.com/', '_blank'); return; }
   const btn = $('sumup'); btn.disabled = true; btn.textContent = 'Création du lien…';
   try {
-    const r = await fetch('/api/sumup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amount: cur().ttc, description: 'Course Azur Express · ' + $('p-det').textContent }) });
+    const r = await fetch('/api/sumup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amount: cur().ttc, description: 'Course Azur Express · ' + ($('c-nom').value.trim() ? $('c-nom').value.trim() + ' · ' : '') + $('p-det').textContent }) });
     const j = await r.json();
     if (!j.url) throw new Error(j.error || 'Erreur SumUp');
     $('link').hidden = false; $('l-url').value = j.url; st.linked = amount();
-    $('l-sms').href = 'sms:?&body=' + encodeURIComponent('Azur Express Delivery – votre lien de paiement (' + $('p-amt').textContent + ') : ' + j.url);
+    st.recap = recap(); sendLinks();
     btn.textContent = 'Nouveau lien SumUp →';
   } catch (e) { btn.textContent = e.message + ' – réessayer'; }
   btn.disabled = false;
 });
+// Récapitulatif envoyé au client avec le lien : même texte pour WhatsApp, SMS et mail
+function recap() {
+  const p = cur(), cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const jour = st.date ? cap(new Date(st.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })) : '';
+  const date = st.quand === 'now' ? 'Aujourd’hui, dans l’heure' : st.quand === 'today' ? 'Aujourd’hui, avant 18 h' : jour + ', ' + st.slotL;
+  const adr = (a, xs, n) => a.label + xs.map((x, i) => '\n' + n + ' ' + (i + 2) + ' : ' + x.p.label).join('');
+  const env = ({ pli: 'pli', colis: 'colis', volumineux: 'volumineux' })[st.type] + ($('ret').checked ? ', avec retour' : '');
+  return { date, lines: ['Date : ' + date, 'Départ : ' + adr(st.from, st.xf, 'Collecte'), 'Livraison : ' + adr(st.to, st.xt, 'Livraison'), 'Véhicule : ' + (st.veh === 'voiture' ? 'voiture' : 'scooter') + ', ' + env, 'Montant : ' + eur(p.ttc) + ' TTC'] };
+}
+function sendLinks() {
+  if (!st.recap) return;
+  const nom = $('c-nom').value.trim(), url = $('l-url').value;
+  const txt = 'Bonjour' + (nom ? ' ' + nom : '') + ',\nVoici votre devis Azur Express :\n\n' + st.recap.lines.join('\n') + '\n\nPour réserver, réglez ici (lien valable 30 min) :\n' + url + '\n\nVotre course est confirmée dès réception du paiement. Une question ? Répondez simplement à ce message.\nAzur Express Delivery';
+  // numéro : 06… → +33 6… ; +377 / 00377 gardés tels quels
+  let t = $('c-tel').value.replace(/[^\d+]/g, ''); if (t.startsWith('00')) t = '+' + t.slice(2); else if (/^0\d{9}$/.test(t)) t = '+33' + t.slice(1);
+  const e = encodeURIComponent;
+  $('l-wa').href = 'https://wa.me/' + t.replace(/\D/g, '') + '?text=' + e(txt);
+  $('l-sms').href = 'sms:' + t + '?&body=' + e(txt);
+  $('l-mail').href = 'mailto:' + e($('c-mail').value.trim()).replace(/%40/g, '@') + '?subject=' + e('Votre devis Azur Express, ' + st.recap.date.toLowerCase()) + '&body=' + e(txt.replace(/\n/g, '\r\n'));
+}
+['c-nom', 'c-tel', 'c-mail'].forEach(id => $(id).addEventListener('input', sendLinks));
 $('l-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('l-url').value); $('l-copy').textContent = 'Lien copié'; } catch {} });
 fetch('/api/cote', { method: 'OPTIONS' }).then(r => { st.live = r.status === 404 ? false : null; if (st.live === false) setMode(); else $('mode').textContent = 'Grille prête.'; }).catch(() => { st.live = false; setMode(); });
 </script></body></html>
