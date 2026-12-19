@@ -37,3 +37,6 @@ Saisie d'adresses : `CONFIG.googleKey` dans index.html (clé Google « Places AP
 ## Calculette interne /cotation (Cloudflare Access)
 Variables supplémentaires : ACCESS_TEAM (nom de l'équipe Zero Trust, ex. « azurexpress »), ACCESS_AUD (Application Audience tag de l'application Access), ADMIN_EMAIL (e-mail(s) autorisé(s)), SUMUP_API_KEY, SUMUP_MERCHANT_CODE.
 Application Access à protéger : `/cotation*`, `/api/cote*`, `/api/sumup*`.
+
+### Brouillon Gmail depuis /cotation
+`functions/api/cote-mail.js` dépose le devis en brouillon dans jeveuxuncoursier@gmail.com (bouton Mail). Variables : GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN (portée `https://www.googleapis.com/auth/gmail.compose`, jeton obtenu avec l'OAuth Playground), GMAIL_FROM facultatif. Sans elles, le bouton ouvre un brouillon Gmail dans le navigateur. Chemin couvert par l'application Access `/api/cote*`.

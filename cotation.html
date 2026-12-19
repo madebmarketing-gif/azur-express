@@ -103,7 +103,7 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
  <p class="hint" id="hint" style="margin:0 0 12px">Saisissez les deux adresses.</p>
  <div class="pay" id="pay">
  <button type="button" class="btn" id="sumup">Créer le lien de paiement SumUp →</button>
- <div id="link" hidden><input id="l-url" readonly style="width:100%;margin:10px 0 6px;padding:10px;border:1.5px solid var(--line);border-radius:10px;font:14px Inter,sans-serif"><label class="f" style="margin-top:6px">Envoyer le devis au client</label><div class="send"><a class="btn sec" id="l-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec" id="l-sms" href="#">SMS</a><a class="btn sec" id="l-mail" href="#" target="_blank" rel="noopener">Mail</a></div><button type="button" class="btn sec" id="l-copy">Copier le lien</button><p class="hint">Lien valable 30 minutes.</p></div>
+ <div id="link" hidden><input id="l-url" readonly style="width:100%;margin:10px 0 6px;padding:10px;border:1.5px solid var(--line);border-radius:10px;font:14px Inter,sans-serif"><label class="f" style="margin-top:6px">Envoyer le devis au client</label><div class="send"><a class="btn sec" id="l-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec" id="l-sms" href="#">SMS</a><a class="btn sec" id="l-mail" href="#" target="_blank" rel="noopener">Mail</a></div><button type="button" class="btn sec" id="l-copy">Copier le lien</button><p class="hint" id="m-info"></p><p class="hint">Lien valable 30 minutes.</p></div>
  <button type="button" class="btn sec" id="copy">Copier le montant</button>
  </div>
 </div>
@@ -254,7 +254,7 @@ $('sumup').addEventListener('click', async () => {
     const j = await r.json();
     if (!j.url) throw new Error(j.error || 'Erreur SumUp');
     $('link').hidden = false; $('l-url').value = j.url; st.linked = amount();
-    st.recap = recap(); sendLinks();
+    st.recap = recap(); sendLinks(); $('m-info').textContent = '';
     btn.textContent = 'Nouveau lien SumUp →';
   } catch (e) { btn.textContent = e.message + ' – réessayer'; }
   btn.disabled = false;
@@ -282,6 +282,19 @@ function sendLinks() {
   $('l-mail').href = 'https://mail.google.com/mail/?authuser=' + e(FROM_MAIL) + '&view=cm&fs=1&to=' + e($('c-mail').value.trim()) + '&su=' + e('Votre devis Azur Express, ' + st.recap.date.toLowerCase()) + '&body=' + e(txt.replace(/\n/g, '\r\n'));
 }
 ['c-nom', 'c-tel', 'c-mail'].forEach(id => $(id).addEventListener('input', sendLinks));
+// Gmail branché sur le site : le bouton Mail dépose directement le brouillon dans jeveuxuncoursier@gmail.com
+fetch('/api/cote-mail').then(r => r.ok ? r.json() : {}).then(j => st.gmail = !!j.ready).catch(() => {});
+$('l-mail').addEventListener('click', async ev => {
+  if (!st.gmail || !st.recap) return; // sinon : brouillon ouvert dans Gmail par le lien
+  ev.preventDefault(); const a = $('l-mail'); if (a.dataset.busy) return; a.dataset.busy = 1; a.textContent = 'Création…';
+  const q = new URL(a.href).searchParams;
+  try {
+    const r = await fetch('/api/cote-mail', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ to: q.get('to'), subject: q.get('su'), body: q.get('body') }) });
+    const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Erreur Gmail');
+    a.textContent = 'Brouillon ✓'; $('m-info').innerHTML = 'Brouillon créé dans Gmail. <a href="' + j.url + '" target="_blank" rel="noopener">Ouvrir les brouillons</a>';
+  } catch (e) { a.textContent = 'Mail'; $('m-info').textContent = e.message; }
+  delete a.dataset.busy; setTimeout(() => a.textContent = 'Mail', 4000);
+});
 $('l-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('l-url').value); $('l-copy').textContent = 'Lien copié'; } catch {} });
 fetch('/api/cote', { method: 'OPTIONS' }).then(r => { st.live = r.status === 404 ? false : null; if (st.live === false) setMode(); else $('mode').textContent = 'Grille prête.'; }).catch(() => { st.live = false; setMode(); });
 </script></body></html>
