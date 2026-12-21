@@ -18,8 +18,9 @@ export async function onRequestPost({ request, env }) {
   const canal = ['sms', 'whatsapp', 'email'].includes(b.canal) ? b.canal : '';
   const mobileOk = v => contactKind(v) === 'mobile';
   if (!canal) bad.push('le canal de confirmation');
-  if ((canal === 'sms' || canal === 'whatsapp') && !mobileOk(d.kind === 'mobile' ? d.contact : b.tel_coursier)) bad.push('un téléphone mobile');
-  if (canal === 'email' && !soc && d.kind !== 'email' && contactKind(b.email_suivi) !== 'email') bad.push('votre e-mail');
+  const telC = txt(b.tel_coursier, 30), parTel = canal === 'sms' || canal === 'whatsapp';
+  if (parTel && !mobileOk(telC || (d.kind === 'mobile' ? d.contact : ''))) bad.push('un téléphone mobile');
+  if (canal === 'email' && contactKind(b.email_suivi) !== 'email' && d.kind !== 'email') bad.push('votre e-mail');
   if (soc && (txt(b.societe).length < 2 || txt(b.soc_adresse).length < 5 || contactKind(b.soc_email) !== 'email')) bad.push('raison sociale, adresse et e-mail de la société');
   if (bad.length) return json({ error: 'À compléter : ' + [...new Set(bad)].join(', ') + '.' }, 400);
 
@@ -32,8 +33,8 @@ export async function onRequestPost({ request, env }) {
   const optHT = (b.photo ? +d.optPhoto || 0 : 0) + (b.signature ? +d.optSign || 0 : 0);
   const totalTTC = Math.round((d.ht + optHT) * (1 + (d.tvaRate || 0.2)) * 100) / 100;
   const preuve = [b.photo && 'photo', b.signature && 'signature'].filter(Boolean).join(' + ') || 'aucune';
-  const email = d.kind === 'email' ? d.contact : contactKind(b.email_suivi) === 'email' ? txt(b.email_suivi) : soc ? txt(b.soc_email) : '';
-  const phone = d.kind === 'mobile' ? d.contact : txt(b.tel_coursier, 30) || d.contact;
+  const email = contactKind(b.email_suivi) === 'email' ? txt(b.email_suivi) : d.kind === 'email' ? d.contact : soc ? txt(b.soc_email) : '';
+  const phone = parTel && mobileOk(telC) ? telC : d.kind === 'mobile' ? d.contact : telC || d.contact;
   const factNom = soc ? txt(b.societe, 100) : txt(b.nom, 100);
   const factAdr = soc ? txt(b.soc_adresse, 200) : txt(b.adresse, 200);
   const label = (d.vehicule === 'voiture' ? 'Voiture' : 'Scooter') + ' · ' + d.zoneFrom + ' → ' + d.zoneTo + (d.retour ? ' · aller-retour' : '');

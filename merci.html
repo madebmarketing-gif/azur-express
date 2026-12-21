@@ -42,7 +42,7 @@ li span{color:var(--mut)}li strong{color:#fff}
   <h1>Course réservée</h1>
   <ol>
     <li><b>1</b><span><strong>Paiement enregistré.</strong> Merci, votre course est entre nos mains.</span></li>
-    <li><b>2</b><span><strong>Confirmation <span id="canal">par le canal choisi</span></strong> sous 15 minutes, avec le récapitulatif de votre course.</span></li>
+    <li><b>2</b><span id="conf"><strong>Confirmation par le canal choisi</strong> sous 15 minutes, avec le récapitulatif de votre course.</span></li>
     <li><b>3</b><span><strong>Un message à chaque étape</strong> : coursier en route, envoi récupéré, envoi livré.</span></li>
   </ol>
   <p class="q">Modifier, annuler ou poser une question : répondez à notre message ou écrivez-nous.</p>
@@ -51,7 +51,11 @@ li span{color:var(--mut)}li strong{color:#fff}
   <a class="back" href="./">Retour au site</a>
 </main>
 <script>
-try { const c = sessionStorage.getItem('ae_canal'), L = { sms: 'par SMS', whatsapp: 'par WhatsApp', email: 'par e-mail' }; if (L[c]) document.getElementById('canal').textContent = L[c]; } catch (e) {}
+try {
+  const c = sessionStorage.getItem('ae_canal'), d = sessionStorage.getItem('ae_dest') || '';
+  const L = { sms: 'Vous allez recevoir un SMS au ', whatsapp: 'Vous allez recevoir un WhatsApp au ', email: 'Vous allez recevoir un e-mail à l’adresse ' };
+  if (L[c] && d) { const li = document.getElementById('conf'); li.innerHTML = ''; const s = document.createElement('strong'); s.textContent = L[c] + d; li.append(s, ', sous 15 minutes, avec le récapitulatif de votre course.'); }
+} catch (e) {}
 </script>
 </body>
 </html>
