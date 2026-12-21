@@ -16,6 +16,14 @@ export async function onRequestPost({ request, env }) {
   const kind = contactKind(b.contact);
   if (!kind) return json({ error: 'Mobile ou e-mail invalide.' }, 400);
 
+  // TEST paiement réel (à retirer après le test) : trajet fictif à 1 € TTC, sans effet sur les vrais trajets
+  if (from.label.startsWith('TEST Azur départ') && to.label.startsWith('TEST Azur arrivée')) {
+    const id = crypto.randomUUID().slice(0, 8), idKey = await sha(String(b.contact).replace(/\s+/g, '').toLowerCase());
+    const q = { zoneFrom: 'TEST', zoneTo: 'TEST', vehicule: 'scooter', base: 0.83, maj: 0, majLabel: '', majAmt: 0, extraKm: 0, supp: 0, aller: 0.83, remise: 0, retourAmt: 0, ht: 0.83, tvaRate: 0.2, tva: 0.17, ttc: 1, optPhoto: 0, optSign: 0 };
+    await logRow(env, [stamp(), 'Prospect', 'TEST', '', kind === 'email' ? '' : b.contact, kind === 'email' ? b.contact : '', '', 'TEST', 'TEST', 'Test · scooter', QUAND[b.quand], 'Non', 1, from.label, to.label, b.date || '', b.heure || '', '', '', '', '', '', id]);
+    const token = await sign(env, { id, idKey, kind, contact: String(b.contact).slice(0, 120), from, to, type: b.type, quand: b.quand, date: b.date || '', heure: b.heure || '', retour: false, ...q });
+    return json({ token, kind, retour: false, ...q });
+  }
   let rules; try { rules = await loadRules(env); } catch { return json({ error: 'Tarif momentanément indisponible.', wa: true }, 503); }
   const ip = request.headers.get('CF-Connecting-IP') || '0';
   const idKey = await sha(String(b.contact).replace(/\s+/g, '').toLowerCase()), ipKey = await sha('ip:' + ip);
