@@ -60,9 +60,29 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
 .wrap{display:flex;flex-direction:column}.form,.res{display:contents}#c-adr{order:1}#c-veh{order:2}#c-del{order:3}#c-env{order:4}#c-mar{order:5}#c-cli{order:6}#c-res{order:7}
 /* Desktop : à gauche Adresses, Véhicule, Délai ; à droite Marge, Envoi, puis le prix. */
 @media (min-width:761px){body{padding:32px}.wrap{max-width:980px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}.top,.demo{grid-column:1/-1}.form,.res{display:block}.card{margin:0 0 16px}.res{position:sticky;top:16px}}
+
+/* Courses en cours */
+.runs label.f{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.runs .rf{border:0;background:none;color:var(--blue);font:700 13px Inter,sans-serif;cursor:pointer;padding:6px 0}
+.runs .none{font-size:13px;color:#4a5a75;margin:6px 0 0}
+.run{border-top:1px solid var(--line)}.run:first-of-type{border-top:0}
+.run>button{display:flex;width:100%;gap:10px;align-items:center;justify-content:space-between;text-align:left;background:none;border:0;padding:12px 0;font:600 14px Inter,sans-serif;color:var(--navy);cursor:pointer;min-height:48px}
+.run>button b{display:block;font-size:15px}.run>button small{display:block;color:#4a5a75;font-weight:500;font-size:12.5px;margin-top:2px}
+.tag{flex:none;font:700 11.5px Inter,sans-serif;padding:4px 8px;border-radius:999px;background:var(--soft);color:var(--blue)}.tag.new{background:var(--yel);color:var(--navy)}
+.rd{display:none;padding:0 0 14px}.run.on .rd{display:block}
+.rd dl{margin:0 0 10px;display:grid;grid-template-columns:86px 1fr;gap:6px 10px;font-size:14px}.rd dt{color:#4a5a75;font-weight:600}.rd dd{margin:0;word-break:break-word}
+.rd a.wz{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.steps{display:grid;gap:6px}.steps button{min-height:46px;border:1.5px solid var(--navy);border-radius:10px;background:#fff;font:700 14px Inter,sans-serif;color:var(--navy);cursor:pointer;text-align:left;padding:8px 12px}
+.steps button.done{border-color:var(--line);color:#4a5a75;font-weight:600}.steps button.next{background:var(--blue);border-color:var(--blue);color:#fff}
+.steps button small{display:block;font-weight:500;font-size:12px;opacity:.85}
+.smsbox{margin-top:8px}.smsbox textarea{width:100%;min-height:120px;font:14px Inter,sans-serif;padding:10px;border:1.5px solid var(--line);border-radius:10px}
+.rinfo{font-size:13px;color:#4a5a75;margin:8px 0 0}.rinfo:empty{display:none}
+.close{margin-top:8px;background:none;border:0;color:#4a5a75;font:600 13px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0}
+@media (min-width:761px){.runs{grid-column:1/-1}.run.on .rd{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Cotation</h1><span>Usage interne · non référencé</span></div>
 <p class="demo" id="mode">Connexion à la grille…</p>
+<div class="card runs" id="c-run" hidden><label class="f">Courses en cours <button type="button" class="rf" id="r-ref">Actualiser</button></label><div id="r-list"></div></div>
 <div class="form">
 <div class="card" id="c-adr">
  <div class="adr"><label class="f" for="a-from">Départ</label><input id="a-from" autocomplete="off" placeholder="Adresse, hôtel, port…"><ul id="s-from"></ul></div>
@@ -307,4 +327,82 @@ $('l-mail').addEventListener('click', async ev => {
 });
 $('l-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('l-url').value); $('l-copy').textContent = 'Lien copié'; } catch {} });
 fetch('/api/cote', { method: 'OPTIONS' }).then(r => { st.live = r.status === 404 ? false : null; if (st.live === false) setMode(); else $('mode').textContent = 'Grille prête.'; }).catch(() => { st.live = false; setMode(); });
+
+// ---------- Courses en cours (courses payées sur le site, lues dans l'onglet Demandes) ----------
+const WAZE = a => 'https://waze.com/ul?q=' + encodeURIComponent(a) + '&navigate=yes';
+const AVIS = 'https://g.page/r/Cf1SaT6R2ckSEBE/review';
+const SIGN = '\nL’équipe Azur Express Delivery';
+const CAN = { sms: 'SMS', whatsapp: 'WhatsApp', email: 'E-mail' };
+const STEPS = [
+  { s: 'Confirmée', l: '1. Paiement validé', m: c => 'Bonjour,\nNous avons bien reçu votre règlement et vous en remercions. Votre course n° ' + c.id + ' est confirmée : ' + c.depart + ' → ' + c.arrivee + ', ' + quandTxt(c) + '.\n' + (/^urgent/i.test(c.creneau) ? 'Votre coursier se met en route.' : 'Votre coursier partira à temps pour l’heure prévue.') + '\nVous recevrez un message à chaque étape. Pour modifier, annuler ou poser une question, répondez simplement à ce message.' + SIGN },
+  { s: 'En route', l: '2. Coursier en route', m: () => 'Bonjour,\nVotre coursier est en route pour prendre en charge votre envoi.' + SIGN },
+  { s: 'Récupérée', l: '3. Envoi récupéré', m: () => 'Bonjour,\nVotre coursier vient de récupérer votre envoi. La livraison est en cours.' + SIGN },
+  { s: 'Livrée', l: '4. Envoi livré', m: () => 'Bonjour,\nVotre envoi a bien été livré à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h ') + '. Merci pour votre confiance.\nSi vous avez un instant, votre avis sur Google nous serait précieux : ' + AVIS + '\nÀ bientôt,' + SIGN },
+  { s: 'Avis relancé', l: '5. Relance avis', h: '2 ou 3 jours après, si aucun avis', m: () => 'Bonjour,\nVous avez récemment fait appel à Azur Express Delivery et nous vous en remercions.\nSi vous n’avez pas encore eu le temps de donner votre avis, cela ne prend que quelques secondes : ' + AVIS + '\nMerci pour votre soutien.' + SIGN }
+];
+const ORDER = ['Payée', 'Confirmée', 'En route', 'Récupérée', 'Livrée', 'Avis relancé'];
+function quandTxt(c) {
+  const k = String(c.creneau || '');
+  if (/^urgent/i.test(k)) return 'en urgence, dans l’heure';
+  if (/^le /i.test(k) && /^\d{4}-\d{2}-\d{2}$/.test(c.jour)) return 'le ' + new Date(c.jour + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + k.replace(/^Le \S+\s*/i, '');
+  return k.charAt(0).toLowerCase() + k.slice(1);
+}
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const intl = t => { let d = String(t || '').replace(/[^\d+]/g, ''); if (d.startsWith('+')) return d.slice(1); if (d.startsWith('00')) return d.slice(2); if (d.startsWith('0')) return '33' + d.slice(1); return d; };
+const esc = v => String(v ?? '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const runs = { list: [], gmail: false, open: (location.hash.match(/^#c-(.+)$/) || [])[1] || null };
+async function loadRuns() {
+  try {
+    const r = await fetch('/api/cote-courses'); if (!r.ok) return;
+    const j = await r.json(); runs.list = j.courses || []; runs.gmail = !!j.gmail; $('c-run').hidden = false; drawRuns();
+  } catch {}
+}
+function drawRuns() {
+  const L = $('r-list');
+  if (!runs.list.length) { L.innerHTML = '<p class="none">Aucune course payée en attente.</p>'; return; }
+  L.innerHTML = runs.list.map(c => {
+    const i = ORDER.indexOf(c.statut), tel = esc(c.tel), mail = esc(c.email);
+    return '<div class="run' + (runs.open === c.id ? ' on' : '') + '" id="c-' + esc(c.id) + '"><button type="button" data-open="' + esc(c.id) + '" aria-expanded="' + (runs.open === c.id) + '"><span><b>' + esc(cap(quandTxt(c)) || 'Course') + '</b><small>' + esc((c.zoneDep || '') + ' → ' + (c.zoneArr || '')) + ' · ' + esc(c.ttc) + ' € · ' + esc(CAN[c.canal] || 'canal ?') + '</small></span><span class="tag' + (c.statut === 'Payée' ? ' new' : '') + '">' + esc(c.statut === 'Payée' ? 'Nouvelle' : c.statut) + '</span></button>'
+      + '<div class="rd"><div><dl><dt>Départ</dt><dd><a class="wz" href="' + WAZE(c.depart) + '" target="_blank" rel="noopener">' + esc(c.depart) + '</a></dd><dt>Arrivée</dt><dd><a class="wz" href="' + WAZE(c.arrivee) + '" target="_blank" rel="noopener">' + esc(c.arrivee) + '</a></dd>'
+      + '<dt>Quand</dt><dd>' + esc(quandTxt(c)) + '</dd><dt>Envoi</dt><dd>' + esc(c.type) + (c.retour === 'Oui' ? ' · avec retour' : '') + '</dd><dt>Client</dt><dd>' + esc(c.nom || '—') + (tel ? '<br><a href="tel:' + tel + '">' + tel + '</a>' : '') + (mail ? '<br><a href="mailto:' + mail + '">' + mail + '</a>' : '') + '</dd>'
+      + '<dt>Canal</dt><dd>' + esc(CAN[c.canal] || 'non précisé') + '</dd><dt>Consignes</dt><dd>' + esc(c.consignes || '—') + '</dd><dt>Montant</dt><dd>' + esc(c.ttc) + ' € TTC · réf. ' + esc(c.id) + '</dd>' + (c.suivi ? '<dt>Suivi</dt><dd>' + esc(c.suivi) + '</dd>' : '') + '</dl></div>'
+      + '<div><div class="steps">' + STEPS.map((x, k) => '<button type="button" data-id="' + esc(c.id) + '" data-k="' + k + '" class="' + (k + 1 <= i ? 'done' : k + 1 === i + 1 ? 'next' : '') + '">' + (k + 1 <= i ? '✓ ' : '') + x.l + '<small>' + (x.h || ('Envoyer par ' + (CAN[c.canal] || 'message'))) + '</small></button>').join('') + '</div>'
+      + '<div class="smsbox" hidden><textarea readonly></textarea><button type="button" class="btn sec" data-copy>Copier le texte</button></div><p class="rinfo"></p>'
+      + (c.statut === 'Livrée' ? '<button type="button" class="close" data-close="' + esc(c.id) + '">Clore sans relance avis</button>' : '') + '</div></div></div>';
+  }).join('');
+  if (runs.open) { const el = document.getElementById('c-' + runs.open); if (el && !runs.scrolled) { runs.scrolled = 1; el.scrollIntoView({ block: 'start' }); } }
+}
+async function setStatut(c, statut, email) {
+  const r = await fetch('/api/cote-courses', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: c.id, statut, email }) });
+  const j = await r.json().catch(() => ({})); if (!j.ok) throw new Error(j.error || 'Étape non enregistrée : réessayez.'); c.statut = statut; return j;
+}
+$('r-list').addEventListener('click', async ev => {
+  const o = ev.target.closest('[data-open]');
+  if (o) { runs.open = runs.open === o.dataset.open ? null : o.dataset.open; history.replaceState(null, '', runs.open ? '#c-' + runs.open : location.pathname); return drawRuns(); }
+  const box = ev.target.closest('.run');
+  if (ev.target.closest('[data-copy]')) { try { await navigator.clipboard.writeText(box.querySelector('textarea').value); ev.target.textContent = 'Texte copié'; } catch {} return; }
+  const cl = ev.target.closest('[data-close]');
+  if (cl) { const c = runs.list.find(x => x.id === cl.dataset.close); try { await setStatut(c, 'Terminée'); runs.list = runs.list.filter(x => x !== c); drawRuns(); } catch (e) { box.querySelector('.rinfo').textContent = e.message; } return; }
+  const b = ev.target.closest('.steps button'); if (!b) return;
+  const c = runs.list.find(x => x.id === b.dataset.id), x = STEPS[+b.dataset.k], txt = x.m(c), info = box.querySelector('.rinfo');
+  if (b.classList.contains('done') && !confirmAgain(b)) return;
+  const subject = 'Votre course Azur Express n° ' + c.id + ' : ' + x.l.replace(/^\d\. /, '').toLowerCase();
+  try {
+    if (c.canal === 'whatsapp' && c.tel) { window.open('https://wa.me/' + intl(c.tel) + '?text=' + encodeURIComponent(txt), '_blank'); await setStatut(c, x.s); info.textContent = 'WhatsApp ouvert : appuyez sur Envoyer. Étape enregistrée.'; }
+    else if (c.canal === 'email' && c.email && runs.gmail) { info.textContent = 'Envoi…'; await setStatut(c, x.s, { subject, body: txt }); info.textContent = 'E-mail envoyé à ' + c.email + '.'; }
+    else if (c.canal === 'email' && c.email) { window.open('https://mail.google.com/mail/?authuser=' + encodeURIComponent(FROM_MAIL) + '&view=cm&fs=1&to=' + encodeURIComponent(c.email) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(txt.replace(/\n/g, '\r\n')), '_blank'); await setStatut(c, x.s); info.textContent = 'Gmail ouvert avec le message : cliquez sur Envoyer. Étape enregistrée.'; }
+    else { // SMS (ou canal inconnu) : texte prêt à copier, et l'app SMS s'ouvre sur téléphone
+      const sb = box.querySelector('.smsbox'); sb.hidden = false; sb.querySelector('textarea').value = txt;
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      if (c.tel && matchMedia('(max-width:760px)').matches) location.href = 'sms:' + c.tel.replace(/\s/g, '') + '?&body=' + encodeURIComponent(txt);
+      await setStatut(c, x.s); info.textContent = 'Texte copié pour le SMS au ' + (c.tel || 'client') + '. Étape enregistrée.';
+    }
+    const keep = box.querySelector('.smsbox').hidden ? null : box.querySelector('textarea').value, msg = info.textContent;
+    drawRuns(); const nb = document.getElementById('c-' + c.id);
+    if (nb) { nb.querySelector('.rinfo').textContent = msg; if (keep) { const sb = nb.querySelector('.smsbox'); sb.hidden = false; sb.querySelector('textarea').value = keep; } }
+  } catch (e) { info.textContent = e.message; }
+});
+function confirmAgain(b) { if (b.dataset.again) return true; b.dataset.again = 1; b.querySelector('small').textContent = 'Déjà envoyé : touchez encore pour renvoyer'; return false; }
+$('r-ref').addEventListener('click', loadRuns);
+loadRuns(); setInterval(() => { if (!document.hidden) loadRuns(); }, 60000);
 </script></body></html>

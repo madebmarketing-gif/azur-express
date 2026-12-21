@@ -28,7 +28,11 @@ ol{list-style:none;margin:0 0 clamp(18px,4vh,40px);padding:0;border-top:1px soli
 li{display:grid;grid-template-columns:clamp(34px,5vh,48px) 1fr;gap:14px;align-items:baseline;padding:clamp(10px,2vh,18px) 0;border-bottom:1px solid var(--rule);font-size:clamp(15px,2.2vh,20px)}
 li b{font:400 clamp(22px,3.4vh,32px)/1 Anton,Impact,sans-serif;color:var(--yel)}
 li span{color:var(--mut)}li strong{color:#fff}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;background:var(--yel);color:var(--navy);font-weight:800;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--yel);color:var(--navy);font-weight:800;text-decoration:none}
+.btn.sec{background:transparent;color:#fff;border:1.5px solid var(--yel)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(14px,3vh,28px)}.acts .btn{flex:1 1 120px}
+.q{margin:0 0 12px;font-size:clamp(15px,2vh,18px);font-weight:600}.cg{margin:0 0 clamp(18px,4vh,36px);color:var(--mut);font-size:14px}
+.back{color:#fff;font-weight:700}
 </style>
 </head>
 <body>
@@ -37,11 +41,17 @@ li span{color:var(--mut)}li strong{color:#fff}
   <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
   <h1>Course réservée</h1>
   <ol>
-    <li><b>1</b><span><strong>Paiement enregistré.</strong> Nous vous confirmons la prise en charge très vite.</span></li>
-    <li><b>2</b><span><strong>Confirmation par SMS</strong> sous 15 minutes, avec le nom du coursier.</span></li>
-    <li><b>3</b><span><strong>Reçu par e-mail</strong> à l'adresse indiquée.</span></li>
+    <li><b>1</b><span><strong>Paiement enregistré.</strong> Merci, votre course est entre nos mains.</span></li>
+    <li><b>2</b><span><strong>Confirmation <span id="canal">par le canal choisi</span></strong> sous 15 minutes, avec le récapitulatif de votre course.</span></li>
+    <li><b>3</b><span><strong>Un message à chaque étape</strong> : coursier en route, envoi récupéré, envoi livré.</span></li>
   </ol>
-  <a class="btn" href="./">Retour au site</a>
+  <p class="q">Modifier, annuler ou poser une question : répondez à notre message ou écrivez-nous.</p>
+  <p class="acts"><a class="btn" id="wa" href="https://wa.me/33695202845?text=Bonjour%2C%20une%20question%20sur%20ma%20course." target="_blank" rel="noopener">WhatsApp</a><a class="btn sec" href="sms:+33695202845">SMS</a><a class="btn sec" href="mailto:jeveuxuncoursier@gmail.com?subject=Ma%20course%20Azur%20Express">E-mail</a></p>
+  <p class="cg">Annulation remboursée jusqu'à 1 h avant la prise en charge ; à moins d'1 h, la course reste due.</p>
+  <a class="back" href="./">Retour au site</a>
 </main>
+<script>
+try { const c = sessionStorage.getItem('ae_canal'), L = { sms: 'par SMS', whatsapp: 'par WhatsApp', email: 'par e-mail' }; if (L[c]) document.getElementById('canal').textContent = L[c]; } catch (e) {}
+</script>
 </body>
 </html>

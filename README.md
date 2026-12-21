@@ -8,7 +8,9 @@ Réglages dans `index.html` : objet `CONFIG` (numéro WhatsApp, adresse Formspre
 - Le formulaire (index.html) envoie les adresses, le type, le créneau et le mobile ou l'e-mail à `/api/quote`.
 - `functions/api/quote.js` lit les règles dans le Google Sheet « Tarifs et règles » (copie gardée 5 min), détecte les zones, calcule le prix (supplément si la route réelle dépasse la médiane), applique l'anti-scan et note la demande dans l'onglet Demandes. Il renvoie un devis signé : le navigateur ne peut pas modifier le prix.
 - `functions/api/checkout.js` vérifie le devis signé et crée le lien de paiement SumUp (débit immédiat). Stripe reste en secours si seules les clés Stripe sont présentes.
-- `functions/api/sumup-webhook.js` relit le paiement chez SumUp et passe la demande à « Payée » dans le Sheet.
+- Avant de payer, le client choisit où recevoir sa confirmation (SMS, WhatsApp ou e-mail) : colonne X « Canal » de l'onglet Demandes.
+- `functions/api/paiement-webhook.js` relit le paiement chez SumUp, passe la demande à « Payée » et envoie une alerte Telegram (bouton « Voir la course » vers /cotation). `sumup-webhook.js` n'est plus qu'un alias : son adresse est bloquée par Cloudflare Access.
+- /cotation affiche les courses en cours (`functions/api/cote-courses.js`) : adresses ouvrant Waze, 5 étapes (paiement validé, en route, récupéré, livré, relance avis). Chaque étape ouvre WhatsApp avec le texte prêt, copie le texte du SMS, ou envoie l'e-mail (Gmail branché) ; le statut et l'heure sont notés dans le Sheet (colonnes B et Y « Suivi »).
 - `functions/api/stripe-webhook.js` : ancienne voie Stripe, inutilisée.
 - `lib/core.js` contient le calcul et les protections.
 - Sans serveur (GitHub Pages), le formulaire passe en mode démo : prix indicatif, paiement désactivé.
@@ -40,3 +42,12 @@ Application Access à protéger : `/cotation*`, `/api/cote*`, `/api/sumup*`.
 
 ### Brouillon Gmail depuis /cotation
 `functions/api/cote-mail.js` dépose le devis en brouillon dans jeveuxuncoursier@gmail.com (bouton Mail). Variables : GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN (portée `https://www.googleapis.com/auth/gmail.compose`, jeton obtenu avec l'OAuth Playground), GMAIL_FROM facultatif. Sans elles, le bouton ouvre un brouillon Gmail dans le navigateur. Chemin couvert par l'application Access `/api/cote*`.
+
+### Alerte Telegram à chaque course payée
+1. Dans Telegram, écrire à @BotFather : `/newbot`, choisir un nom, copier le jeton.
+2. Écrire un message au nouveau bot, puis ouvrir `https://api.telegram.org/bot<JETON>/getUpdates` : relever `chat.id`.
+3. Cloudflare Pages → Paramètres → Variables et secrets : TELEGRAM_BOT_TOKEN (secret) et TELEGRAM_CHAT_ID, puis redéployer.
+Sans ces variables, la course apparaît quand même dans /cotation, sans alerte.
+
+### E-mails de suivi envoyés automatiquement
+Avec les variables GMAIL_* (voir plus haut), les étapes d'une course dont le canal est l'e-mail partent directement depuis jeveuxuncoursier@gmail.com. Sans elles, Gmail s'ouvre avec le message prêt.

@@ -15,9 +15,13 @@ export async function onRequestPost({ request, env }) {
   const bad = [];
   if (!b.cgv) bad.push('acceptation des CGV');
   if (d.kind === 'email' && digits(b.tel_coursier).length < 10) bad.push('votre téléphone');
-  if (d.kind === 'fixe' && contactKind(b.email_suivi) !== 'email') bad.push('votre e-mail');
+  const canal = ['sms', 'whatsapp', 'email'].includes(b.canal) ? b.canal : '';
+  const mobileOk = v => contactKind(v) === 'mobile';
+  if (!canal) bad.push('le canal de confirmation');
+  if ((canal === 'sms' || canal === 'whatsapp') && !mobileOk(d.kind === 'mobile' ? d.contact : b.tel_coursier)) bad.push('un téléphone mobile');
+  if (canal === 'email' && !soc && d.kind !== 'email' && contactKind(b.email_suivi) !== 'email') bad.push('votre e-mail');
   if (soc && (txt(b.societe).length < 2 || txt(b.soc_adresse).length < 5 || contactKind(b.soc_email) !== 'email')) bad.push('raison sociale, adresse et e-mail de la société');
-  if (bad.length) return json({ error: 'À compléter : ' + bad.join(', ') + '.' }, 400);
+  if (bad.length) return json({ error: 'À compléter : ' + [...new Set(bad)].join(', ') + '.' }, 400);
 
   if (soc) {
     try { const rules = await loadRules(env); const s = screen(rules, { contact: b.soc_email, societe: b.societe }); if (!s.ok) { await updateRow(env, d.id, { B: 'Bloquée', C: s.why, D: txt(b.societe, 100) }); return json({ blocked: true, message: 'Pour cette commande, notre équipe vous répond directement sur WhatsApp.' }); } } catch { /* règles indisponibles : on continue */ }
@@ -28,8 +32,8 @@ export async function onRequestPost({ request, env }) {
   const optHT = (b.photo ? +d.optPhoto || 0 : 0) + (b.signature ? +d.optSign || 0 : 0);
   const totalTTC = Math.round((d.ht + optHT) * (1 + (d.tvaRate || 0.2)) * 100) / 100;
   const preuve = [b.photo && 'photo', b.signature && 'signature'].filter(Boolean).join(' + ') || 'aucune';
-  const email = soc ? txt(b.soc_email) : d.kind === 'email' ? d.contact : d.kind === 'fixe' ? txt(b.email_suivi) : txt(b.email_facture);
-  const phone = d.kind === 'email' ? txt(b.tel_coursier, 30) : d.contact;
+  const email = d.kind === 'email' ? d.contact : contactKind(b.email_suivi) === 'email' ? txt(b.email_suivi) : soc ? txt(b.soc_email) : '';
+  const phone = d.kind === 'mobile' ? d.contact : txt(b.tel_coursier, 30) || d.contact;
   const factNom = soc ? txt(b.societe, 100) : txt(b.nom, 100);
   const factAdr = soc ? txt(b.soc_adresse, 200) : txt(b.adresse, 200);
   const label = (d.vehicule === 'voiture' ? 'Voiture' : 'Scooter') + ' · ' + d.zoneFrom + ' → ' + d.zoneTo + (d.retour ? ' · aller-retour' : '');
@@ -44,11 +48,11 @@ export async function onRequestPost({ request, env }) {
     const ref = 'AZUR-' + d.id + '-' + crypto.randomUUID().slice(0, 6);
     const r = await fetch('https://api.sumup.com/v0.1/checkouts', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.SUMUP_API_KEY },
-      body: JSON.stringify({ checkout_reference: ref, amount: totalTTC, currency: 'EUR', merchant_code: env.SUMUP_MERCHANT_CODE, description: ('Course ' + meta.quand + ' · ' + label).slice(0, 120), redirect_url: origin + '/merci.html?d=' + d.id, return_url: origin + '/api/sumup-webhook', hosted_checkout: { enabled: true } })
+      body: JSON.stringify({ checkout_reference: ref, amount: totalTTC, currency: 'EUR', merchant_code: env.SUMUP_MERCHANT_CODE, description: ('Course ' + meta.quand + ' · ' + label).slice(0, 120), redirect_url: origin + '/merci.html?d=' + d.id, return_url: origin + '/api/paiement-webhook', hosted_checkout: { enabled: true } })
     });
     const s = await r.json().catch(() => ({}));
     if (!r.ok || !s.hosted_checkout_url) return json({ error: 'Le paiement n’a pas pu être créé. Réessayez ou écrivez-nous.' }, 502);
-    await updateRow(env, d.id, { B: 'Paiement lancé', D: factNom + (factAdr ? ' · ' + factAdr : ''), E: phone, F: email, G: soc ? 'Professionnel' : 'Particulier', M: totalTTC, T: meta.consignes + ' · preuve : ' + preuve + ' · facture : ' + meta.facture, V: 'SumUp ' + s.id });
+    await updateRow(env, d.id, { B: 'Paiement lancé', D: factNom + (factAdr ? ' · ' + factAdr : ''), E: phone, F: email, G: soc ? 'Professionnel' : 'Particulier', M: totalTTC, T: meta.consignes + ' · preuve : ' + preuve + ' · facture : ' + meta.facture, V: 'SumUp ' + s.id, X: canal });
     return json({ url: s.hosted_checkout_url });
   }
   const f = new URLSearchParams({
