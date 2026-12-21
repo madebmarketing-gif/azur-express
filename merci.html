@@ -52,7 +52,8 @@ li span{color:var(--mut)}li strong{color:#fff}
 </main>
 <script>
 try {
-  const c = sessionStorage.getItem('ae_canal'), d = sessionStorage.getItem('ae_dest') || '';
+  const ap = new URLSearchParams(location.search).get('apercu'); // aperçu sans paiement : ?apercu=whatsapp | sms | email
+  const c = ap || sessionStorage.getItem('ae_canal'), d = ap ? (ap === 'email' ? 'client@exemple.fr' : '06 12 34 56 78') : sessionStorage.getItem('ae_dest') || '';
   const L = { sms: 'Vous allez recevoir un SMS au ', whatsapp: 'Vous allez recevoir un WhatsApp au ', email: 'Vous allez recevoir un e-mail à l’adresse ' };
   if (L[c] && d) { const li = document.getElementById('conf'); li.innerHTML = ''; const s = document.createElement('strong'); s.textContent = L[c] + d; li.append(s, ', sous 15 minutes, avec le récapitulatif de votre course.'); }
 } catch (e) {}
