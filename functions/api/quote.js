@@ -17,7 +17,7 @@ export async function onRequestPost({ request, env }) {
   if (!kind) return json({ error: 'Mobile ou e-mail invalide.' }, 400);
 
   // TEST paiement réel (à retirer après le test) : trajet fictif à 1 € TTC, sans effet sur les vrais trajets
-  if (from.label.startsWith('TEST Azur départ') && to.label.startsWith('TEST Azur arrivée')) {
+  if (from.label.startsWith('TEST Azur ') && to.label.startsWith('TEST Azur ')) {
     const id = crypto.randomUUID().slice(0, 8), idKey = await sha(String(b.contact).replace(/\s+/g, '').toLowerCase());
     const q = { zoneFrom: 'TEST', zoneTo: 'TEST', vehicule: 'scooter', base: 0.83, maj: 0, majLabel: '', majAmt: 0, extraKm: 0, supp: 0, aller: 0.83, remise: 0, retourAmt: 0, ht: 0.83, tvaRate: 0.2, tva: 0.17, ttc: 1, optPhoto: 0, optSign: 0 };
     await logRow(env, [stamp(), 'Prospect', 'TEST', '', kind === 'email' ? '' : b.contact, kind === 'email' ? b.contact : '', '', 'TEST', 'TEST', 'Test · scooter', QUAND[b.quand], 'Non', 1, from.label, to.label, b.date || '', b.heure || '', '', '', '', '', '', id]);
