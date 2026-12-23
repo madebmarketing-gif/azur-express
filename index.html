@@ -4,765 +4,198 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#061d45">
+<meta name="theme-color" content="#ffcc00">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Azur Express">
 <title>Azur Express Delivery · Coursier Cannes, Grasse, Nice, Monaco</title>
-<meta name="description" content="Coursier en scooter et en voiture au départ de Cannes, de Grasse à Monaco. Tarif en direct, réservation en un clic, prise en charge en moins d'une heure.">
+<meta name="description" content="Coursier en scooter et en voiture au départ de Cannes, de Grasse à Monaco. Tarif en direct, réservation en ligne, prise en charge en moins d'une heure.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#0a3d91;--navy:#061d45;--yel:#ffcc00;--mut:#d4e3ff;--rule:#285aa8}
+:root{--blue:#0a3d91;--navy:#061d45;--yel:#ffcc00;--line:#8494ae;--pad:16px;--fs:clamp(44px,13.4vw,60px);--anton:Anton,Impact,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
-body{font:16px/1.5 Inter,system-ui,sans-serif;color:#fff;background:var(--blue);overflow:hidden}
-a{color:var(--yel)}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.disp{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em}
-.app{height:100%;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:env(safe-area-inset-top)}
-header{background:var(--navy);padding:8px max(2vw,14px);display:flex;align-items:center;gap:6px 20px}
-.logo{background:none;border:0;padding:0;color:#fff;min-height:44px;display:inline-flex;align-items:center}
-.logo span.w{position:relative;display:inline-block;padding:3px 10px 4px;line-height:.88;text-align:left}
-.logo .band{position:absolute;left:0;right:0;top:50%;height:9px;background:var(--yel);transform:skewX(-18deg)}
-.logo b{position:relative;display:block;font:italic 400 26px Anton,Impact,sans-serif}
-.logo small{position:relative;display:block;font:italic 400 11px Anton,Impact,sans-serif;margin-top:2px}
-.tabs{display:flex;gap:4px;flex:1}
-.tab{flex:none;background:transparent;color:#fff;border:0;border-bottom:3px solid transparent;font-weight:700;font-size:15px;min-height:44px;padding:0 12px;white-space:nowrap}
-.tab[aria-current=page]{background:var(--blue);color:var(--yel);border-bottom-color:var(--yel)}
-.wa{background:var(--yel);color:var(--navy);text-decoration:none;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
-.menubtn{margin-left:auto;align-items:center;gap:8px;background:none;border:1.5px solid var(--rule);color:#fff;font-weight:700;font-size:15px;min-height:44px;padding:0 14px}
-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(400px,.75fr);min-height:0;position:relative}
-.ccol,.tcol{overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch}
-.inner{padding:clamp(20px,3vw,44px) max(3vw,18px);max-width:860px}
-.view{display:none}.view.on{display:block;animation:slide .35s ease both}
-@keyframes slide{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
-.back{background:none;border:0;color:var(--yel);font-weight:700;min-height:44px;padding:0;margin-bottom:6px}
-h1.disp{margin:0 0 12px;font-size:clamp(42px,5vw,72px);line-height:1}
-h2.disp{margin:0 0 18px;font-size:clamp(30px,4vw,44px);line-height:1}
-.lead{margin:0 0 20px;font-size:18px;color:var(--mut);max-width:34em}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.btn{background:var(--yel);color:var(--navy);border:0;min-height:50px;padding:0 20px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center}
-.btn.ghost{background:none;border:2px solid #fff;color:#fff;font-weight:700}
-.keys{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 28px}
-.keys li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--rule)}
-.keys b{color:var(--yel)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.card{background:var(--navy);padding:14px 16px;display:flex;flex-direction:column;gap:5px}
-.tag{align-self:flex-start;background:var(--yel);color:var(--navy);font-weight:800;font-size:13px;padding:3px 9px}
-.card h3{margin:0;font-size:22px;line-height:1.1}
-.card p{margin:0;color:var(--mut);font-size:15px}.card p b{color:#fff}
-.line{list-style:none;margin:0 0 24px;padding:0 0 0 14px;border-left:5px solid var(--yel)}
-.line li{padding:6px 0;font-weight:600}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 28px}
-.grid2 div{border-left:5px solid var(--yel);padding-left:12px}
-.grid2 h3{margin:0 0 4px;font-size:16px;font-weight:800}.grid2 p{margin:0;color:var(--mut);font-size:15px}
-.mut{color:var(--mut)}
-.srows{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.srows>li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;align-items:start;padding:26px 0;border-bottom:1px solid var(--rule)}
-.sic{color:var(--yel);display:block;width:96px;height:96px}.sic svg{width:100%;height:100%}
-.skind{display:block;color:var(--yel);font-weight:800;font-size:14px;margin-bottom:2px}
-.srows h3{margin:0 0 6px;font-size:34px;line-height:1.05}
-.srows p{margin:0 0 10px;color:var(--mut);font-size:16px;max-width:36em}
-.sfacts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:700;font-size:15px}
-.sfacts li::before{content:"";display:inline-block;width:7px;height:7px;background:var(--yel);transform:rotate(45deg);margin-right:8px;vertical-align:2px}
-.icards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.icard{background:var(--navy);padding:18px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
-.icard .ic{width:44px;height:44px;border-radius:50%;background:var(--yel);color:var(--navy);display:grid;place-items:center}
-.icard h3{margin:2px 0 4px;font-size:17px;font-weight:800}
-.icard p{margin:0;color:var(--mut);font-size:15px}
-.tcol{background:#fff;color:var(--navy)}
-.tcol .tback{display:none;align-items:center;padding:6px 14px;background:var(--navy)}
-.tpad{padding:clamp(14px,2vw,28px)}
-.hl .tcol{box-shadow:inset 0 0 0 4px var(--yel)}
-/* calculateur */
-.calc{border:1.5px solid #0a0a0a;padding:20px;display:flex;flex-direction:column;gap:14px}
-.calc h2{margin:0 0 4px;font:400 24px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
-.calc .sm{margin:0;font-size:14px;opacity:.75}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.calc label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
-.calc input[type=text],.calc input[type=tel],.calc input[type=email],.calc select{min-height:44px;padding:0 12px;border:1.5px solid #0a0a0a;border-radius:0;font-size:16px;background:#fff;color:#0f1a2b;width:100%}
-.full{grid-column:1/-1}
-.chk{display:flex;flex-direction:column;gap:6px;justify-content:flex-end;font-size:15px}
-.chk label{flex-direction:row;align-items:center;gap:8px;font-weight:500}
-.chk input{width:20px;height:20px;margin:0;accent-color:var(--blue)}
-.lock{border:1.5px dashed #0a0a0a;padding:16px;display:flex;gap:12px;align-items:center}
-.lock p{margin:0;font-size:15px}
-.price{background:#fff4c4;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px}
-.price .big{margin:2px 0 0;font:400 44px/1 Anton,Impact,sans-serif;color:var(--blue);white-space:nowrap}
-.price p{margin:0;font-size:14px}
-.go{min-height:54px;border:0;background:var(--blue);color:#fff;font-size:17px;font-weight:700}
-.ok{border:1.5px solid var(--blue);padding:16px 18px;font-size:15px}
-.hidden{display:none!important}
-.s2{display:flex;flex-direction:column;gap:14px}
-.stick{display:flex;flex-direction:column;gap:14px}
-.snote{display:none}
-.map{display:block;width:100%;height:auto;max-height:44vh;object-fit:cover;margin:0;border-radius:14px}
-.mapl{display:block;margin:0 0 8px}
-@media (min-width:761px){.inner{padding-top:20px}.zwrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(200px,1fr);gap:28px;align-items:start}#v-zone .map{max-height:none;object-fit:contain}.zinfo .leg{flex-direction:column;gap:8px;margin-bottom:18px}.zinfo .zl{margin-bottom:14px;font-size:16px}}
-.leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 12px;font-size:14px;font-weight:600}
-.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
-.zl{margin:0 0 8px;font-size:15px}.zl b{color:var(--yel)}
-/* menu mobile */
-.menu{display:none;position:absolute;inset:0;z-index:6;overflow-y:auto;background:var(--navy);padding:10px 18px 24px;animation:slide .25s ease both}
-.menu.on{display:block}
-.menu button{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;border-bottom:1px solid var(--rule);color:#fff;font:400 26px Anton,Impact,sans-serif;text-transform:uppercase;text-align:left;min-height:60px;padding:0}
-.menu button[aria-current=page]{color:var(--yel);box-shadow:inset 4px 0 0 var(--yel);padding-left:14px}
-.menu button span{color:var(--yel)}
-footer{background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
-.fdesk{padding:8px max(2vw,14px);display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;font-size:14px;color:var(--mut)}
-.fdesk .fct b{color:#fff;font-weight:700;margin-left:4px}
-.fdesk button{background:none;border:0;padding:0;color:var(--yel);min-height:32px}
-.bbar{display:none;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px}
-.pill{background:var(--yel);color:var(--navy);border:0;border-radius:999px;min-height:44px;padding:0 20px;font-size:15px;font-weight:800}
-.round{width:44px;height:44px;border-radius:50%;border:2px solid #fff;color:#fff;display:grid;place-items:center}
-.mob{display:none}
-@media (max-width:760px){
- main{grid-template-columns:minmax(0,1fr)}
- .tcol{display:none}
- .tarif .tcol{display:block;position:absolute;inset:0;z-index:5}
- .tcol .tback{display:flex}
- .tabs,.desk,.fdesk{display:none}
- .mob{display:inline-flex}
- .bbar{display:flex}
- .tarif .bbar{display:none}
- .hl .tcol{box-shadow:none}
- .inner{padding:14px 16px}
- .back{min-height:36px;margin-bottom:2px}
- h2.disp{font-size:30px;margin-bottom:12px}
- .grid2{grid-template-columns:1fr 1fr;gap:14px 14px}
- .srows>li{grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0}
- .sic{width:44px;height:44px}
- .srows h3{font-size:22px;margin-bottom:3px}
- .srows p{display:none}
- .sfacts{font-size:13px;gap:2px 12px}
- .skind{font-size:12px}
- .icards{grid-template-columns:1fr;gap:8px}
- .icard{padding:12px 14px;grid-template-columns:36px minmax(0,1fr);gap:12px}
- .icard .ic{width:36px;height:36px}
- .icard h3{font-size:16px}
- .icard p{font-size:14px}
- .grid2 h3{font-size:14px}.grid2 p{font-size:14px}
- .grid2 div{border-left-width:4px;padding-left:9px}
- #v-mentions p{font-size:14px}
- .map{max-height:258px}
- .zl{font-size:14px;margin-bottom:6px}
- .leg{font-size:13px;margin-bottom:8px}
- .tpad{padding:0}
- .tcol .tback{padding:0 12px}
- .calc{border:0;padding:12px 14px 0;gap:10px}
- .calc h2{font-size:20px}
- .calc .intro{display:none}
- .calc label{font-size:13px;gap:3px}
- .s2{gap:10px}
- .stick{position:sticky;bottom:0;background:#fff;margin:0 -14px;padding:10px 14px 12px;gap:8px;box-shadow:0 -8px 14px rgba(6,29,69,.12)}
- .price{padding:8px 12px}
- .price .big{font-size:30px}
- .price{flex-wrap:nowrap;align-items:center}
- .price #p-ht{font-size:12px}
- .calc h2{margin:0}
- .calc input[type=text],.calc input[type=tel],.calc input[type=email],.calc select{min-height:42px}
- .tcol .tback .back{min-height:36px}
- .stick{padding-top:8px;padding-bottom:8px}
- .go{min-height:48px}
- .unlocked .note{display:none}
- .snote{display:block;font-size:12px;text-align:center;margin:0}
-}
-.srows.info>li{grid-template-columns:72px minmax(0,1fr);padding:22px 0}
-.srows.info .sic{width:64px;height:64px}
-.srows.info h3{font-size:28px}
-.srows.info p{margin:0;font-size:17px}
-@media (min-width:761px){.srows>li{padding:20px 0;grid-template-columns:80px minmax(0,1fr)}.sic{width:80px;height:80px}}
-@media (max-width:760px){.srows.info>li{grid-template-columns:40px minmax(0,1fr);gap:14px;padding:13px 0}.srows.info .sic{width:36px;height:36px}.srows.info h3{font-size:20px}.srows.info p{display:block;font-size:14px}}
-/* tarif : prix et bouton toujours visibles, toutes tailles */
-.calc.unlocked .intro,.calc.unlocked .note{display:none}
-.calc.unlocked .snote{display:block;font-size:12px;text-align:center;margin:0}
-.stick{position:sticky;bottom:0;background:#fff;padding:10px 0 12px;gap:10px;box-shadow:0 -8px 14px -6px rgba(6,29,69,.15)}
-.chk{flex-direction:row;flex-wrap:wrap;gap:6px 18px;grid-column:1/-1}
-.price .big{font-size:36px}
-/* écrans d'ordinateur peu hauts */
-@media (min-width:761px) and (max-height:820px){
- .srows p{display:none}
- .srows>li{padding:14px 0;grid-template-columns:56px minmax(0,1fr)}.sic{width:56px;height:56px}
- .srows h3{font-size:28px}
- .srows.info>li{padding:12px 0;grid-template-columns:48px minmax(0,1fr)}.srows.info .sic{width:44px;height:44px}.srows.info h3{font-size:22px}.srows.info p{display:block;font-size:15px}
- h2.disp{font-size:34px;margin-bottom:12px}
- #v-zone .map{max-height:calc(100dvh - 330px);width:auto;max-width:100%}
- .calc{padding:16px 18px;gap:10px}.calc h2{font-size:20px}
-}
-.who{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border:1.5px solid #0a3d91;font-size:14px;font-weight:600;color:#061d45}
-.who button{background:none;border:0;color:#0a3d91;text-decoration:underline;font:inherit;font-weight:700;cursor:pointer;padding:0}
-.who.hidden,#cg.hidden{display:none}
-@media (min-width:761px) and (max-height:820px){
- .calc .g{gap:8px 12px}.calc label{gap:4px}
- .calc select,.calc input{padding-top:8px;padding-bottom:8px}
- .chk{grid-column:auto;flex-direction:column;justify-content:flex-end;gap:6px}
- .stick{padding:8px 0 8px;gap:8px}
- .price{padding:10px 14px}.price p{margin:0}#p-sub{font-size:12px}.price .big{font-size:28px;line-height:1.05}#p-ht{font-size:13px}
- .go{padding-top:12px;padding-bottom:12px}
-}
-@media (max-width:760px){.keys li{padding:7px 0}}
-/* services : 4 lignes */
-@media (max-width:760px){#v-services .srows>li{padding:9px 0;gap:12px;grid-template-columns:38px minmax(0,1fr)}#v-services .sic{width:38px;height:38px}#v-services .srows h3{font-size:20px;margin-bottom:2px}#v-services .skind{font-size:11px;margin:0}#v-services .sfacts{font-size:12.5px}}
-/* contact en lignes */
-.crows{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--rule)}
-.crows>li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
-.ci{display:block;width:34px;height:34px;color:var(--yel)}.ci svg{width:100%;height:100%}
-.crows .k{display:block;color:var(--yel);font-weight:800;font-size:13px;margin-bottom:2px}
-.crows .v{margin:0;font-size:19px;font-weight:700;color:#fff}
-.crows .v.tel{font:400 30px/1.05 Anton,Impact,sans-serif;letter-spacing:.01em}
-.crows .s{margin:3px 0 0;font-size:14px;color:var(--mut)}
-/* desktop : pleine page */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--navy);background:var(--navy)}
+button,input,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.foot :focus-visible,.faq :focus-visible{outline-color:var(--yel)}
+.hero{position:relative;background:var(--yel);overflow:hidden}
+.bg{position:absolute;inset:0;width:100%;height:100%}
+.hero>*:not(.bg){position:relative}
+.wrap{padding:0 var(--pad);max-width:1440px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(10px + env(safe-area-inset-top))!important}
+.logo{position:relative;display:inline-block;padding:3px 10px 4px;line-height:.9;color:var(--navy);text-decoration:none;font:italic 400 27px/.9 var(--anton)}
+.logo i{position:absolute;left:0;right:0;top:46%;height:9px;background:#fff;transform:skewX(-18deg)}
+.logo b{position:relative;display:block;font-weight:400}.logo small{position:relative;display:block;font-size:12px;margin-top:3px}
+.hd{display:flex;align-items:center;gap:22px;font-weight:700}
+.tel{color:var(--navy);text-decoration:none;font-size:17px;display:none}
+.wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--navy);color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+/* la phrase */
+.say{margin:0;font:400 var(--fs)/1.36 var(--anton)}
+.say .ln{display:block}
+.blank,.say select{display:inline;padding:0;margin:0;border:0;border-bottom:4px solid var(--navy);border-radius:0;background:none;color:var(--blue);font:inherit;line-height:1.15;text-align:left;-webkit-appearance:none;appearance:none}
+.say select{display:inline-block;height:1.24em;vertical-align:baseline}
+.say .to{display:inline-block;max-width:100%}
+.blank.empty{border-bottom-style:dashed}
+.say .bad{color:#b00020;border-color:#b00020}
+.addr{margin:14px 0 0;font-size:15px;font-weight:600;line-height:1.5}
+.addr:empty{display:none}
+.act{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.pr b{display:block;font:400 64px/1 var(--anton);white-space:nowrap}
+.pr span{font-size:14px;font-weight:600}
+.lnk{min-height:32px;padding:0;border:0;background:none;color:var(--navy);font-weight:700;text-decoration:underline}
+.go{min-height:60px;padding:0 40px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-size:19px;font-weight:700}
+.go:disabled{opacity:.65;cursor:default}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:600;cursor:pointer}
+.ck input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--blue)}
+.ck.bad{color:#b00020}
+.later{display:flex;gap:10px;margin-top:16px;max-width:460px}
+.later label{flex:1}
+.msg{margin:16px 0 0;padding:14px 16px;border-radius:10px;background:#fff;font-weight:600;max-width:640px}
+.msg a{color:var(--blue)}
+.tk{font-size:14px;font-weight:600;max-width:420px}
+.tk summary{min-height:32px;text-decoration:underline;font-weight:700;list-style:none;display:inline-flex;align-items:center}.tk summary::-webkit-details-marker{display:none}
+.tk p{display:flex;justify-content:space-between;gap:20px;margin:0;padding:4px 0;border-top:1px solid #b88d00}
+#ask{padding-top:14px;padding-bottom:30px}
+/* réservation */
+label{font-size:14px;font-weight:600}
+.f{display:flex;flex-direction:column;gap:5px}
+.f input,.later input,.later select{width:100%;min-height:48px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font-size:16px;font-weight:500;margin-top:0}
+.f input.bad{border-color:#b00020;box-shadow:0 0 0 1px #b00020}
+#book{padding-top:18px;padding-bottom:30px}
+.card{padding:18px 16px;border-radius:16px;background:#fff;max-width:1120px}
+.sum{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:12px}
+.sum p{margin:0;font-size:15px}.sum b{font-size:17px}
+.sum .lnk{flex:none;color:var(--blue);min-height:44px;margin-top:-10px}
+.cols{display:grid;gap:14px}
+.col{display:flex;flex-direction:column;gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:15px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.seg.bad button{border-color:#b00020}
+.pay{background:var(--yel);color:var(--navy);width:100%}
+.ck a{color:var(--blue)}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.card .msg{margin:0;padding:10px 12px;background:#fff4c4;font-size:15px}
+/* questions */
+.foot{color:#d4e3ff;padding-top:8px}
+.faq details{border-bottom:1.5px solid #2f528f;max-width:1000px}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;color:#fff;font-size:17px;font-weight:700;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;font-weight:400;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details>div{padding-bottom:20px;max-width:64ch;line-height:1.6}
+.faq p,.faq ol{margin:0 0 8px}.faq ol{padding-left:20px}
+.faq b{color:#fff}
+.faq img{display:block;width:100%;max-width:560px;height:auto;margin-top:12px;border-radius:12px}
+.faq a,.fl a,.fl button{color:#fff}
+.fl{display:flex;flex-wrap:wrap;gap:2px 26px;padding:18px 0 calc(24px + env(safe-area-inset-bottom));font-size:14px}
+.fl a,.fl button{display:inline-flex;align-items:center;min-height:40px;padding:0;border:0;background:none;text-decoration:none}
+/* fenêtres */
+dialog{width:min(620px,100%);max-width:100%;padding:0;border:0;border-radius:16px;color:var(--navy);background:#fff}
+dialog::backdrop{background:rgba(6,29,69,.72)}
+#dlg{margin-top:max(12vh,20px);overflow:visible;max-height:none}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 8px 0 18px}
+.dh h2{margin:0;font:400 28px/1.15 var(--anton)}
+.x{width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1}
+.db{padding:10px 18px 18px}
+.db input{width:100%;min-height:56px;padding:0 14px;border:2px solid var(--navy);border-radius:10px;font-size:18px;font-weight:600}
+.sugg{list-style:none;margin:8px 0 0;padding:0;max-height:44vh;overflow-y:auto}
+.sugg li{padding:12px 8px;border-bottom:1px solid #d5dce8;font-weight:600;cursor:pointer}
+.sugg li.on,.sugg li:hover{background:#edf2f8}.sugg li.none{cursor:default;font-weight:500;background:none}
+#mentions .db{max-height:70vh;overflow-y:auto}
+@media (max-width:640px){#dlg{margin:0;width:100%;height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top)}.sugg{max-height:60dvh}}
 @media (min-width:761px){
- .tab{text-transform:uppercase;letter-spacing:.06em;font-size:14px}
- #back{display:none!important}
- .ccol{display:flex;flex-direction:column}
- .inner{flex:1;display:flex;flex-direction:column;width:100%;max-width:1120px;padding-top:clamp(18px,3.5vh,44px);padding-bottom:clamp(16px,3vh,40px)}
- #v-services.on,#v-zone.on,#v-contact.on{flex:1;display:flex;flex-direction:column;min-height:0}
- #v-services h2.disp,#v-zone h2.disp,#v-contact h2.disp{font-size:clamp(34px,6vh,60px);margin-bottom:clamp(8px,2vh,22px)}
- /* services */
- #v-services .srows{flex:1;display:flex;flex-direction:column}
- #v-services .srows>li{flex:1;align-items:center;padding:clamp(6px,1.2vh,12px) 0;gap:clamp(18px,2vw,32px);grid-template-columns:clamp(44px,9.5vh,108px) minmax(0,1fr)}
- #v-services .sic{width:clamp(44px,9.5vh,108px);height:clamp(44px,9.5vh,108px)}
- #v-services .skind{font-size:clamp(12px,1.7vh,17px);margin:0 0 2px}
- #v-services .srows h3{font-size:clamp(22px,4vh,46px);margin:0 0 clamp(2px,.8vh,10px)}
- #v-services .srows p{display:block;font-size:clamp(15px,2vh,19px);margin:0 0 clamp(4px,1vh,12px);max-width:42em}
- #v-services .sfacts{font-size:clamp(14px,1.9vh,18px);gap:4px 22px}
+ :root{--pad:clamp(32px,4.4vw,64px);--fs:clamp(60px,min(7.2vw,13.2vh),104px)}
+ header{padding-top:22px!important}
+ .logo{font-size:32px}.logo small{font-size:14px}.logo i{height:11px}
+ .tel{display:inline}
+ .blank,.say select{border-bottom-width:7px}
+ .act{flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 32px;margin-top:26px}
+ .pr b{font-size:84px}.go{min-height:64px}
+ #ask{padding-top:20px;padding-bottom:44px;min-height:min(64vh,620px)}
+ .card{padding:26px 32px 30px}
+ .cols{grid-template-columns:1fr 1fr;gap:32px}
+ .faq summary{font-size:20px}
 }
-@media (min-width:761px) and (max-height:1000px){#v-services .srows p{display:none}}
-@media (min-width:761px){
- /* zone */
- #v-zone .zwrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(220px,1fr);gap:clamp(20px,3vw,44px);align-items:stretch}
- #v-zone .mapl{min-height:0;margin:0;position:relative}
- #v-zone .map{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:left top;border-radius:0}
- #v-zone .zinfo{display:flex;flex-direction:column;justify-content:space-between;padding:4px 0}
- #v-zone .leg{font-size:clamp(15px,2.2vh,20px);gap:clamp(8px,1.4vh,14px);margin:0}
- #v-zone .leg i{width:clamp(14px,2vh,20px);height:clamp(14px,2vh,20px)}
- #v-zone .zl{font-size:clamp(16px,2.6vh,24px);line-height:1.35;margin:0}
- /* contact */
- #v-contact .crows{flex:1;display:flex;flex-direction:column;margin-bottom:clamp(12px,2.5vh,28px)}
- #v-contact .crows>li{flex:1;gap:clamp(18px,2vw,32px);grid-template-columns:clamp(40px,8.5vh,96px) minmax(0,1fr);padding:clamp(6px,1.4vh,18px) 0}
- #v-contact .ci{width:clamp(40px,8.5vh,96px);height:clamp(40px,8.5vh,96px)}
- #v-contact .k{font-size:clamp(13px,1.8vh,17px)}
- #v-contact .v{font-size:clamp(20px,3.6vh,36px)}
- #v-contact .v.tel{font-size:clamp(34px,8vh,84px)}
- #v-contact .s{font-size:clamp(14px,2vh,18px)}
- #v-contact .cta{align-self:flex-start;min-height:clamp(52px,8vh,72px);font-size:clamp(16px,2.2vh,20px);padding:0 clamp(22px,3vw,40px)}
-}
-@media (min-width:761px) and (max-aspect-ratio:19/10){
- #v-zone .zwrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:clamp(14px,2.4vh,28px)}
- #v-zone .zinfo{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);align-items:start;padding:0}
- #v-zone .zl{font-size:clamp(15px,2.2vh,21px)}
-}
-/* parcours en 3 étapes */
-.steps{margin:0;font-size:13px;font-weight:700;color:#0a3d91;letter-spacing:.04em;text-transform:uppercase}
-.p2,.p3,[data-phase="2"] #p1,[data-phase="3"] #p1,[data-phase="3"] #p2{display:none}
-[data-phase="2"] #p2,[data-phase="3"] #p3{display:grid}
-.calc input[type=date],.calc input[type=time]{min-height:44px;padding:0 10px;border:1.5px solid #0a0a0a;border-radius:0;font-size:16px;background:#fff;color:#0f1a2b;width:100%}
-.seg{display:flex;gap:8px}.seg label{flex:1;flex-direction:row!important;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1.5px solid #0a0a0a;font-weight:600;cursor:pointer}
-.seg label:has(input:checked){background:#0a3d91;color:#fff;border-color:#0a3d91}.seg input{accent-color:#ffcc00}
-.cg2{display:flex;flex-direction:column;gap:8px}.cg2 label{flex-direction:row!important;align-items:flex-start;gap:8px;font-weight:500;font-size:13.5px;line-height:1.35}
-.cg2 input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--blue)}.cg2 a{color:#0a3d91}
-.calc .bad{border-color:#c0262d!important;box-shadow:0 0 0 2px rgba(192,38,45,.2)}
-.nav2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;font-size:13px}
-.prev{background:none;border:0;padding:0;color:#0a3d91;font:inherit;font-weight:700;cursor:pointer}
-.qa{margin-left:auto;color:#0a3d91;font-weight:600}
-.err{color:#c0262d;font-size:13px;margin:0}
-@media (min-width:761px) and (max-height:820px){.calc input[type=date],.calc input[type=time],#p2 input{min-height:38px}#p2{gap:6px 12px}.seg label{min-height:38px}}
-@media (max-width:760px){.cg2 label{font-size:13px}}
-.calc:is([data-phase="2"],[data-phase="3"]) :is(h2,.who,#p-ht,.snote){display:none!important}
-.calc:is([data-phase="2"],[data-phase="3"]) .price{padding:8px 14px;flex-wrap:nowrap;align-items:center}
-.calc:is([data-phase="2"],[data-phase="3"]) .price>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%}
-.calc:is([data-phase="2"],[data-phase="3"]) .price .big{font-size:26px;margin:0}
-/* comment ça marche */
-.etp .num{display:block;font:400 40px/1 Anton,Impact,sans-serif;color:var(--yel);text-align:center}
-.etp>li{grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0}
-.etp h3{font-size:22px;margin:0 0 3px}
-#v-etapes .etp p{display:block;margin:0;font-size:14.5px;color:var(--mut)}
-@media (min-width:761px){
- #v-etapes.on{flex:1;display:flex;flex-direction:column;min-height:0}
- #v-etapes h2.disp{font-size:clamp(34px,6vh,60px);margin-bottom:clamp(8px,2vh,22px)}
- #v-etapes.on{justify-content:center}
- #v-etapes .etp{flex:none;display:flex;flex-direction:column;max-width:760px}
- #v-etapes .etp>li{flex:none;padding:clamp(10px,2.2vh,20px) 0;gap:clamp(18px,2vw,32px);grid-template-columns:clamp(48px,9vh,100px) minmax(0,1fr)}
- #v-etapes .num{font-size:clamp(34px,6.5vh,64px)}
- #v-etapes .etp h3{font-size:clamp(20px,3.4vh,32px);margin-bottom:clamp(2px,.6vh,8px)}
- #v-etapes .etp p{font-size:clamp(14px,2vh,19px)}
-}
-@media (max-width:760px){.etp>li{padding:9px 0;grid-template-columns:34px minmax(0,1fr);gap:12px}.etp .num{font-size:32px}.etp h3{font-size:19px;margin-bottom:1px}#v-etapes .etp p{font-size:13.5px;line-height:1.35}}
-/* services : 5 lignes */
-@media (min-width:761px){
- #v-services .srows>li{grid-template-columns:clamp(40px,8vh,92px) minmax(0,1fr);padding:clamp(4px,1vh,12px) 0}
- #v-services .sic{width:clamp(40px,8vh,92px);height:clamp(40px,8vh,92px)}
- #v-services .srows h3{font-size:clamp(20px,3.4vh,40px);margin:0 0 clamp(2px,.6vh,8px)}
- #v-services .skind{margin:0}
- #v-services .sfacts{font-size:clamp(13px,1.8vh,17px);gap:2px 20px}
-}
-@media (min-width:761px) and (max-height:1200px){#v-services .srows p{display:none}}
-@media (max-width:760px){#v-services .srows>li{padding:6px 0;grid-template-columns:32px minmax(0,1fr);gap:12px}#v-services .sic{width:32px;height:32px}#v-services .srows h3{font-size:18px;margin:0 0 1px}#v-services .sfacts{font-size:12px;gap:0 10px}#v-services h2.disp{margin-bottom:8px}}
-/* desktop : zone et contact resserrés, formulaire centré sur fond bleu */
-@media (min-width:761px){
- #v-zone .zinfo{justify-content:flex-start;gap:clamp(14px,2.6vh,28px)}
- #v-zone .leg{gap:clamp(6px,1vh,10px)}
- #v-contact .crows{flex:none}
- #v-contact .crows>li{flex:none;padding:clamp(10px,2.2vh,22px) 0}
- #v-contact .v.tel{font-size:clamp(34px,6.5vh,64px)}
- #v-contact .v{font-size:clamp(19px,3vh,30px)}
- #v-contact .ci{width:clamp(36px,6vh,64px);height:clamp(36px,6vh,64px)}
- #v-contact .crows>li{grid-template-columns:clamp(36px,6vh,64px) minmax(0,1fr)}
- .tcol{background:var(--blue);border-left:1px solid var(--rule);display:flex;flex-direction:column}
- .tpad{margin:auto 0;width:100%}
- .calc{background:#fff;border:0;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
-}
-/* commande en 3 écrans */
-.calc .st{display:none;flex-direction:column;gap:12px}
-.calc[data-step="1"] .st[data-s="1"],.calc[data-step="2"] .st[data-s="2"],.calc[data-step="3"] .st[data-s="3"]{display:flex}
-.chead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.chead h2{margin:0}
-.adr{position:relative;display:flex;flex-direction:column;gap:5px}.adr label{font-size:14px;font-weight:700}
-.sugg{position:absolute;left:0;right:0;top:100%;z-index:20;list-style:none;margin:2px 0 0;padding:0;background:#fff;border:1.5px solid #0a0a0a;box-shadow:0 10px 24px rgba(6,29,69,.18);max-height:240px;overflow:auto}
-.sugg:empty{display:none}.sugg li{padding:10px 12px;font-size:15px;cursor:pointer;border-bottom:1px solid #e6ebf3}.sugg li:hover,.sugg li.on{background:#eaf1fd}
-.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pick.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.pick .pl{grid-column:1/-1;font-size:14px;font-weight:700}
-.pick button{min-height:44px;border:1.5px solid #0a0a0a;background:#fff;color:#0f1a2b;font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:0 6px}
-.pick button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-.pick.bad{outline:2px solid #c0262d;outline-offset:3px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.calc input[type=date],.calc input[type=time]{min-height:44px;padding:0 10px;border:1.5px solid #0a0a0a;border-radius:0;font-size:16px;background:#fff;color:#0f1a2b;width:100%}
-.calc .tog,.calc .ck{flex-direction:row!important;align-items:flex-start;gap:10px;font-weight:500;cursor:pointer}
-.tog input,.ck input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--blue)}
-.tog b{display:block;font-size:15px}.tog small{display:block;font-size:13px;opacity:.75;font-weight:500}
-.ck{font-size:14px;line-height:1.35}.ck a{color:var(--blue)}.calc .ck.bad{outline:2px solid #c0262d;outline-offset:3px}
-.recap{margin:0;padding:10px 12px;background:#eef3fb;font-size:14px;line-height:1.4}
-.big-in input{font-size:18px!important;min-height:52px!important}
-.hint{margin:-4px 0 0;font-size:13px;opacity:.75}
-.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
-.msg{border:1.5px solid #0a0a0a;padding:12px 14px;font-size:14px;line-height:1.4}.msg a{color:var(--blue);font-weight:700}
-.price .pl2{display:flex;flex-direction:column;gap:2px;font-size:13px;min-width:0}#p-est{font-weight:700}#p-det{opacity:.75}
-.calc .price{flex-wrap:nowrap;align-items:center}
-.calc .price .big{font-size:32px;margin:0;white-space:nowrap}.calc .price .big small{font:600 12px Inter,system-ui,sans-serif;opacity:.7}
-.calc .steps{margin:0}
-.calc input[type=text],.calc input[type=tel],.calc input[type=email]{min-height:46px}
-@media (max-width:760px){.calc{padding:12px 14px 0}.pick button{font-size:14px;min-height:42px}.calc .st{gap:10px}.calc .price .big{font-size:26px}.price .pl2{font-size:12px}.recap{font-size:13px}}
-@media (min-width:761px) and (max-height:820px){.calc .st{gap:9px}.pick button,.calc input[type=text],.calc input[type=tel],.calc input[type=email]{min-height:40px}.big-in input{min-height:46px!important}.calc .price .big{font-size:28px}}
-.pick{grid-template-columns:64px repeat(3,minmax(0,1fr));align-items:center}.pick.two{grid-template-columns:64px repeat(2,minmax(0,1fr))}.pick .pl{grid-column:auto}
-.calc[data-step="3"] #p-det{display:none}.calc[data-step="3"] .price{padding-top:8px;padding-bottom:8px}
-@media (max-width:760px){.pick{grid-template-columns:52px repeat(3,minmax(0,1fr));gap:5px}.pick.two{grid-template-columns:52px repeat(2,minmax(0,1fr))}.pick .pl{font-size:13px}.pick button{padding:0 2px;font-size:13.5px}}
-@media (min-width:761px) and (max-height:820px){.calc[data-step]:not([data-step="1"]) .chead h2{display:none}}
-.socrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;min-height:40px}.socrow .ck{align-items:center;white-space:nowrap}
-.pick.two{grid-template-columns:78px repeat(2,minmax(0,1fr))}
-@media (max-width:760px){.pick.two{grid-template-columns:70px repeat(2,minmax(0,1fr))}}
-/* mobile : clavier ouvert, la barre du bas se retire pour laisser voir les champs et les suggestions */
-@media (max-width:760px){
- .sugg{max-height:46vh}
-}
-/* mobile : une question par écran pour l'étape 1 */
-.opts{display:flex;flex-direction:column;gap:12px}
-@media (max-width:760px){
- .calc[data-step="1"] [data-p]{display:none}
- .calc[data-step="1"][data-sub="a"] [data-p="a"],.calc[data-step="1"][data-sub="b"] [data-p="b"],.calc[data-step="1"][data-sub="c"] [data-p="c"]{display:flex}
- .calc [data-p="a"] label,.calc [data-p="b"] label{font:400 26px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:6px 0 4px}
- .calc [data-p="a"] input,.calc [data-p="b"] input{font-size:18px;min-height:54px}
- .opts{gap:16px}
-}
-.pick button:disabled{opacity:.35;cursor:not-allowed}
-@media (min-width:761px) and (max-height:820px){.tog small{display:none}.opts{gap:9px}.adr label{font-size:13px}}
-/* mobile : barre du haut épurée, une question par écran */
-.tprog,.pbar{display:none}
-.sugg li.none{cursor:default;color:#55607a;font-size:14px;background:#f6f8fc}
-@media (max-width:760px){
- .tcol .tback{position:relative;justify-content:space-between;min-height:48px;padding:0 16px}
- .tcol .tback .back{font-size:15px}
- .tprog{display:block;color:var(--mut);font-size:13px;font-weight:600}
- .pbar{display:block;position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15)}.pbar b{display:block;height:100%;width:20%;background:var(--yel);transition:width .3s}
- .calc .steps,.calc .prev{display:none!important}
- .chead{margin-top:8px}.chead h2{font:400 28px/1.05 Anton,Impact,sans-serif!important}
- .calc[data-step="1"][data-sub="a"] .chead,.calc[data-step="1"][data-sub="b"] .chead{display:none}
- .calc[data-step="1"] .stick{position:static;box-shadow:none;margin-top:4px}
- .calc:has(.adr input:focus) .stick{display:flex!important}
- .calc:has(.adr input:focus){padding-bottom:0!important}
- .calc [data-p="a"] label,.calc [data-p="b"] label{font-size:28px;margin:16px 0 8px}
- .sugg{max-height:50vh;z-index:30}
-}
-/* mobile : formulaire centré dans l'écran, avec des marges */
-@media (max-width:760px){
- .tarif .tcol{display:flex!important;flex-direction:column}
- .tcol .tback{flex:none}
- .tpad{flex:1 0 auto;display:flex;flex-direction:column;padding:20px 24px 24px!important}
- .tpad .calc{margin:auto 0;width:100%;max-width:400px;align-self:center;padding:0!important;gap:14px}
- .tpad .calc .stick{margin:0!important;padding:12px 0 4px!important;box-shadow:none;position:static}
- .calc[data-step="3"] .stick,.calc[data-step="2"] .stick{position:sticky!important;bottom:0;padding-bottom:12px!important}
- .calc [data-p="a"] label,.calc [data-p="b"] label{margin:0 0 10px!important}
- .chead{margin:0 0 2px!important}
- .calc .go{border-radius:0}
-}
-/* Quand : boutons sur deux lignes, créneaux */
-.pick.quand button{min-height:52px;line-height:1.15}
-.pick button small,.slots button small{display:block;font-size:11.5px;font-weight:500;opacity:.8}
-.later{display:flex;flex-direction:column;gap:8px}.later.hidden{display:none}
-.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.slots button{min-height:40px;border:1.5px solid #0a0a0a;background:#fff;color:#0f1a2b;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:2px 4px;line-height:1.1}
-.slots button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-@media (max-width:760px){.slots button{font-size:12.5px;min-height:38px}.pick.quand button{min-height:50px;font-size:13.5px}}
-@media (min-width:761px) and (max-height:820px){.pick.quand button{min-height:46px}.slots button{min-height:34px}}
-/* carte retour promotionnelle */
-.calc .tog.promo{position:relative;border:1.5px solid #0a0a0a;padding:14px 12px 12px;align-items:center;margin-top:6px}
-.tog.promo:has(input:checked){border-color:var(--blue);background:#eaf1fd}
-.badge{position:absolute;top:-11px;right:10px;background:var(--yel);color:var(--navy);font:400 15px/1 Anton,Impact,sans-serif;font-style:normal;padding:5px 9px;letter-spacing:.02em;box-shadow:0 2px 0 var(--navy)}
-.tog.promo:has(input:checked) .badge{background:#1d7a3e;color:#fff;box-shadow:none}
-/* récap et ticket de prix */
-.recap{position:relative;padding:10px 12px}.recap p{margin:0;font-size:13.5px;line-height:1.35;padding-right:60px}.recap p+p{margin-top:2px}.recap b{font-weight:700}
-.recap .mod{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--blue);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
-.ticket{border:1.5px solid #0a0a0a;padding:8px 12px;font-size:13.5px}.ticket p{display:flex;justify-content:space-between;gap:10px;margin:0;padding:3px 0}.ticket b{white-space:nowrap;font-weight:600}
-.ticket .sub{border-top:1px solid #cfd8e6;margin-top:4px;padding-top:6px}.ticket .sub b,.ticket .sub span{font-weight:700}
-.ticket .tot{font-size:15px}.ticket .tot span,.ticket .tot b{font-weight:800;color:var(--blue)}
-.ticket .eco{color:#1d7a3e;font-weight:700;font-size:12.5px;padding:0 0 3px;display:block}
-.calc[data-step="2"] #price{display:none!important}
-/* facturation et consignes */
-.fblk{display:flex;flex-direction:column;gap:8px}.fblk.hidden{display:none}
-.lnk{align-self:flex-start;background:none;border:0;padding:0;color:var(--blue);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.calc .cons{gap:4px}.cons textarea{width:100%;border:1.5px solid #0a0a0a;border-radius:0;padding:10px 12px;font:inherit;font-size:15px;resize:vertical;min-height:72px}.cons small{font-weight:500;font-size:12.5px;opacity:.75}
-.calc textarea.bad{border-color:#c0262d!important}
-@media (min-width:761px) and (max-height:820px){.ticket{padding:6px 12px;font-size:13px}.ticket p{padding:2px 0}.recap{padding:8px 12px}.recap p{font-size:13px}.cons textarea{min-height:60px}}
-.gotc{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;font-size:13.5px;font-weight:600}.gotc.hidden,#c-lab.hidden,#c-hint.hidden{display:none}
-.ticket .sub span{font-weight:600;font-size:12.5px}
-.calc[data-step="3"] .price{padding:6px 12px}.calc[data-step="3"] #p-est{font-size:12px}.calc[data-step="3"] .price .big{font-size:24px}
-.calc[data-step="3"] .price .pl2{flex:1}
-@media (max-width:760px){.calc .price .big small{font-size:10px}.ticket{font-size:13px}.recap p{font-size:13px}}
-/* consignes, facturation */
-.calc[data-step="4"] .st[data-s="4"],.calc[data-step="5"] .st[data-s="5"]{display:flex}
-.calc[data-step="4"] #send{display:none}
-.calc[data-step="2"] .price{display:none!important}
-.warn{margin:0;padding:10px 12px;background:var(--yel);color:var(--navy);font-size:14px;line-height:1.35;font-weight:600}.warn b{font-weight:800}
-.st[data-s="3"] .cons textarea{min-height:120px}
-.cv{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}.cv input{width:100%;border:1.5px solid #0a0a0a;padding:0 12px;font:inherit;font-size:16px;font-weight:500;min-height:46px}.cv input.bad{border-color:#c0262d}
-.calc .pick.canal{grid-template-columns:repeat(3,minmax(0,1fr))}.calc .pick.canal .pl{grid-column:1/-1;font-size:14px;line-height:1.3}
-.proof{display:flex;flex-direction:column;gap:8px}.proof .pl{font-size:14px;font-weight:700}.optp{font-style:normal;font-size:12.5px;opacity:.7;font-weight:500;margin-left:4px}
-.bigchoice{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;border:1.5px solid #0a0a0a;background:#fff;color:var(--navy);padding:18px 16px;cursor:pointer;font:inherit;gap:2px 10px}
-.bigchoice b{font-size:17px}.bigchoice small{grid-column:1;font-size:13px;opacity:.7}.bigchoice i{grid-row:1/3;grid-column:2;font-style:normal;font-size:22px;color:var(--blue)}
-.bigchoice:hover,.bigchoice:focus-visible{border-color:var(--blue);background:#eaf1fd}
-@media (max-width:760px){.st[data-s="3"] .cons textarea{min-height:140px}.bigchoice{padding:20px 16px}}
-@media (min-width:761px) and (max-height:820px){.st[data-s="3"] .cons textarea{min-height:90px}}
-.proof{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:6px 12px}.proof .ck{font-size:13.5px}
-@media (max-width:760px){.st[data-s="3"] .cons textarea{min-height:96px}.proof{grid-template-columns:1fr 1fr}.proof .pl{grid-column:1/-1}.warn{font-size:13px;padding:8px 10px}}
-@media (min-width:761px) and (max-height:820px){.st[data-s="3"] .cons textarea{min-height:70px}.calc[data-step="3"] .price{display:none!important}}
-.proof{grid-template-columns:1fr 1fr}.proof .pl{grid-column:1/-1}.proof .ck span{line-height:1.25}
-@media (max-width:760px){.calc[data-step="3"] .price{display:none!important}.st[data-s="3"] .cons textarea{min-height:0;height:88px}}
-@media (min-width:761px) and (max-height:820px){.st[data-s="3"] .cons textarea{height:84px}}
-.modal{position:fixed;inset:0;z-index:200;background:rgba(6,29,69,.72);display:flex;align-items:center;justify-content:center;padding:20px}.modal[hidden]{display:none}
-.mbox{background:#fff;color:var(--navy);max-width:400px;width:100%;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.35)}.mbox p{margin:0 0 6px;font-size:15px;line-height:1.45}.mbox b{font-size:18px}
-.mok,.mno{font:700 16px Inter,sans-serif;padding:14px;border:0;cursor:pointer}.mok{background:var(--blue);color:#fff}.mno{background:none;color:var(--blue);text-decoration:underline}
-@media (max-width:760px){.modal{align-items:flex-end;padding:0}.mbox{max-width:none;padding:24px 20px calc(20px + env(safe-area-inset-bottom))}}
-/* accueil : formulaire au centre (desktop), en pleine page (mobile) */
-.hh{margin:0 0 10px;color:var(--yel);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.hsteps ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.hsteps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:start}
-.hsteps .num{width:30px;height:30px;border-radius:50%;background:var(--yel);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:14px}
-.hsteps b,.vcard b{display:block;font-size:16px}.hsteps small,.vcard small{display:block;color:var(--mut);font-size:13.5px;line-height:1.35}
-.veh{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
-.vcard{border:1px solid var(--rule);padding:16px 14px;background:rgba(6,29,69,.35)}
-.vic{display:block;width:52px;height:52px;color:var(--yel);margin-bottom:8px}.vic svg{width:100%;height:100%}
-.vcard b{font:400 26px/1 Anton,Impact,sans-serif;letter-spacing:.01em;margin-bottom:4px}
-.hright .keys{grid-template-columns:1fr}.hright .keys li{grid-template-columns:84px minmax(0,1fr)}
-.hserv{display:none}
-@media (min-width:761px){
- .home main{grid-template-columns:minmax(0,1fr) minmax(420px,480px) minmax(0,1fr)}
- .home .ccol,.home .ccol .inner,.home #v-accueil{display:contents}
- .home .hleft,.home .hright{grid-row:1;overflow-y:auto;min-height:0;padding:clamp(18px,3.5vh,44px) clamp(18px,2.4vw,40px);display:flex;flex-direction:column;justify-content:center}
- .home .hleft{grid-column:1}.home .hright{grid-column:3}
- .home .tcol{grid-column:2;grid-row:1;border-right:1px solid var(--rule)}
- .home h1.disp{font-size:clamp(40px,4.4vw,64px)}
- .home .lead{font-size:16.5px;margin-bottom:clamp(14px,3vh,28px)}
- .home .hsteps li{padding:clamp(6px,1.2vh,11px) 0}
-}
-@media (min-width:761px) and (max-height:700px){.home .hleft,.home .hright{padding-top:12px;padding-bottom:12px}.home .vic{width:40px;height:40px}.home .dlead{font-size:clamp(24px,2.2vw,32px);margin-bottom:10px}.home .hsteps small{font-size:12.5px}.home .hsteps li{padding:5px 0}}
-@media (max-width:760px){
- .home main{display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
- .home .ccol,.home .ccol .inner,.home #v-accueil{display:contents}
- .home .ccol{overflow:visible}
- .home .hleft{order:1;padding:18px 24px 0}.home .hsteps,.home .hright{display:none}
- .home h1.disp{font-size:40px;margin-bottom:6px}.home .lead{font-size:15px;margin:0}
- .home .tcol{order:2;display:block!important;position:static;overflow:visible;flex:none;background:none}
- .home .tcol .tback{display:none!important}
- .home .tpad{padding:16px 24px 8px!important}
- .home .tpad .calc{background:#fff;padding:18px 16px!important;max-width:none}
- .home .hserv{order:3;display:block;padding:18px 24px 24px}
- .home .bbar .pill{visibility:hidden}
- .spics{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
- .spics li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:11.5px;font-weight:700;line-height:1.15}
- .spics .sic{width:44px;height:44px}
- .hlinks{display:flex;flex-direction:column;gap:8px;margin:0}
- .hlinks button{background:none;border:1px solid var(--rule);color:#fff;font-weight:700;font-size:15px;min-height:46px;text-align:left;padding:0 14px}
-}
-.dlead{display:block;margin:0;font:400 24px/1.08 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase}.dsub{display:none}.dlead span{display:block;white-space:nowrap}
-.vwide{display:flex;align-items:center;gap:14px;margin:-6px 0 18px}.vwide b{font-size:clamp(17px,1.5vw,26px)!important;white-space:nowrap}.vwide .vic{width:40px;height:40px}.vwide .vic{flex:none;margin:0}
-.hright .keys small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
-#ret-to{white-space:normal}.tog.promo .tt b{padding-right:58px;font-size:13px;line-height:1.3;font-weight:700}.tog.promo .tt small{display:block!important;font-size:11.5px;margin-top:1px}
-.tog.promo .tt b{font-size:12px!important;line-height:1.3}.tog.promo .tt small{font-size:11px!important}@media (max-width:760px){.tog.promo .tt b{font-size:11px!important;line-height:1.3}.tog.promo .tt small{font-size:10.5px!important}}
-@media (min-width:761px){
- .home .hleft h1.disp,.home .hleft .lead{display:none}
- .home .dsub{display:block;margin:0 0 clamp(14px,3vh,28px);font-size:14px;font-weight:600;color:var(--mut)}
- .home .dlead{display:block;margin:0 0 clamp(16px,3.4vh,32px);font:400 clamp(28px,2.6vw,40px)/1.08 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase}
-}
-@media (min-width:761px) and (max-height:820px){
- .calc .chead{margin-bottom:0}.calc .st[data-s="1"]{gap:8px}
- .calc .adr input{min-height:42px}.calc .pick button{min-height:40px}
- .calc .tog.promo{padding-top:8px;padding-bottom:8px}
- .tpad{padding-top:8px!important;padding-bottom:8px!important}
- .calc{padding:12px 18px!important}
- .calc[data-step="1"] .chead{display:none}
- .calc[data-step="1"] .stick{padding:6px 0 0!important;gap:6px}
- .calc[data-step="1"] #send{min-height:46px}
-}
-.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0!important}
-@media (min-width:761px) and (max-height:700px){#v-services .srows>li{padding:3px 0}.home .vcard{padding:12px 14px}.home .veh{margin-bottom:14px}.home .vwide{margin-bottom:12px}}
-.ecta{margin-top:18px;align-self:flex-start}
-@media (max-width:760px){
- .sfacts .dk{display:none}
- .inner:has(#v-services.on){padding-top:4px;padding-bottom:4px}
- #v-services .srows{border-top:0}
- #v-services .srows>li{padding:5px 0}
- #v-services .sfacts{line-height:1.35}
-
- .home .hleft{padding:16px 24px 0}
- .home .tpad{padding:14px 24px 6px!important}
- .home .hserv{padding:12px 16px 14px}
- .spics{margin:0}
- .round{border:0;background:#25d366;color:#fff}.round svg{width:24px;height:24px}
- .menubtn #mlabel{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .ecta{width:100%;justify-content:center;margin-top:14px}
-}
-/* récapitulatif et prix façon ticket */
-.recap{background:none!important;border-top:2px dashed #9fb0c8;border-bottom:2px dashed #9fb0c8;padding:2px 0!important;position:relative}
-.recap p{display:block;padding:5px 2px!important;margin:0!important;border-bottom:1px dotted #c8d3e3;font-size:13.5px;line-height:1.3}
-.recap p:last-of-type{border-bottom:0}
-.recap p b{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b7c96}
-.recap p span{display:block;font-weight:600;color:var(--navy)}
-.recap .mod{position:absolute;top:6px;right:2px;margin:0;font-size:12.5px}
-.recap p{padding:4px 2px!important}
-.ticket p{padding:2px 0!important}.ticket .eco{padding:0 0 2px}
-.ticket p{line-height:1.25}
-@media (max-width:760px){.calc[data-step="2"] .chead h2{font-size:24px!important}.calc[data-step="2"] .st{gap:8px}.tpad:has(.calc[data-step="2"]){padding-top:10px!important;padding-bottom:8px!important}.calc[data-step="2"] .stick{padding-top:6px!important;padding-bottom:6px!important;gap:4px}}
-.ticket{border:0!important;border-top:2px dashed #9fb0c8!important;border-bottom:2px dashed #9fb0c8!important;padding:6px 2px!important}
-.ticket p{align-items:baseline}
-.ticket p span{font-size:12px;color:#33445e}
-.ticket p b{font-size:13.5px}
-.ticket .sub{border-top:1px solid #c8d3e3}.ticket .sub span{font-size:13px;color:var(--navy);font-weight:700}
-.ticket .tva{padding-top:0}.ticket .tva span{font-size:12px}.ticket .tva b{font-weight:600}
-.ticket .tot{border-top:1px solid #c8d3e3;margin-top:4px;padding-top:6px}.ticket .tot span{font-size:15px;color:var(--blue)}
-@media (min-width:761px) and (max-height:820px){.calc[data-step="2"] .st{gap:6px}.calc[data-step="2"] .stick{padding-top:6px!important;gap:4px}.recap p{padding:3px 2px!important;font-size:13px}.recap p b{font-size:10px}.calc[data-step="2"] .chead{margin-bottom:0}}
-#f-moi.nofact #f-nom,#f-moi.nofact #f-adr,#f-moi.nofact .ck{display:none}
-.modl{margin:0 0 -4px;text-align:right}.modl .mod{position:static!important;background:none;border:0;padding:0;color:var(--blue);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer}
-.recap p{font-size:15px!important;line-height:1.25!important;padding:3px 2px!important}.recap p b{font-size:11.5px!important;line-height:1.2}
-.ticket p{padding:1px 0!important}.ticket .sub,.ticket .tot{padding-top:4px!important;margin-top:2px}
-.calc[data-step="2"] .nav2{margin-top:-2px}
-.ticket p span{font-size:13px}.ticket p b{font-size:14.5px}.ticket .tva span{font-size:13px}.ticket .sub span{font-size:14px}.ticket .tot span,.ticket .tot b{font-size:16px}
-#c-lab{margin-top:10px}#c-hint{font-size:12.5px!important;line-height:1.35}
-@media (max-width:760px){.calc[data-step="2"] .st{gap:5px!important}.calc[data-step="2"] .chead{margin-bottom:0!important}.calc[data-step="2"] .chead h2{font-size:22px!important}}
-@media (min-width:761px) and (max-height:820px){.calc[data-step="2"] .chead{display:none}.calc[data-step="2"] .st{gap:5px!important}}
-.warn{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-@media (max-width:760px){.home .hleft{padding-top:22px!important}.home .tpad{padding-top:18px!important}.home .hserv{padding-top:18px!important}}
-.hook{margin:10px 0 6px;font-size:17px;font-weight:700;color:var(--yel)}
-@media (max-width:760px){.home .dsub{display:block;margin:0;font-size:13px;font-weight:600;color:var(--mut)}.dkl{display:none}.home .hook{font-size:15px;margin:8px 0 4px}}
-@media (min-width:761px) and (max-height:700px){.home .hleft{padding-top:4px!important;padding-bottom:4px!important}.home .hook{margin:4px 0 2px;font-size:15px}.home .dsub{margin-bottom:6px}.home .hh{margin-bottom:6px}}
-@media (max-width:760px){.home .hserv{padding-bottom:6px!important}.home .spics .sic{width:38px;height:38px}.home .spics li{gap:4px}.home .tpad{padding-bottom:0!important}}
-@media (min-width:761px){.home .dlead{margin-bottom:0!important}.home .dsub{margin-bottom:clamp(10px,2.4vh,24px)!important}}
-.hook{white-space:nowrap}@media (min-width:761px){.home .hook{margin:10px 0 clamp(14px,3vh,28px)!important}}@media (max-width:760px){.home .hook{margin:8px 0 0!important}}
-/* formulaire façon calculette */
-.calc{border-radius:18px!important;box-shadow:0 22px 50px -18px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.12)!important}
-.calc input[type=text],.calc input[type=email],.calc input[type=tel],.calc textarea,.calc .pick button,.calc .tog.promo,.calc .bigchoice{border-radius:10px}
-.calc #send{border-radius:12px}
-.pic{display:none}.calc .warn{border-radius:10px}
-/* ticket de caisse */
-.ticket{position:relative;background:#f2f4f8!important;border:0!important;margin:8px 0;padding:10px 14px 12px!important;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace}
-.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:7px;background:linear-gradient(-45deg,transparent 5px,#f2f4f8 0) 0 0/10px 7px repeat-x,linear-gradient(45deg,transparent 5px,#f2f4f8 0) 0 0/10px 7px repeat-x}
-.ticket::before{top:-7px;transform:rotate(180deg)}.ticket::after{bottom:-7px}
-.ticket p span{flex:1;display:flex;align-items:baseline;min-width:0}
-.ticket p span::after{content:"";flex:1;border-bottom:1.5px dotted #9aa6b8;margin:0 6px 3px;min-width:8px}
-.ticket .thead{justify-content:center;border-bottom:1.5px dashed #9aa6b8;margin-bottom:4px;padding-bottom:5px!important}
-.ticket .thead span{flex:none;font-size:12px!important;font-weight:700;letter-spacing:.12em;color:var(--navy)!important}.ticket .thead span::after{display:none}
-.ticket .tot span::after,.ticket .sub span::after,.ticket .tva span::after{border-bottom-style:dotted}
-.ticket .tot{border-top:1.5px dashed #9aa6b8!important}
-.ticket .eco{font-family:Inter,system-ui,sans-serif}
-@media (max-width:760px){
- .proof{grid-template-columns:1fr 1fr!important;gap:8px!important}
- .proof .ck{position:relative;flex-direction:column!important;align-items:center!important;justify-content:center;gap:2px;border:1.5px solid #c7d0dd;border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer}
- .proof .ck input{position:absolute;opacity:0;pointer-events:none}
- .proof .ck > span{font-size:0!important}.proof .ck > span em{font-size:11px;display:block;margin:0}
- .proof .pic{display:block;width:30px;height:30px;color:var(--navy)}.proof .pic svg{width:100%;height:100%}
- .proof .ck:has(input:checked){border-color:var(--blue);background:#eaf1fd;box-shadow:inset 0 0 0 1.5px var(--blue)}
- .proof .ck:has(input:checked) .pic{color:var(--blue)}
- .proof .ck:has(input:checked)::after{content:"✓";position:absolute;top:4px;right:8px;color:var(--blue);font-weight:800;font-size:13px}
-}
-.tarif .calc{box-shadow:none!important;border-radius:0!important}
-.ticket p span{font-family:Inter,system-ui,sans-serif}.ticket .thead span{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-.ticket p b{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:700}
-.calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p{display:flex!important;gap:8px;align-items:baseline;padding:3px 2px!important}
-.calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p b{flex:none;width:58px;font-size:10px!important}
-.calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
-.recap p.rl span{font-weight:700}
-.recap p b{text-transform:none!important;letter-spacing:0!important}
-.calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p.rl span{white-space:normal}
-.calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p b{width:auto!important;font-size:12px!important}
-.recap .rh{font:400 20px/1.1 Anton,Impact,sans-serif!important;text-transform:uppercase;color:var(--navy);border:0!important;padding:4px 2px 2px!important}.calc[data-step="2"]:has(#ticket:not(.hidden)) .recap p.rh{display:none!important}@media (max-width:760px){.calc[data-step="2"] .recap p.rh{display:none!important}}
-.pick.quand button{white-space:nowrap;letter-spacing:-.01em;padding-left:2px!important;padding-right:2px!important}.calc #q-today{font-size:13.5px!important}@media (max-width:760px){.calc #q-today{font-size:14px!important}.calc .pick{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:4px!important}.calc .pick.two{grid-template-columns:repeat(2,minmax(0,1fr))!important}.calc .pick .pl{grid-column:1/-1!important}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (prefers-reduced-motion:no-preference){.faq details[open]>div,#book{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
 </style>
 </head>
 <body>
-<div class="app" id="app">
-<header>
-  <button class="logo" type="button" data-go="accueil" aria-label="Azur Express Delivery, accueil"><span class="w"><span class="band" aria-hidden="true"></span><b>AZUR</b><small>EXPRESS DELIVERY</small></span></button>
-  <button class="menubtn mob" type="button" id="menubtn" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path id="micon" d="M4 7h16M4 12h16M4 17h16"/></svg><span id="mlabel">Menu</span></button>
-  <nav class="tabs" aria-label="Rubriques">
-    <button class="tab" type="button" data-go="services">Services</button>
-    <button class="tab" type="button" data-go="zone">Zone et horaires</button>
-    <button class="tab" type="button" data-go="etapes">Comment ça marche</button>
-  </nav>
-  <a class="wa desk wa-link" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a>
+<div class="hero">
+<svg class="bg" aria-hidden="true" viewBox="0 0 1440 700" preserveAspectRatio="xMaxYMin slice"><g transform="translate(60 -110) scale(.92)"><path fill="#f7c300" d="M-912 -500 811 -500 435 -500 464 -500 459 -500 463 -496 464 -486 469 -480 478 -477 484 -463 507 -439 523 -407 529 -404 517 -376 514 -342 516 -332 535 -315 555 -301 565 -298 572 -300 581 -270 584 -267 596 -262 601 -256 611 -255 625 -243 638 -238 633 -227 642 -219 648 -217 646 -210 650 -206 651 -193 650 -173 660 -175 687 -171 688 -157 699 -138 718 -123 731 -127 738 -124 739 -118 749 -111 759 -91 772 -85 777 -79 779 -73 776 -68 764 -64 723 -61 700 -54 689 -71 674 -81 673 -86 661 -89 659 -86 657 -90 658 -100 650 -99 643 -103 631 -102 630 -107 585 -91 587 -84 573 -68 570 -57 562 -43 559 -44 546 -33 531 -31 524 -24 518 -22 469 -38 418 -52 415 -50 417 -42 424 -35 438 -35 448 -28 451 -18 449 -8 451 2 457 7 424 15 422 24 415 33 410 54 429 56 441 62 457 66 460 71 466 76 469 83 466 91 461 95 444 100 442 102 418 106 389 117 375 119 368 131 357 126 356 119 351 113 352 102 335 100 323 105 302 100 300 109 290 120 283 126 276 126 267 138 260 139 248 156 243 155 242 150 249 141 248 137 245 135 243 125 220 99 210 94 210 98 199 109 169 126 163 127 153 114 148 116 146 113 142 114 134 122 129 123 117 122 112 117 105 114 105 122 102 125 94 125 85 129 73 126 71 150 67 162 71 170 71 183 62 190 62 198 57 197 48 206 42 218 31 231 27 229 26 223 20 215 7 219 -2 228 -12 228 -20 217 -45 208 -49 196 -58 196 -56 191 -57 188 -66 185 -71 178 -87 176 -104 159 -122 152 -130 144 -133 124 -141 110 -157 106 -169 112 -191 111 -201 116 -226 147 -236 180 -255 200 -274 214 -291 225 -307 228 -324 218 -327 209 -338 212 -343 227 -353 240 -360 241 -358 248 -364 256 -363 261 -376 273 -377 281 -401 288 -403 293 -411 298 -433 305 -427 333 -451 352 -458 344 -464 342 -465 336 -469 332 -472 317 -479 311 -496 303 -501 278 -499 268 -507 265 -515 267 -525 255 -527 247 -537 259 -559 244 -563 238 -562 233 -555 227 -562 204 -565 200 -577 202 -579 189 -583 188 -597 196 -609 196 -607 225 -612 234 -634 250 -649 253 -657 250 -672 251 -681 261 -690 226 -699 220 -698 217 -705 208 -742 202 -772 192 -804 240 -809 227 -819 215 -840 205 -857 192 -861 175 -862 145 -873 148 -879 140 -890 139 -899 134 -907 113 -914 102 -914 97 -923 93 -936 79 -941 64 -970 58 -976 53 -984 56 -989 55 -994 59 -1006 58 -1012 62 -1019 57 -1025 56 -1028 61 -1047 55 -1057 60 -1061 74 -1067 71 -1082 80 -1088 76 -1082 50 -1082 16 -1078 16 -1062 4 -1058 -3 -1052 -3 -1049 -6 -1048 -14 -1035 -31 -1034 -37 -1030 -40 -1030 -47 -1026 -50 -1026 -57 -1020 -63 -1016 -79 -1002 -101 -1006 -104 -1007 -102 -1021 -104 -1038 -101 -1039 -120 -1056 -141 -1053 -148 -1055 -151 -1067 -152 -1087 -145 -1100 -155 -1100 -276 -1088 -305 -1086 -349 -1090 -373 -1087 -386 -1098 -383 -1100 -374 -1100 -497 -1092 -500 -912 -500ZM-988 1291 -993 1288 -994 1282 -988 1284 -988 1288 -986 1288 -988 1291ZM-1100 -118 -1100 369 -1089 366 -1080 368 -1066 365 -1047 364 -1004 370 -995 361 -971 354 -957 345 -937 320 -927 316 -915 306 -873 313 -861 310 -831 265 -817 258 -808 249 -778 253 -779 260 -772 262 -766 262 -763 265 -770 281 -763 300 -755 308 -739 306 -734 312 -729 314 -742 330 -750 367 -785 366 -801 371 -820 374 -849 387 -855 386 -867 403 -878 396 -882 400 -877 405 -877 409 -882 411 -898 443 -901 444 -897 450 -898 453 -907 451 -909 457 -905 458 -903 477 -891 506 -939 519 -939 526 -932 529 -921 543 -900 546 -892 545 -874 555 -860 567 -847 567 -853 578 -852 581 -856 591 -857 624 -859 632 -863 638 -862 646 -865 652 -858 654 -859 656 -864 667 -877 669 -876 682 -882 692 -881 694 -875 694 -875 700 -870 698 -863 702 -859 705 -861 708 -843 722 -838 730 -840 734 -836 735 -836 737 -821 766 -815 768 -818 776 -812 782 -797 791 -790 800 -779 808 -762 808 -765 820 -777 829 -806 841 -813 843 -847 829 -860 832 -878 830 -885 832 -903 847 -893 867 -893 881 -887 912 -881 916 -873 926 -886 945 -898 955 -892 972 -894 979 -898 981 -900 987 -913 993 -902 995 -892 1005 -865 999 -844 997 -831 1025 -805 1058 -796 1062 -800 1072 -799 1089 -814 1092 -813 1095 -834 1100 -836 1107 -849 1108 -865 1115 -868 1122 -877 1124 -878 1127 -874 1136 -877 1141 -902 1147 -909 1176 -909 1203 -913 1236 -918 1251 -922 1250 -924 1246 -933 1246 -945 1235 -952 1236 -962 1233 -975 1238 -981 1237 -996 1248 -999 1263 -1004 1260 -1005 1263 -1000 1266 -1002 1269 -1000 1272 -995 1267 -994 1270 -999 1276 -1006 1276 -1003 1280 -1004 1286 -1008 1286 -1015 1279 -1021 1278 -1029 1274 -1029 1271 -1032 1271 -1054 1259 -1055 1256 -1080 1227 -1084 1215 -1080 1200 -1081 1198 -1086 1197 -1086 1194 -1094 1197 -1099 1187 -1100 1219 -1100 -118ZM1559 140 1600 129 1653 129 1653 -257 1560 -257Z"/><path fill="#f2bd00" stroke="#e0ab00" stroke-width="3" stroke-linejoin="round" d="M943 636 935 632 918 633 901 629 895 623 896 618 903 622 912 617 918 618 924 623 938 625 948 630 943 636ZM917 653 903 649 903 646 916 644 927 647 917 653ZM703 -500 1318 -500 1326 -486 1331 -470 1339 -473 1344 -471 1372 -487 1377 -487 1396 -474 1399 -477 1406 -475 1410 -469 1420 -463 1423 -465 1422 -475 1425 -483 1426 -496 1430 -497 1444 -492 1451 -494 1468 -488 1483 -500 1766 -500 1743 -500 1752 -475 1770 -460 1778 -448 1782 -437 1798 -424 1807 -412 1812 -409 1808 -407 1804 -394 1806 -390 1804 -372 1806 -370 1802 -368 1793 -358 1790 -348 1790 -337 1787 -332 1774 -331 1755 -316 1754 -311 1741 -315 1736 -309 1735 -298 1738 -295 1736 -290 1747 -254 1738 -243 1738 -233 1728 -230 1727 -214 1724 -212 1723 -209 1711 -209 1695 -192 1680 -184 1668 -173 1665 -176 1651 -179 1650 -176 1637 -174 1631 -169 1629 -162 1625 -165 1620 -159 1612 -161 1612 -155 1609 -153 1618 -139 1615 -137 1615 -127 1610 -122 1611 -116 1597 -106 1603 -91 1603 -73 1599 -68 1587 -62 1571 -61 1566 -56 1561 -55 1556 -48 1546 -48 1543 -41 1537 -46 1535 -46 1537 -42 1533 -40 1534 -36 1529 -30 1522 -28 1517 -21 1517 -18 1520 -13 1518 -8 1514 -8 1516 19 1519 27 1530 34 1529 41 1533 46 1534 62 1539 75 1545 106 1560 132 1559 140 1549 139 1540 142 1547 144 1536 147 1534 145 1531 150 1532 156 1528 160 1523 159 1507 170 1496 190 1504 198 1502 204 1486 200 1470 183 1464 184 1457 187 1446 202 1443 201 1439 204 1438 200 1428 204 1419 219 1417 217 1403 231 1404 235 1399 240 1408 246 1394 258 1388 256 1385 260 1372 258 1374 255 1372 252 1362 253 1350 261 1339 254 1334 253 1328 256 1322 261 1321 267 1304 272 1306 276 1302 275 1300 278 1303 282 1299 289 1296 287 1293 290 1298 313 1304 315 1308 320 1320 318 1309 326 1307 321 1303 324 1303 320 1300 319 1300 334 1295 341 1288 342 1286 336 1286 325 1281 316 1280 310 1286 307 1286 303 1289 301 1287 294 1282 294 1281 286 1273 282 1269 292 1263 298 1265 308 1263 317 1259 322 1245 319 1244 311 1234 305 1234 298 1232 298 1231 304 1233 307 1228 308 1222 304 1203 305 1184 310 1174 316 1161 333 1162 337 1159 351 1160 358 1154 363 1154 369 1138 381 1136 391 1121 395 1119 391 1124 384 1118 375 1113 371 1088 376 1077 372 1063 380 1049 395 1048 401 1044 404 1040 414 1036 411 1036 414 1039 416 1036 419 1027 445 1022 468 1021 488 1022 492 1026 492 1027 496 1016 502 1017 506 1026 508 1020 526 1029 534 1032 532 1039 533 1041 535 1037 538 1039 546 1033 560 1036 562 1043 561 1047 567 1038 571 1035 580 1026 582 1026 577 1018 577 1014 580 1018 583 1015 585 1012 583 1014 578 1009 574 1016 566 1016 552 1010 549 1004 538 993 533 982 531 966 534 946 546 926 575 918 576 908 584 904 598 901 591 897 589 899 584 897 577 885 571 878 570 876 573 875 568 870 569 870 575 845 572 816 578 794 593 784 605 787 611 781 613 776 622 774 629 771 631 770 644 782 651 790 650 796 660 794 662 795 667 788 668 786 671 783 682 785 688 781 693 777 689 764 690 762 692 762 696 765 698 738 693 736 681 737 673 720 670 710 660 702 660 699 657 714 627 713 613 715 612 692 608 693 597 704 565 717 556 721 544 724 542 731 544 730 528 723 522 718 512 722 506 728 491 736 481 731 480 728 473 724 473 712 457 700 466 694 467 683 464 675 472 672 467 668 466 666 459 663 458 662 461 657 461 659 469 656 470 646 454 638 453 641 450 638 446 635 445 630 439 620 436 609 423 604 422 590 429 587 428 576 415 578 413 579 406 566 388 568 384 564 379 557 374 555 368 541 367 534 356 536 350 533 342 536 341 536 335 535 330 540 322 539 316 552 306 550 298 552 287 542 274 542 254 528 244 530 232 527 226 524 226 523 219 515 226 504 223 473 223 470 220 472 210 465 206 455 195 430 188 401 206 397 204 390 174 374 168 381 156 379 149 372 147 369 143 367 137 369 134 368 129 374 124 375 119 389 117 418 106 442 102 444 100 461 95 466 91 469 83 466 76 460 71 457 66 441 62 429 56 410 54 415 33 422 24 424 15 457 7 451 2 449 -8 451 -18 448 -28 438 -35 424 -35 417 -42 415 -50 418 -52 469 -38 518 -22 524 -24 531 -31 546 -33 559 -44 562 -43 570 -57 573 -68 587 -84 585 -91 630 -107 631 -102 643 -103 650 -99 658 -100 657 -90 659 -86 661 -89 673 -86 674 -81 689 -71 700 -54 723 -61 764 -64 776 -68 779 -73 777 -79 772 -85 759 -91 749 -111 739 -118 738 -124 731 -127 718 -123 699 -138 688 -157 687 -171 660 -175 650 -173 651 -193 650 -206 646 -210 648 -217 642 -219 633 -227 638 -238 625 -243 611 -255 601 -256 596 -262 584 -267 581 -270 572 -300 565 -298 555 -301 535 -315 516 -332 514 -342 517 -376 529 -404 523 -407 507 -439 484 -463 478 -477 469 -480 464 -486 463 -496 459 -500 464 -500 435 -500 703 -500ZM100 1552 98 1545 108 1534 114 1535 122 1530 125 1533 130 1530 134 1525 136 1511 144 1499 151 1494 177 1490 193 1482 198 1484 197 1493 201 1492 202 1494 199 1497 191 1503 179 1501 176 1505 170 1502 170 1506 166 1507 160 1525 150 1534 148 1550 143 1548 140 1553 132 1555 120 1548 114 1564 104 1574 98 1568 97 1561 100 1552ZM-286 1544 -284 1545 -287 1548 -287 1550 -294 1544 -294 1542 -286 1544ZM50 1594 46 1593 46 1589 41 1589 37 1584 19 1586 18 1588 13 1583 14 1579 17 1577 20 1571 22 1571 23 1567 27 1566 30 1569 30 1563 27 1562 31 1555 41 1559 45 1554 47 1556 54 1553 55 1550 57 1552 65 1545 66 1550 70 1549 72 1552 69 1563 73 1563 80 1555 80 1559 77 1567 66 1578 62 1588 51 1591 50 1594ZM5 1573 -1 1564 -0 1553 2 1548 11 1547 10 1553 6 1556 5 1573ZM-155 1544 -148 1550 -148 1565 -144 1574 -148 1576 -146 1581 -151 1585 -155 1584 -164 1585 -167 1589 -171 1588 -172 1593 -186 1596 -186 1599 -191 1597 -206 1614 -219 1611 -220 1607 -217 1603 -224 1597 -242 1592 -244 1588 -254 1587 -254 1582 -257 1581 -257 1584 -261 1584 -265 1582 -264 1577 -259 1579 -254 1578 -253 1569 -247 1567 -244 1568 -240 1564 -234 1565 -232 1571 -229 1573 -222 1572 -217 1575 -216 1578 -212 1580 -209 1575 -203 1577 -198 1576 -190 1565 -192 1558 -190 1556 -189 1558 -183 1557 -183 1560 -173 1562 -165 1554 -161 1536 -157 1534 -158 1538 -155 1544ZM-772 1452 -775 1451 -774 1445 -776 1443 -776 1434 -772 1429 -768 1430 -769 1434 -772 1436 -765 1439 -765 1435 -760 1434 -757 1438 -760 1444 -772 1452ZM-596 1367 -595 1362 -586 1361 -596 1367ZM-759 1454 -764 1448 -760 1447 -757 1453 -759 1454ZM-808 249 -797 228 -772 192 -742 202 -705 208 -698 217 -699 220 -690 226 -681 261 -672 251 -657 250 -649 253 -634 250 -612 234 -607 225 -609 196 -597 196 -583 188 -579 189 -577 202 -565 200 -562 204 -555 227 -562 233 -563 238 -559 244 -537 259 -527 247 -525 255 -515 267 -507 265 -499 268 -501 278 -496 303 -479 311 -472 317 -469 332 -465 336 -464 342 -458 344 -451 352 -427 333 -433 305 -411 298 -403 293 -401 288 -377 281 -376 273 -363 261 -364 256 -358 248 -360 241 -353 240 -343 227 -338 212 -327 209 -324 218 -307 228 -291 225 -274 214 -255 200 -236 180 -226 147 -201 116 -191 111 -169 112 -157 106 -141 110 -133 124 -130 144 -122 152 -104 159 -87 176 -71 178 -66 185 -57 188 -56 191 -58 196 -49 196 -45 208 -20 217 -12 228 -2 228 7 219 20 215 26 223 27 229 31 231 42 218 48 206 57 197 62 198 62 190 71 183 71 170 67 162 71 150 73 126 85 129 94 125 102 125 105 122 105 114 112 117 117 122 129 123 134 122 146 113 148 116 153 114 163 127 169 126 199 109 210 98 210 94 220 99 243 125 245 135 248 137 249 141 242 150 243 155 248 156 260 139 267 138 276 126 283 126 290 120 300 109 302 100 323 105 335 100 352 102 351 113 356 119 357 126 368 131 369 143 380 151 381 156 374 168 390 174 397 204 401 206 430 188 455 195 465 206 472 210 470 220 473 223 504 223 515 226 523 219 524 226 527 226 530 232 528 244 542 254 542 274 552 287 550 298 552 306 539 316 540 322 535 330 536 335 536 341 533 342 536 350 534 356 541 367 555 368 557 374 564 379 568 384 566 388 579 406 578 413 576 415 583 421 585 426 590 429 604 422 609 423 620 436 630 439 635 445 638 446 641 450 638 453 646 454 656 470 659 469 657 461 662 461 663 458 666 459 668 466 672 467 675 472 683 464 694 467 700 466 712 457 724 473 728 473 731 480 736 481 728 491 722 506 718 512 723 522 730 528 731 544 724 542 721 544 717 556 704 565 693 597 692 608 715 612 713 613 714 627 699 657 702 660 710 660 720 670 737 673 736 681 738 693 765 698 762 698 764 702 760 704 761 708 756 708 753 712 753 728 750 736 752 742 748 747 752 752 746 753 747 755 745 758 741 757 734 760 732 763 726 763 728 765 721 766 715 777 710 777 711 780 715 783 709 793 703 792 700 796 696 793 692 794 692 798 680 799 682 793 678 791 677 785 674 783 666 784 663 789 666 794 662 798 667 807 667 814 662 819 662 824 657 826 647 817 633 816 625 811 614 817 606 817 599 821 595 819 585 822 584 820 579 822 580 826 572 830 566 829 563 822 560 822 546 807 541 806 542 802 533 802 518 809 498 836 491 858 497 864 488 876 488 880 482 882 480 890 472 897 472 911 476 915 478 925 471 932 474 934 475 942 468 947 457 948 448 954 439 952 427 955 416 963 411 970 411 978 407 983 408 996 414 1003 417 1003 415 1006 399 1004 380 1018 367 1015 356 1023 352 1036 340 1041 321 1057 307 1061 300 1067 298 1071 302 1088 296 1089 301 1095 305 1094 311 1098 317 1096 324 1098 336 1095 348 1095 353 1089 359 1089 368 1080 372 1081 370 1078 374 1076 382 1078 384 1083 391 1084 403 1094 407 1094 413 1087 412 1073 421 1069 425 1069 430 1076 439 1080 447 1090 450 1091 440 1111 441 1117 431 1120 422 1131 411 1129 406 1137 403 1170 406 1191 412 1196 410 1198 413 1202 422 1206 428 1213 420 1222 414 1219 406 1223 400 1220 382 1236 377 1237 378 1244 374 1246 373 1261 382 1270 382 1272 378 1271 372 1264 366 1264 350 1278 348 1288 344 1287 339 1276 333 1275 331 1265 324 1260 326 1258 322 1246 308 1239 290 1239 287 1236 280 1237 269 1233 251 1238 236 1252 232 1263 240 1268 240 1270 234 1273 236 1278 233 1280 220 1275 214 1277 211 1283 200 1289 198 1295 188 1294 188 1297 182 1299 182 1303 176 1303 174 1299 169 1303 157 1294 150 1297 144 1296 144 1294 139 1291 119 1298 116 1302 118 1306 105 1319 106 1310 101 1305 92 1302 84 1305 81 1311 71 1306 66 1308 58 1306 52 1310 51 1315 48 1316 45 1313 33 1316 26 1327 20 1330 18 1328 12 1329 5 1347 6 1353 4 1355 9 1358 5 1361 4 1358 -0 1360 -1 1367 5 1376 0 1378 -2 1384 2 1389 10 1392 8 1404 6 1404 5 1409 14 1412 7 1414 6 1422 -1 1417 -16 1418 -20 1414 -25 1418 -33 1413 -37 1416 -37 1412 -41 1410 -51 1412 -51 1409 -46 1405 -47 1398 -50 1395 -52 1396 -58 1385 -68 1381 -81 1386 -81 1381 -84 1378 -94 1384 -98 1376 -96 1375 -96 1370 -99 1368 -102 1369 -104 1366 -109 1366 -110 1361 -113 1358 -130 1358 -161 1372 -173 1372 -203 1366 -212 1367 -224 1378 -238 1382 -248 1395 -253 1397 -266 1416 -267 1423 -274 1434 -281 1476 -277 1512 -276 1516 -270 1517 -254 1516 -250 1520 -259 1522 -274 1530 -279 1529 -282 1533 -291 1526 -297 1525 -300 1514 -307 1517 -311 1515 -313 1522 -315 1522 -330 1516 -337 1525 -342 1524 -342 1530 -346 1527 -351 1530 -353 1527 -350 1520 -358 1515 -355 1506 -340 1503 -333 1508 -323 1509 -314 1506 -309 1502 -304 1492 -304 1471 -313 1437 -328 1427 -347 1427 -365 1420 -375 1419 -388 1428 -403 1429 -412 1435 -430 1436 -437 1438 -444 1436 -451 1437 -458 1427 -451 1422 -448 1415 -449 1406 -454 1400 -461 1400 -462 1396 -473 1389 -478 1390 -481 1388 -489 1388 -490 1391 -500 1384 -507 1384 -510 1386 -514 1382 -518 1385 -517 1389 -522 1390 -529 1384 -539 1382 -540 1384 -546 1385 -559 1382 -573 1392 -579 1392 -572 1375 -573 1372 -567 1372 -570 1364 -568 1362 -575 1358 -578 1368 -583 1369 -584 1363 -577 1361 -577 1357 -582 1354 -585 1356 -586 1353 -590 1356 -587 1360 -595 1361 -594 1355 -596 1354 -599 1361 -603 1362 -603 1366 -598 1366 -599 1369 -614 1373 -619 1370 -617 1367 -619 1366 -620 1370 -632 1367 -633 1377 -624 1380 -624 1382 -638 1379 -638 1382 -631 1383 -632 1387 -636 1383 -639 1387 -636 1392 -612 1389 -600 1397 -603 1399 -603 1404 -599 1406 -600 1409 -606 1409 -612 1412 -620 1430 -618 1432 -613 1431 -612 1435 -601 1434 -597 1428 -590 1423 -585 1425 -580 1437 -577 1438 -578 1433 -575 1428 -573 1430 -562 1425 -545 1439 -545 1448 -551 1456 -555 1458 -564 1449 -573 1448 -597 1459 -604 1452 -604 1447 -614 1444 -615 1438 -626 1437 -631 1439 -636 1448 -639 1447 -646 1454 -650 1453 -650 1460 -662 1475 -663 1485 -668 1492 -675 1492 -680 1489 -688 1493 -701 1489 -708 1490 -711 1485 -718 1482 -720 1471 -726 1463 -730 1463 -738 1456 -744 1455 -752 1452 -757 1454 -751 1443 -747 1443 -742 1440 -742 1436 -738 1433 -738 1430 -740 1428 -736 1420 -736 1411 -732 1410 -730 1404 -731 1400 -740 1397 -739 1395 -734 1394 -728 1384 -736 1369 -741 1369 -744 1367 -742 1365 -746 1364 -749 1370 -759 1374 -762 1372 -760 1370 -762 1366 -777 1366 -790 1368 -777 1355 -782 1353 -782 1349 -772 1341 -775 1333 -785 1325 -792 1325 -798 1330 -807 1332 -810 1341 -816 1336 -814 1336 -814 1332 -817 1334 -824 1332 -826 1335 -830 1331 -843 1332 -848 1330 -853 1311 -859 1308 -864 1315 -868 1314 -867 1311 -870 1311 -870 1315 -874 1314 -877 1317 -887 1316 -889 1309 -887 1307 -891 1301 -904 1295 -902 1290 -903 1285 -888 1275 -887 1265 -898 1250 -915 1254 -918 1251 -913 1236 -909 1203 -909 1176 -902 1147 -877 1141 -874 1136 -878 1127 -877 1124 -868 1122 -865 1115 -849 1108 -836 1107 -834 1100 -813 1095 -814 1092 -799 1089 -800 1072 -796 1062 -805 1058 -831 1025 -844 997 -865 999 -892 1005 -902 995 -913 993 -900 987 -898 981 -894 979 -892 972 -898 955 -886 945 -873 926 -881 916 -887 912 -893 881 -893 867 -903 847 -885 832 -878 830 -860 832 -847 829 -813 843 -806 841 -777 829 -765 820 -762 808 -779 808 -790 800 -797 791 -812 782 -818 776 -815 768 -821 766 -836 737 -836 735 -840 734 -838 730 -843 722 -861 708 -859 705 -863 702 -870 698 -875 700 -875 694 -881 694 -882 692 -876 682 -877 669 -864 667 -859 656 -858 654 -865 652 -862 646 -863 638 -859 632 -857 624 -856 591 -852 581 -853 578 -847 567 -860 567 -874 555 -892 545 -900 546 -921 543 -932 529 -939 526 -939 519 -891 506 -903 477 -905 458 -909 457 -907 451 -898 453 -897 450 -901 444 -898 443 -882 411 -877 409 -877 405 -882 400 -878 396 -867 403 -855 386 -849 387 -820 374 -801 371 -785 366 -762 367 -748 365 -745 351 -746 344 -743 339 -742 330 -729 314 -734 312 -739 306 -755 308 -763 300 -770 281 -763 265 -766 262 -772 262 -779 260 -778 253 -808 249Z"/></g></svg>
+<header class="wrap">
+  <a class="logo" href="./" aria-label="Azur Express Delivery, accueil"><i aria-hidden="true"></i><b>AZUR</b><small>EXPRESS DELIVERY</small></a>
+  <div class="hd"><a class="tel" href="tel:+33695202845">06 95 20 28 45</a><a class="wa wa-link" href="https://wa.me/33695202845" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8.3 8.3 0 1 1 8.500 19z"/></svg>WhatsApp</a></div>
 </header>
-
 <main>
-  <section class="ccol" aria-live="polite">
-    <div class="inner">
-
-      <div class="view" id="v-accueil">
-        <div class="hleft">
-          <h1 class="dlead" id="dlead"><span>Votre partenaire livraison,</span><span>au quotidien</span></h1>
-          <p class="hook" id="hook">Un prix en quelques clics, un coursier en moins d'1 h.</p>
-          <div class="hsteps"><p class="hh">Comment ça marche</p>
-            <ol>
-              <li><span class="num">1</span><div><b>Je calcule mon tarif et je paie</b><small>Dès que le paiement est fait, la course est confirmée par SMS, WhatsApp ou e-mail, au choix.</small></div></li>
-              <li><span class="num">2</span><div><b>Ma course commence</b><small>Un message m'indique à chaque étape l'avancée de ma course.</small></div></li>
-              <li><span class="num">3</span><div><b>C'est livré</b><small>Un message me confirme la livraison.<br>Si j'ai choisi l'option photo ou signature, elle y est jointe.</small></div></li>
-              <li><span class="num">4</span><div><b>Je reçois ma facture</b><small>Par e-mail, le jour même.</small></div></li>
-            </ol>
-          </div>
-        </div>
-        <div class="hright">
-          <div class="veh">
-            <div class="vcard"><span class="vic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="46" r="8"/><circle cx="50" cy="46" r="8"/><path d="M22 46h16l8-20h-8"/><path d="M14 38l8-10h14"/><path d="M44 26l-3-10h7"/><rect x="6" y="20" width="16" height="12" rx="2"/></svg></span><b>Scooter</b><small>Jusqu'à 30 kg · plis et colis</small></div>
-            <div class="vcard"><span class="vic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42V32l7-12h30l12 12h3v10"/><circle cx="17" cy="44" r="6"/><circle cx="47" cy="44" r="6"/><path d="M23 44h18M10 32h48M30 20v12"/></svg></span><b>Voiture</b><small>Jusqu'à 300 kg</small></div>
-          </div>
-          <div class="vcard vwide"><span class="vic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30c-6 0-10-5-10-10a10 10 0 0 1 20 0c0 5-4 10-10 10z"/><circle cx="16" cy="20" r="3"/><path d="M48 54c-6 0-10-5-10-10a10 10 0 0 1 20 0c0 5-4 10-10 10z"/><circle cx="48" cy="44" r="3"/><path d="M16 34v6c0 6 4 10 10 10h6" stroke-dasharray="3 5"/><path d="M48 30v-6c0-6-4-10-10-10h-6" stroke-dasharray="3 5"/></svg></span><div><b>Navettes &amp; tournées régulières</b><small>Même trajet · Plusieurs arrêts · Journalière, hebdomadaire, mensuelle</small></div></div>
-          <ul class="keys">
-            <li><b>Zone</b><span>Alpes-Maritimes, Var, Monaco</span></li>
-            <li><b>Horaires</b><span>Du lundi au vendredi, 8 h – 18 h<small>Au-delà de ces horaires, le week-end et les jours fériés : tarif majoré.</small></span></li>
-            <li><b>Urgence</b><span>Prise en charge en moins d'1 h</span></li>
-            <li><b>Paiement</b><span>Carte, virement, facture pro</span></li>
-          </ul>
-        </div>
-        <div class="hserv">
-          <ul class="spics" id="spics"></ul>
-        </div>
-      </div>
-
-      <div class="view" id="v-services">
-        <h2 class="disp sr">Services</h2>
-        <ol class="srows"><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22l22-10 22 10v24L32 56 10 46z"/><path d="M10 22l22 10 22-10M32 32v24"/><path d="M21 17l22 10v8"/></svg></span><div><span class="skind">Livraison</span><h3 class="disp">Plis &amp; colis</h3><p>Pour les particuliers et les professionnels : documents, contrats, clés ou colis, livrés en main propre, en scooter ou en voiture.</p><ul class="sfacts"><li>Particuliers et professionnels</li><li>Jusqu'à 30 kg en scooter, 300 kg en voiture</li><li>Urgence en moins d'1 h</li></ul></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 46h44"/><path d="M14 46a18 18 0 0 1 36 0"/><path d="M32 28v-4"/><circle cx="32" cy="21" r="3"/><path d="M6 52h52"/></svg></span><div><span class="skind">Conciergerie</span><h3 class="disp">Oubli &amp; dernière minute</h3><p>Pour les conciergeries, hôtels et yachts : on récupère et on livre l'objet oublié ou urgent, en main propre.</p><ul class="sfacts"><li class="dk">Téléphone oublié sur un yacht</li><li>Passeport resté à l'hôtel</li><li>Livraison d'invitation pour une soirée privée</li><li>Livraison de clés de maison ou d'appartement</li><li>Livraison de cadeaux à domicile</li><li class="dk">Une bouteille de la cave, livrée avant votre dîner</li></ul></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40h52l-8 10H14z"/><path d="M14 40v-8h26l8 8"/><path d="M20 32v-6h14l4 6"/><path d="M4 56c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2"/></svg></span><div><span class="skind">Yachting</span><h3 class="disp">Livraison à bord</h3><p>Pièces détachées, water toys (Seabob, paddles, jouets nautiques) ou commande de dernière minute : on récupère chez le fournisseur et on livre au pied du bateau.</p><ul class="sfacts"><li>Pièces détachées</li><li class="dk">Water toys (Seabob, paddles)</li><li>Avitaillement de dernière minute</li><li>Ports : Mandelieu, Cannes, Golfe-Juan, Antibes, Nice, Villefranche, Beaulieu, Monaco, Saint-Tropez</li></ul></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30c-6 0-10-5-10-10a10 10 0 0 1 20 0c0 5-4 10-10 10z"/><circle cx="16" cy="20" r="3"/><path d="M48 54c-6 0-10-5-10-10a10 10 0 0 1 20 0c0 5-4 10-10 10z"/><circle cx="48" cy="44" r="3"/><path d="M16 34v6c0 6 4 10 10 10h6" stroke-dasharray="3 5"/><path d="M48 30v-6c0-6-4-10-10-10h-6" stroke-dasharray="3 5"/></svg></span><div><span class="skind">Régulier</span><h3 class="disp">Navettes &amp; tournées régulières</h3><p>Le même trajet ou un circuit avec plusieurs arrêts, au rythme dont vous avez besoin, avec le même coursier.</p><ul class="sfacts"><li>Même trajet</li><li>Plusieurs arrêts</li><li>Journalière, hebdomadaire, mensuelle</li></ul></div></li><li><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24L32 12l24 12v28H8z"/><path d="M8 24h48"/><rect x="18" y="32" width="12" height="10"/><rect x="34" y="32" width="12" height="10"/><rect x="26" y="42" width="12" height="10"/></svg></span><div><span class="skind">Logistique</span><h3 class="disp">Stockage &amp; livraison programmée</h3><p>Faites-nous livrer votre colis : on le garde en lieu sûr et on le livre le jour et à l'heure que vous choisissez.</p><ul class="sfacts"><li>Réception de vos colis</li><li>Stockage sécurisé</li><li>Livraison le jour choisi</li></ul></div></li></ol>
-      </div>
-
-      <div class="view" id="v-zone">
-        <h2 class="disp sr">Zone et horaires</h2>
-        <div class="zwrap"><div class="mapl"><img class="map" src="carte-zone.svg" width="1600" height="1268" alt="Carte des délais depuis Cannes : moins de 30 minutes pour Cannes, Grasse et Antibes, 30 à 60 minutes pour Nice, Monaco, Fréjus, Fayence et Draguignan, plus d'une heure pour Saint-Tropez"></div><div class="zinfo">
-        <div class="leg"><span><i style="background:#ffe680"></i>– 30 min</span><span><i style="background:#ffcc00"></i>30 – 60 min</span><span><i style="background:#ff9a3c"></i>+ 1 h</span></div>
-        <p class="zl"><b>Alpes-Maritimes et Monaco :</b> de Grasse à Monaco.</p>
-        <p class="zl"><b>Var :</b> Fréjus, Saint-Raphaël, Fayence, Draguignan, Saint-Tropez.</p>
-        <p class="zl"><b>Lun. – ven., 8 h – 18 h.</b> <span class="mut">Au-delà, le week-end et les jours fériés : tarif majoré.</span></p></div></div>
-      </div>
-
-      <div class="view" id="v-etapes">
-        <h2 class="disp sr">Comment ça marche</h2>
-        <ol class="srows etp"><li><span class="num" aria-hidden="true">1</span><div><h3 class="disp">Je calcule mon tarif et je paie</h3><p>Dès que le paiement est fait, la course est confirmée par SMS, WhatsApp ou e-mail, au choix.</p></div></li><li><span class="num" aria-hidden="true">2</span><div><h3 class="disp">Ma course commence</h3><p>Un message m'indique à chaque étape l'avancée de ma course.</p></div></li><li><span class="num" aria-hidden="true">3</span><div><h3 class="disp">C'est livré</h3><p>Un message me confirme la livraison. Si j'ai choisi l'option photo ou signature, elle y est jointe.</p></div></li><li><span class="num" aria-hidden="true">4</span><div><h3 class="disp">Je reçois ma facture</h3><p>Par e-mail, le jour même.</p></div></li></ol>
-        <button class="btn ecta" type="button" data-tarif>Commander une course →</button>
-      </div>
-
-      <div class="view" id="v-mentions">
-        <h2 class="disp">Mentions légales et CGV</h2>
-        <p>Azur Express Delivery, EURL au capital de [CAPITAL] €, siège à Cannes, SIREN [SIREN]. Inscription au registre des transporteurs en cours. Directrice de la publication : [NOM]. Hébergeur : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-        <p>Annulation : remboursement intégral jusqu'à 1 h avant l'heure de prise en charge ; à moins d'1 h, la course reste due.</p>
-        <p class="mut">Conditions générales de vente : [CGV À INTÉGRER], dont la clause d'indexation gazole et les limites de responsabilité du contrat type.</p>
-      </div>
-
+  <section class="wrap" id="ask">
+    <h1 class="say"><span class="ln">J’envoie <select id="s-type" aria-label="Type d’envoi"><option value="pli">un pli</option><option value="colis" selected>un colis</option><option value="volumineux">un gros volume</option></select></span>
+    <span class="ln">de <button type="button" class="blank empty" id="p-from" aria-haspopup="dialog">où&nbsp;?</button> <span class="to">à <button type="button" class="blank empty" id="p-to" aria-haspopup="dialog">où&nbsp;?</button></span></span>
+    <span class="ln"><select id="s-quand" aria-label="Quand"><option value="now">dans l’heure</option><option value="today" selected>aujourd’hui</option><option value="later">plus tard</option></select></span></h1>
+    <div class="later" id="later" hidden><label class="f">Jour<input type="date" id="f-date"></label><label class="f">Créneau<select id="f-slot"><option value="07:00">Avant 8 h, majoré</option><option value="08:00">8 h – 10 h</option><option value="10:00" selected>10 h – 12 h</option><option value="12:00">12 h – 14 h</option><option value="14:00">14 h – 16 h</option><option value="16:00">16 h – 18 h</option><option value="19:00">Après 18 h, majoré</option></select></label></div>
+    <p class="addr" id="addr"></p>
+    <div class="act">
+      <div class="pr" id="pr" aria-live="polite" hidden><b id="ttc"></b><span>TTC, <span id="veh"></span></span> <button type="button" class="lnk" id="swap"></button></div>
+      <button type="button" class="go" id="go">Voir mon prix</button>
+      <label class="ck"><input type="checkbox" id="f-ret">Aller-retour, retour à −50 %</label>
     </div>
+    <details class="tk" id="tk" hidden><summary>Détail du prix</summary><div id="tkl"></div></details>
+    <div class="msg" id="msg" role="status" hidden></div>
   </section>
 
-  <aside class="tcol" id="tarif" aria-label="Calculateur de tarif">
-    <div class="tback"><button class="back" type="button" id="tback" style="margin:0">← Retour</button><span class="tprog" id="tprog"></span><i class="pbar"><b id="pbar"></b></i></div>
-    <div class="tpad">
-      <form class="calc" id="calc" novalidate data-step="1">
-        <div class="chead"><h2 id="ctitle">Votre course</h2><p class="steps"><b id="st-n">1</b>/<span id="st-tot">3</span> · <span id="st-t">Où et quoi</span></p></div>
-        <div class="st" data-s="1">
-          <div class="adr" data-p="a"><label for="a-from">Où récupère-t-on ?</label><input id="a-from" type="text" autocomplete="off" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="s-from"><ul class="sugg" id="s-from" role="listbox"></ul></div>
-          <div class="adr" data-p="b"><label for="a-to">Où livre-t-on ?</label><input id="a-to" type="text" autocomplete="off" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="s-to"><ul class="sugg" id="s-to" role="listbox"></ul></div>
-          <div class="opts" data-p="c"><div class="pick" data-name="type" role="group" aria-label="Quoi"><span class="pl">Quoi</span><button type="button" data-v="pli">Pli</button><button type="button" data-v="colis">Colis</button><button type="button" data-v="volumineux">Volumineux</button></div>
-          <div class="pick quand" data-name="quand" role="group" aria-label="Quand"><span class="pl">Quand</span><button type="button" data-v="now">Urgent<small>dans l'heure</small></button><button type="button" data-v="today" aria-pressed="true" id="q-today">Dans la journée<small>avant 18 h</small></button><button type="button" data-v="later">Plus tard<small>jour et créneau</small></button></div>
-          <div class="pick two" data-name="veh" role="group" aria-label="Véhicule"><span class="pl">Véhicule</span><button type="button" data-v="scooter" aria-pressed="false">Scooter</button><button type="button" data-v="voiture" aria-pressed="false">Voiture</button></div>
-          <div class="later hidden" id="later"><input type="date" id="f-date" aria-label="Jour"><div class="slots" id="slots" role="group" aria-label="Créneau"><button type="button" data-v="07:00" data-l="Avant 8 h">Avant 8 h<small>majoré</small></button><button type="button" data-v="08:00" data-l="8 h – 10 h">8 h – 10 h</button><button type="button" data-v="10:00" data-l="10 h – 12 h" aria-pressed="true">10 h – 12 h</button><button type="button" data-v="12:00" data-l="12 h – 14 h">12 h – 14 h</button><button type="button" data-v="14:00" data-l="14 h – 16 h">14 h – 16 h</button><button type="button" data-v="16:00" data-l="16 h – 18 h">16 h – 18 h</button><button type="button" data-v="19:00" data-l="Après 18 h">Après 18 h<small>majoré</small></button></div></div>
-          <label class="tog promo"><input type="checkbox" id="f-ret"><span class="tt"><b>J'ai aussi un colis ou un pli à faire revenir de <span id="ret-to">l'adresse de livraison</span></b><small>Retour vers le départ, dans les 30 min</small></span><em class="badge" id="ret-badge">−50&nbsp;%</em></label></div>
+  <section class="wrap" id="book" hidden>
+    <form class="card" id="bf" novalidate>
+      <div class="sum"><p><b id="su1"></b><br><span id="su2"></span></p><button type="button" class="lnk" id="mod">Modifier</button></div>
+      <div class="cols">
+        <div class="col">
+          <div class="two"><label class="f">Sur place au départ<input id="n1" type="text" placeholder="Nom"></label><label class="f">Son téléphone<input id="t1" type="tel" placeholder="06…"></label></div>
+          <div class="two"><label class="f">Sur place à l’arrivée<input id="n2" type="text" placeholder="Nom"></label><label class="f">Son téléphone<input id="t2" type="tel" placeholder="06…"></label></div>
+          <label class="f">Consigne pour le coursier (facultatif)<input id="cons" type="text" maxlength="220" placeholder="Code, étage, réception…"></label>
+          <label class="ck"><input type="checkbox" id="f-photo"><span>Photo à la livraison, <span id="op-p"></span></span></label>
+          <label class="ck"><input type="checkbox" id="f-sign"><span>Signature du destinataire, <span id="op-s"></span></span></label>
         </div>
-        <div class="st" data-s="2">
-          <p class="modl"><button type="button" class="mod" id="mod">Modifier ma course</button></p>
-          <div class="recap" id="recap"></div>
-          <p class="gotc hidden" id="gotc"><span id="gotc-t"></span><button type="button" class="lnk" id="gotc-e">Changer</button></p>
-          <label class="big-in" id="c-lab">Merci de saisir votre téléphone ou votre e-mail<input id="f-contact" type="text" enterkeyhint="go" inputmode="email" autocomplete="tel" placeholder="06 12 34 56 78 ou nom@mail.fr"></label>
-          <p class="hint" id="c-hint">Votre téléphone permet au coursier de vous joindre.</p>
-          <div class="ticket hidden" id="ticket"></div>
-          <input type="text" name="website" id="f-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="col">
+          <label class="f">Votre mobile<input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></label>
+          <div class="f"><span id="cl" style="font-size:14px;font-weight:600">Suivi de la course par</span><div class="seg" id="canal" role="group" aria-labelledby="cl"><button type="button" data-v="sms" aria-pressed="true">SMS</button><button type="button" data-v="whatsapp" aria-pressed="false">WhatsApp</button><button type="button" data-v="email" aria-pressed="false">E-mail</button></div></div>
+          <label class="f"><span id="ml">E-mail, pour la facture (facultatif)</span><input id="mail" type="email" autocomplete="email" placeholder="nom@mail.fr"></label>
+          <label class="ck"><input type="checkbox" id="f-soc">Facture au nom d’une société</label>
+          <div class="col" id="soc" hidden><label class="f">Raison sociale<input id="soc-n" type="text" autocomplete="organization"></label><label class="f">Adresse de la société<input id="soc-a" type="text"></label></div>
+          <label class="ck" id="cgvl"><input type="checkbox" id="cgv"><span>J’accepte les <a href="#mentions" data-ment>CGV</a> et l’exécution immédiate de la course</span></label>
+          <div class="msg" id="bmsg" role="status" hidden></div>
+          <button type="submit" class="go pay" id="pay">Payer</button>
         </div>
-        <div class="st" data-s="3">
-          <p class="warn">Merci de bien vouloir indiquer les noms des personnes et leurs coordonnées téléphoniques chez qui déposer ou récupérer les livraisons. Merci également de préciser toute information utile pour votre coursier.</p>
-          <label class="cons"><textarea id="f-cons" rows="4" aria-label="Consignes pour le coursier" placeholder="Ex. : à remettre à M. Durand, 06 12 34 56 78, code 1234, 3e étage. Au départ : à récupérer à la réception."></textarea></label>
-          <div class="proof"><span class="pl">Souhaitez-vous une preuve de livraison ?</span><label class="ck"><input type="checkbox" id="f-photo"><i class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg></i><span>Photo à la livraison <em class="optp" id="op-photo"></em></span></label><label class="ck"><input type="checkbox" id="f-sign"><i class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3-6 5-9 6-7s-2 8 0 8 3-6 5-6 1 5 3 5 2-2 4-2"/><path d="M3 21h18"/></svg></i><span>Signature du destinataire <em class="optp" id="op-sign"></em></span></label></div>
-          <div class="pick canal" data-name="canal" role="group" aria-label="Canal de confirmation" id="f-canal"><span class="pl">Où souhaitez-vous recevoir votre confirmation et échanger avec nous ?</span><button type="button" data-v="sms" aria-pressed="false">SMS</button><button type="button" data-v="whatsapp" aria-pressed="false">WhatsApp</button><button type="button" data-v="email" aria-pressed="false">E-mail</button></div>
-          <label class="cv hidden" id="cv-lab"><span id="cv-t"></span><input id="f-cv" type="tel" autocomplete="tel"></label>
-          <label class="ck"><input type="checkbox" id="f-cgv"><span>J'accepte les <a href="#mentions" data-go="mentions">CGV</a> et l'exécution immédiate de la course</span></label>
-        </div>
-        <div class="st" data-s="4">
-          <button type="button" class="bigchoice" data-fact="aucune"><b>Pas besoin de facture</b><small>Je paie et c'est tout</small><i>→</i></button>
-          <button type="button" class="bigchoice" data-fact="moi"><b>Facture à mon nom</b><small>Particulier</small><i>→</i></button>
-          <button type="button" class="bigchoice" data-fact="societe"><b>Facture au nom d'une société</b><small>Raison sociale, adresse, e-mail</small><i>→</i></button>
-        </div>
-        <div class="st" data-s="5">
-          <div class="fblk" id="f-moi">
-            <input type="email" id="f-mailf" class="hidden" placeholder="Votre e-mail, pour la confirmation et le suivi" aria-label="Votre e-mail">
-            <input type="text" id="f-nom" placeholder="Nom et prénom (facultatif)" aria-label="Nom et prénom" autocomplete="name">
-            <input type="text" id="f-adr" placeholder="Adresse (facultatif)" aria-label="Adresse" autocomplete="street-address">
-            <label class="ck"><input type="checkbox" id="f-same"><span>Même adresse que le départ</span></label>
-          </div>
-          <div class="fblk hidden" id="f-soc-blk"><input type="text" id="f-soc" placeholder="Raison sociale" aria-label="Raison sociale" autocomplete="organization"><input type="text" id="f-socadr" placeholder="Adresse de la société" aria-label="Adresse de la société"><input type="email" id="f-socmail" placeholder="E-mail de facturation" aria-label="E-mail de facturation"></div>
-          <input type="tel" id="f-telc" class="hidden" placeholder="Votre téléphone, pour le coursier" aria-label="Votre téléphone pour le coursier">
-        </div>
-        <div class="stick">
-          <div class="price hidden" id="price"><div class="pl2"><span id="p-est">Prix estimé, confirmé avec vos adresses</span><span id="p-det"></span></div><b class="big"><span id="p-ttc"></span><small> TTC</small></b></div>
-          <div class="msg hidden" id="msg" role="status"></div>
-          <button class="go" type="submit" id="send">Continuer →</button>
-          <p class="nav2"><button type="button" class="prev hidden" id="prev">← Retour</button><a class="qa wa-q" id="qa" href="#" target="_blank" rel="noopener">Une question ? WhatsApp</a></p>
-        </div>
-      </form>
-    </div>
-  </aside>
-
-  <nav class="menu" id="menu" aria-label="Menu">
-    <button type="button" data-go="accueil">Accueil<span aria-hidden="true">→</span></button>
-    <button type="button" data-go="services">Services<span aria-hidden="true">→</span></button>
-    <button type="button" data-go="zone">Zone et horaires<span aria-hidden="true">→</span></button>
-    <button type="button" data-go="etapes">Comment ça marche<span aria-hidden="true">→</span></button>
-    <button type="button" data-go="mentions">Mentions légales et CGV<span aria-hidden="true">→</span></button>
-  </nav>
+      </div>
+    </form>
+  </section>
+  <input type="text" id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 </main>
-
-<footer>
-  <div class="fdesk"><span class="fct">Tél. et WhatsApp <b><a href="tel:+33695202845">06 95 20 28 45</a></b></span><span class="fct">E-mail <b><a href="mailto:jeveuxuncoursier@gmail.com">jeveuxuncoursier@gmail.com</a></b></span><span>EURL · Cannes</span><button type="button" data-go="mentions">Mentions légales et CGV</button></div>
-  <div class="bbar"><button class="pill" type="button" data-tarif>Commander une course →</button><a class="round wa-link" href="#" aria-label="Écrire sur WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></div>
-</footer>
 </div>
 
-<div class="modal" id="nocons" hidden role="dialog" aria-modal="true" aria-labelledby="nc-t"><div class="mbox"><p id="nc-t"><b>Aucune consigne pour le coursier ?</b><br>Le nom et le téléphone de la personne sur place l’aident à livrer sans attente.</p><button type="button" class="mok" id="nc-ok">Oui, continuer</button><button type="button" class="mno" id="nc-no">Ajouter une consigne</button></div></div>
+<div class="foot"><div class="wrap">
+  <section class="faq" aria-label="Questions">
+    <details name="faq"><summary>Comment ça marche ?</summary><div><ol><li>Je vois mon prix et je paie en ligne par carte.</li><li>La course est confirmée par SMS, WhatsApp ou e-mail, au choix.</li><li>Un message me prévient à chaque étape, jusqu’à la livraison.</li><li>Je reçois ma facture par e-mail, le jour même.</li></ol></div></details>
+    <details name="faq"><summary>Où livrez-vous ?</summary><div><p>Alpes-Maritimes, Var et Monaco. Délais depuis Cannes :</p><p><b>Moins de 30 min :</b> Cannes, Grasse, Antibes.<br><b>30 à 60 min :</b> Nice, Monaco, Fréjus, Fayence, Draguignan.<br><b>Plus d’1 h :</b> Saint-Tropez.</p><img src="carte-zone.svg" loading="lazy" width="1600" height="1268" alt="Carte des délais depuis Cannes"></div></details>
+    <details name="faq"><summary>Quels horaires ?</summary><div><p>Du lundi au vendredi, de 8 h à 18 h. Au-delà, le week-end et les jours fériés, la course est possible avec un tarif majoré, affiché avant de payer.</p></div></details>
+    <details name="faq"><summary>Que transportez-vous ?</summary><div><p>Plis, colis et objets volumineux : jusqu’à 30 kg en scooter, 300 kg en voiture.</p><p>Hôtels et conciergeries : objet oublié, clés, cadeaux, invitations. Yachts : pièces détachées, water toys, avitaillement de dernière minute, livrés au pied du bateau.</p></div></details>
+    <details name="faq"><summary>Et si j’annule ?</summary><div><p>Remboursement intégral jusqu’à 1 h avant la prise en charge. À moins d’1 h, la course reste due.</p></div></details>
+    <details name="faq"><summary>Navettes et pros ?</summary><div><p>Même trajet ou plusieurs arrêts, chaque jour, chaque semaine ou chaque mois, avec le même coursier. Stockage et livraison programmée aussi.</p><p><a class="wa-link" href="https://wa.me/33695202845" target="_blank" rel="noopener">Demander un tarif sur WhatsApp</a></p></div></details>
+  </section>
+  <footer class="fl"><a href="tel:+33695202845">06 95 20 28 45</a><a href="mailto:jeveuxuncoursier@gmail.com">jeveuxuncoursier@gmail.com</a><button type="button" data-ment>Mentions légales et CGV</button></footer>
+</div></div>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button type="button" class="x" data-close aria-label="Fermer">×</button></div><div class="db"><input id="q" type="text" autocomplete="off" enterkeyhint="done" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="sugg" aria-labelledby="dt"><ul class="sugg" id="sugg" role="listbox"></ul></div></dialog>
+<dialog id="mentions" aria-label="Mentions légales et CGV"><div class="dh"><h2>Mentions légales et CGV</h2><button type="button" class="x" data-close aria-label="Fermer">×</button></div><div class="db"><p>Azur Express Delivery, EURL au capital de [CAPITAL] €, siège à Cannes, SIREN [SIREN]. Inscription au registre des transporteurs en cours. Directrice de la publication : [NOM]. Hébergeur : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+        <p>Annulation : remboursement intégral jusqu'à 1 h avant l'heure de prise en charge ; à moins d'1 h, la course reste due.</p>
+        <p class="mut">Conditions générales de vente : [CGV À INTÉGRER], dont la clause d'indexation gazole et les limites de responsabilité du contrat type.</p></div></dialog>
+
 <script>
 {
 const CONFIG = {
@@ -770,105 +203,10 @@ const CONFIG = {
   googleKey: '',                       // clé Google (Places) pour la saisie d'adresses ; vide = Base Adresse Nationale
   api: '/api'                          // fonctions Cloudflare : /api/quote et /api/checkout
 };
-const WA = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent("Bonjour, je souhaite une course.\nDépart : \nArrivée : \nHeure souhaitée : \nType d'envoi : ");
-document.querySelectorAll('.wa-link').forEach(a => { a.href = WA; a.target = '_blank'; a.rel = 'noopener'; });
-
-const app = document.getElementById('app');
-const VIEWS = ['accueil', 'services', 'zone', 'etapes', 'mentions'];
-const PAGEL = { services: 'Services', zone: 'Zone et horaires', etapes: 'Comment ça marche', mentions: 'Mentions légales' }; let curView = 'accueil';
-const menu = document.getElementById('menu'), mbtn = document.getElementById('menubtn');
-const mobile = () => matchMedia('(max-width:760px)').matches;
-
-function setMenu(open) {
-  menu.classList.toggle('on', open);
-  mbtn.setAttribute('aria-expanded', open);
-  document.getElementById('micon').setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
-  document.getElementById('mlabel').textContent = open ? 'Fermer' : (PAGEL[curView] || 'Menu');
-}
-function render() {
-  const h = location.hash.slice(1);
-  const tarif = h === 'tarif' || h.indexOf('tarif-') === 0;
-  const view = tarif ? (h.slice(6) || 'accueil') : (VIEWS.includes(h) ? h : 'accueil');
-  curView = view; VIEWS.forEach(v => document.getElementById('v-' + v).classList.toggle('on', v === view));
-  document.querySelectorAll('[data-go]').forEach(b => b.dataset.go === view && !b.classList.contains('logo') ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  app.classList.toggle('tarif', tarif && mobile());
-  app.classList.toggle('hl', tarif && !mobile());
-  app.classList.toggle('home', view === 'accueil' && !(tarif && mobile()));
-  setMenu(false);
-  if (window.fitLead) requestAnimationFrame(fitLead);
-  if (tarif && !mobile()) document.getElementById('a-from').focus({ preventScroll: true });
-}
-function go(v) { location.hash = v === 'accueil' ? '' : v; if (v === 'accueil') render(); }
-function openTarif() { const h = location.hash.slice(1); const base = VIEWS.includes(h) ? h : 'accueil'; location.hash = 'tarif-' + base; }
-function back() { if (history.length > 1) history.back(); else go('accueil'); }
-
-document.addEventListener('click', e => {
-  const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); return; }
-  if (e.target.closest('[data-tarif]')) { e.preventDefault(); openTarif(); }
-});
-mbtn.addEventListener('click', () => setMenu(!menu.classList.contains('on')));
-document.getElementById('tback').addEventListener('click', () => (window.formBack ? window.formBack() : back()));
-(() => {
-  const rows = [...document.querySelectorAll('#v-services .srows > li')];
-  const ul = document.getElementById('spics');
-  rows.forEach(r => { const li = document.createElement('li'); const ic = r.querySelector('.sic').cloneNode(true); const k = r.querySelector('.skind').textContent; li.append(ic, k === 'Régulier' ? 'Tournée' : k); li.dataset.go = 'services'; ul.append(li); });
-})();
-function fitLead() { const el = document.getElementById('dlead'); if (!el || !el.offsetParent) return; el.style.fontSize = '100px'; const w = Math.max(...[...el.children].map(c => c.scrollWidth)), av = el.clientWidth; el.style.fontSize = Math.min(innerHeight < 700 && !mobile() ? 26 : 64, Math.floor(100 * av / w)) + 'px'; const hk = document.getElementById('hook'); if (hk) { hk.style.fontSize = '20px'; hk.style.fontSize = Math.min(20, Math.floor(20 * hk.clientWidth / hk.scrollWidth * 10) / 10) + 'px'; } }
-addEventListener('resize', fitLead); document.fonts && document.fonts.ready.then(fitLead);
-addEventListener('hashchange', render);
-addEventListener('resize', render);
-render();
-
-// ---------- commande en 3 écrans ----------
 const $ = id => document.getElementById(id);
-const form = $('calc');
-// mobile : depuis l'accueil, le formulaire passe en plein écran dès qu'on l'utilise
-const toFull = () => { if (mobile() && !app.classList.contains('tarif')) openTarif(); };
-form.addEventListener('focusin', toFull);
-form.addEventListener('click', toFull, true);
 const eur = n => n.toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
-const TITLES = ['Où et quoi', 'Votre prix', 'Consignes', 'Facturation', 'Vos informations'];
-const MTITLES = { a: 'Départ', b: 'Arrivée', c: 'Votre demande' };
-const SUBS = ['a', 'b', 'c'];
-const st = { step: 1, sub: 'a', from: null, to: null, type: null, quand: 'today', veh: null, fact: 'moi', q: null, demo: false };
+const st = { from: null, to: null, type: 'colis', quand: 'today', veh: null, canal: 'sms', q: null, seq: 0 };
 
-// --- boutons de choix (Quoi, Quand, Qui réceptionne) ---
-form.querySelectorAll('.pick').forEach(g => g.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (g.dataset.name === 'canal') { g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); st.canal = b.dataset.v; g.classList.remove('bad'); $('msg').classList.add('hidden'); showCv(); return; }
-  if (g.dataset.name === 'veh' && st.veh === b.dataset.v && st.type !== 'volumineux') { st.veh = null; b.setAttribute('aria-pressed', 'false'); invalidate(); return; }
-  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  st[g.dataset.name] = b.dataset.v; g.classList.remove('bad');
-  if (g.dataset.name === 'quand') $('later').classList.toggle('hidden', b.dataset.v !== 'later');
-  if (g.dataset.name === 'type') { const v = form.querySelector('[data-name=veh]'), big = b.dataset.v === 'volumineux'; v.querySelector('[data-v=scooter]').disabled = big; if (big) { st.veh = 'voiture'; v.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === 'voiture')); } }
-  invalidate();
-}));
-const iso = d => d.toISOString().slice(0, 10);
-const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-$('f-date').min = iso(today); $('f-date').value = iso(new Date(today.getTime() + 864e5));
-st.slot = '10:00'; st.slotL = '10 h – 12 h';
-$('slots').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('slots').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); st.slot = b.dataset.v; st.slotL = b.dataset.l; invalidate(); });
-// après 17 h 30, « Dans la journée / avant 18 h » devient « Demain 8 h – 18 h »
-const lateDay = (() => { const n = new Date(); return n.getHours() * 60 + n.getMinutes() >= 17 * 60 + 30; })();
-const tomorrow = new Date(today.getTime() + 864e5);
-if (lateDay) { $('q-today').innerHTML = 'Demain<small>8 h – 18 h</small>'; $('q-today').dataset.v = 'tomorrow'; st.quand = 'tomorrow'; }
-$('mod').addEventListener('click', () => { st.sub = 'a'; setStep(1); });
-$('gotc-e').addEventListener('click', () => { invalidate(); $('f-contact').focus(); });
-form.querySelectorAll('.bigchoice').forEach(b => b.addEventListener('click', () => { st.fact = b.dataset.fact; $('f-moi').classList.toggle('hidden', st.fact === 'societe'); $('f-moi').classList.toggle('nofact', st.fact === 'aucune'); $('f-soc-blk').classList.toggle('hidden', st.fact !== 'societe'); setStep(5); if (st.fact === 'aucune' && !needTel() && !needMail()) form.requestSubmit(); }));
-['f-photo', 'f-sign'].forEach(id => $(id).addEventListener('change', () => st.q && showTotal()));
-$('f-same').addEventListener('change', e => { if (e.target.checked && st.from) $('f-adr').value = st.from.label; });
-['f-ret', 'f-date'].forEach(id => $(id).addEventListener('change', invalidate));
-$('f-ret').addEventListener('change', e => { $('ret-badge').innerHTML = e.target.checked ? '−50&nbsp;% appliqué ✓' : '−50&nbsp;%'; });
-$('f-contact').addEventListener('input', () => { invalidate(); hint(); });
-form.addEventListener('input', e => e.target.classList?.remove('bad'));
-$('nc-ok').addEventListener('click', () => { $('nocons').hidden = true; $('msg').classList.add('hidden'); setStep(4); });
-$('nc-no').addEventListener('click', () => { $('nocons').hidden = true; $('f-cons').focus(); });
-$('nocons').addEventListener('click', e => { if (e.target.id === 'nocons') $('nocons').hidden = true; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('nocons').hidden) $('nocons').hidden = true; });
-form.addEventListener('change', e => { if (e.target.id === 'f-cgv' && e.target.checked) { e.target.closest('.ck').classList.remove('bad'); $('msg').classList.add('hidden'); } });
-form.addEventListener('change', e => e.target.closest?.('.ck')?.classList.remove('bad'));
-
-// --- saisie d'adresses : Google si une clé est fournie, sinon Base Adresse Nationale (+ Monaco) ---
 // lieux connus, trouvés par leur nom en attendant la clé Google (coordonnées approximatives)
 const PLACES = [
   ['carlton', 'Carlton, 58 boulevard de la Croisette, Cannes', 'Cannes', '06400', 43.5513, 7.0283],
@@ -925,42 +263,6 @@ async function resolve(p) {
   const j = await r.json(), c = t => (j.addressComponents || []).find(x => x.types.includes(t))?.longText || '';
   return { label: p.label, city: c('locality') || c('administrative_area_level_2'), postcode: c('postal_code'), lat: j.location?.latitude, lng: j.location?.longitude };
 }
-async function autoPick(key, inputId) {
-  if (st[key]) return true;
-  const v = $(inputId).value.trim(); if (v.length < 4) return false;
-  const r = (await suggest(v))[0]; if (!r) return false;
-  try { st[key] = await resolve(r); $(inputId).value = r.label; } catch { return false; }
-  return !!st[key]?.city;
-}
-function addressField(inputId, listId, key) {
-  const inp = $(inputId), ul = $(listId); let t = 0, items = [], sel = -1;
-  const close = () => { ul.innerHTML = ''; inp.setAttribute('aria-expanded', 'false'); sel = -1; };
-  const choose = async i => {
-    const p = items[i]; if (!p) return; close(); inp.value = p.label;
-    try { st[key] = await resolve(p); } catch { st[key] = null; }
-    inp.classList.toggle('bad', !st[key]?.city); invalidate();
-    if (st[key]?.city) { if (mobile()) { inp.blur(); st.sub = key === 'from' ? 'b' : 'c'; setStep(1); } else if (key === 'from') $('a-to').focus(); }
-  };
-  inp.addEventListener('input', () => {
-    st[key] = null; invalidate(); clearTimeout(t);
-    const q = inp.value.trim(); if (q.length < 3) return close();
-    t = setTimeout(async () => {
-      items = await suggest(q); ul.innerHTML = '';
-      items.forEach((p, i) => { const li = document.createElement('li'); li.role = 'option'; li.textContent = p.label; li.addEventListener('mousedown', e => e.preventDefault()); li.addEventListener('click', () => choose(i)); ul.appendChild(li); });
-      if (!items.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = 'Adresse introuvable : essayez le numéro et la rue, par exemple « 58 boulevard de la Croisette Cannes ».'; ul.appendChild(li); }
-      inp.setAttribute('aria-expanded', items.length > 0);
-    }, 220);
-  });
-  inp.addEventListener('keydown', e => {
-    const lis = ul.querySelectorAll('li'); if (!lis.length) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + lis.length) % lis.length; lis.forEach((l, i) => l.classList.toggle('on', i === sel)); }
-    if (e.key === 'Enter') { e.preventDefault(); choose(sel < 0 ? 0 : sel); }
-    if (e.key === 'Escape') close();
-  });
-  inp.addEventListener('blur', () => setTimeout(close, 300));
-}
-addressField('a-from', 's-from', 'from'); addressField('a-to', 's-to', 'to');
-
 // --- contact : mobile, fixe ou e-mail ---
 function kind(s) {
   const t = s.trim(); if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t)) return 'email';
@@ -969,151 +271,149 @@ function kind(s) {
   if (/^0[1-59]\d{8}$/.test(d)) return 'fixe';
   return null;
 }
-function hint() {
-  const k = kind($('f-contact').value);
-  $('c-hint').textContent = k === 'mobile' ? 'Votre téléphone permet au coursier de vous joindre.' : k === 'email' ? 'Nous vous demanderons aussi un téléphone pour le coursier.' : k === 'fixe' ? 'Numéro fixe : nous vous demanderons un mobile ou un e-mail pour vous confirmer la course.' : 'Votre téléphone permet au coursier de vous joindre.';
+
+// --- WhatsApp : message pré-rempli avec le trajet ---
+function waHref() {
+  const t = 'Bonjour, une question sur une course' + (st.from ? ' de ' + st.from.label : '') + (st.to ? ' à ' + st.to.label : '') + (st.q ? ', prix affiché ' + eur(total()) : '') + '.';
+  return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(t);
+}
+document.addEventListener('click', e => { const a = e.target.closest('.wa-link'); if (a) a.href = waHref(); }, true);
+function say(el, text) { // message + lien WhatsApp
+  el.hidden = !text; el.textContent = ''; if (!text) return;
+  const a = document.createElement('a'); a.className = 'wa-link'; a.href = waHref(); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Écrire sur WhatsApp';
+  el.append(text + ' ', a);
 }
 
-// --- écrans ---
-function retTo() { const v = $('a-to').value.trim(), c = st.to?.city || ''; let t = 'l’adresse de livraison'; if (st.to && v) { t = v.split(',')[0].trim(); if (c && !t.toLowerCase().includes(c.toLowerCase())) t += ', ' + c; } $('ret-to').textContent = t; }
-function invalidate() { retTo(); $('gotc').classList.add('hidden'); $('c-lab').classList.remove('hidden'); $('c-hint').classList.remove('hidden'); if (st.q) { st.q = null; if (st.step === 2) setT2(); $('price').classList.add('hidden'); $('ticket').classList.add('hidden'); if (st.step === 3) setStep(2); } $('msg').classList.add('hidden'); updateBtn(); }
-function waHref(extra) {
-  const f = st.from?.label || $('a-from').value, t = st.to?.label || $('a-to').value;
-  return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Bonjour, une question sur une course' + (f ? ' de ' + f : '') + (t ? ' à ' + t : '') + (extra || '') + '.');
-}
-function updateBtn() {
-  const b = $('send');
-  b.textContent = st.step === 2 ? (st.q ? 'Continuer →' : 'Voir mon prix →') : st.step === 5 ? (st.demo ? 'Payer (désactivé en démo)' : 'Payer ' + eur(total()) + ' →') : 'Continuer →';
-  $('prev').classList.toggle('hidden', st.step === 1 && (!mobile() || st.sub === 'a'));
-  $('qa').href = waHref(st.q ? ', prix affiché ' + eur(st.q.ttc) : '');
-  $('qa').textContent = st.step >= 3 ? 'Une question avant de payer ?' : 'Une question ? WhatsApp';
-}
-function setStep(n, quiet) { retTo();
-  st.step = n; form.dataset.step = n; form.dataset.sub = st.sub;
-  const mob = mobile(), num = mob ? (n === 1 ? SUBS.indexOf(st.sub) + 1 : n + 2) : n;
-  $('st-n').textContent = num; $('st-tot').textContent = mob ? 7 : 5; $('st-t').textContent = mob && n === 1 ? MTITLES[st.sub] : TITLES[n - 1];
-  $('ctitle').textContent = mob ? (n === 1 ? MTITLES[st.sub] : n === 5 ? (st.fact === 'societe' ? 'Votre société' : 'Vos informations') : TITLES[n - 1]) : 'Votre course';
-  if (!mob && n === 5) $('st-t').textContent = st.fact === 'societe' ? 'Votre société' : 'Vos informations';
-  if (n === 2) setT2();
-  $('tprog').textContent = 'Étape ' + num + ' sur 7'; $('pbar').style.width = (num / 7 * 100) + '%';
-  if (n === 2) {
-    const dl = $('f-date').value ? new Date($('f-date').value + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
-    const quand = { now: 'Urgent, dans l’heure', today: 'Dans la journée, avant 18 h', tomorrow: 'Demain, entre 8 h et 18 h', later: 'Le ' + dl + ', ' + (st.slotL || '') }[st.quand];
-    const what = 'Livraison ' + { pli: 'd’un pli', colis: 'd’un colis', volumineux: 'd’un envoi volumineux' }[st.type] + (st.veh ? ', en ' + st.veh : '') + ($('f-ret').checked ? ', avec retour' : '');
-    const rows = [['', what, 'rl'], ['Au départ de :', st.from?.label], ['À livrer à :', st.to?.label], ['', quand, 'rl']];
-    $('recap').innerHTML = '<p class="rh">Votre demande :</p>' + rows.map(r => '<p' + (r[2] ? ' class="rl"' : '') + '>' + (r[0] ? '<b>' + r[0] + '</b>' : '') + '<span></span></p>').join('');
-    $('recap').querySelectorAll('p:not(.rh) span').forEach((s, i) => s.textContent = rows[i][1]);
-  }
-  if (n === 5) { $('f-telc').classList.toggle('hidden', !needTel()); $('f-telc').placeholder = st.canal === 'email' ? 'Votre téléphone, pour le coursier' : 'Votre mobile, pour la confirmation et le coursier'; $('f-mailf').classList.toggle('hidden', !needMail()); }
-  $('msg').classList.add('hidden'); updateBtn();
-  const first = { 1: mob ? { a: 'a-from', b: 'a-to', c: null }[st.sub] : 'a-from', 2: 'f-contact', 3: null }[n]; if (first && !quiet && (!mob || n === 1)) $(first).focus({ preventScroll: true });
-  $('tarif').scrollTop = 0;
-}
-// coordonnées à demander à l'étape 5 selon le contact saisi et le canal choisi
-function needTel() { return st.q?.kind === 'email' && st.canal === 'email'; } // le mobile du canal SMS / WhatsApp sert aussi au coursier
-function needMail() { return false; } // l'e-mail du canal est demandé à l'étape 3
-// étape 3 : coordonnée du canal choisi, pré-remplie avec le contact saisi s'il convient
-function showCv() {
-  const em = st.canal === 'email', c = $('f-contact').value.trim(), k = kind(c), inp = $('f-cv');
-  $('cv-lab').classList.remove('hidden');
-  $('cv-t').textContent = em ? 'Votre e-mail pour la confirmation' : 'Votre mobile pour la confirmation par ' + (st.canal === 'sms' ? 'SMS' : 'WhatsApp');
-  inp.type = em ? 'email' : 'tel'; inp.autocomplete = em ? 'email' : 'tel'; inp.inputMode = em ? 'email' : 'tel'; inp.placeholder = em ? 'nom@mail.fr' : '06 12 34 56 78';
-  const cur = inp.value.trim(), ok = kind(cur) === (em ? 'email' : 'mobile');
-  if (!ok) inp.value = k === (em ? 'email' : 'mobile') ? c : '';
-  inp.classList.remove('bad');
-}
-function back1() { if (st.step === 5) return setStep(4); if (mobile() && st.step === 1 && st.sub !== 'a') { st.sub = SUBS[SUBS.indexOf(st.sub) - 1]; return setStep(1); } if (st.step === 2 && mobile()) st.sub = 'c'; setStep(st.step - 1); }
-$('prev').addEventListener('click', back1);
-window.formBack = () => { if (mobile() && (st.step > 1 || st.sub !== 'a')) back1(); else back(); };
-function showMsg(html) { $('msg').innerHTML = html; $('msg').classList.remove('hidden'); }
-const waLink = txt => '<a href="' + waHref() + '" target="_blank" rel="noopener">' + txt + '</a>';
-function mark(els) { els.forEach(el => el.classList.add('bad')); if (els[0]) (els[0].focus ? els[0].focus() : null); return !els.length; }
+// --- la phrase ---
+const ruler = document.createElement('canvas').getContext('2d');
+function fit(sel) { const cs = getComputedStyle(sel); ruler.font = cs.fontSize + ' ' + cs.fontFamily; sel.style.width = Math.ceil(ruler.measureText(sel.selectedOptions[0].text).width + 6) + 'px'; }
+const fitAll = () => { fit($('s-type')); fit($('s-quand')); };
+addEventListener('resize', fitAll); document.fonts && document.fonts.ready.then(fitAll); fitAll();
 
-function total() { const q = st.q; if (!q) return 0; const opt = ($('f-photo').checked ? q.optPhoto || 0 : 0) + ($('f-sign').checked ? q.optSign || 0 : 0); return Math.round((q.ht + opt) * (1 + (q.tvaRate || .2)) * 100) / 100; }
-function showTotal() { $('p-ttc').textContent = eur(total()); updateBtn(); }
-function setT2() { const t = st.q ? 'Votre prix' : 'Votre demande :'; $('st-t').textContent = t; if (mobile()) $('ctitle').textContent = t; }
+const iso = d => d.toISOString().slice(0, 10);
+const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+const tomorrow = new Date(today.getTime() + 864e5);
+$('f-date').min = iso(today); $('f-date').value = iso(tomorrow);
+// après 17 h 30, « aujourd'hui » devient « demain »
+{ const n = new Date(); if (n.getHours() * 60 + n.getMinutes() >= 17 * 60 + 30) { const o = $('s-quand').options[1]; o.value = 'tomorrow'; o.text = 'demain'; st.quand = 'tomorrow'; fitAll(); } }
+
+function paint() {
+  for (const [k, id] of [['from', 'p-from'], ['to', 'p-to']]) { const b = $(id); b.textContent = st[k] ? st[k].city : 'où\u00a0?'; b.classList.toggle('empty', !st[k]); b.setAttribute('aria-label', (k === 'from' ? 'Départ : ' : 'Arrivée : ') + (st[k] ? st[k].label : 'à choisir')); if (st[k]) b.classList.remove('bad'); }
+  $('addr').textContent = [st.from && 'Départ : ' + st.from.label, st.to && 'Arrivée : ' + st.to.label].filter(Boolean).join('  ·  ');
+}
+function total() { const q = st.q; if (!q) return 0; const o = ($('f-photo').checked ? q.optPhoto || 0 : 0) + ($('f-sign').checked ? q.optSign || 0 : 0); return Math.round((q.ht + o) * (1 + (q.tvaRate || .2)) * 100) / 100; }
+function clearPrice() { st.q = null; st.seq++; $('pr').hidden = true; $('tk').hidden = true; $('go').textContent = 'Voir mon prix'; $('go').disabled = false; say($('msg'), ''); }
+
+let timer = 0;
+function changed() { clearPrice(); clearTimeout(timer); if (st.from && st.to) { $('go').disabled = true; $('go').textContent = 'Calcul…'; timer = setTimeout(price, 350); } }
+async function price() {
+  if (st.quand === 'later' && !$('f-date').value) { clearPrice(); $('f-date').focus(); return; }
+  const n = ++st.seq, sl = $('f-slot'), dem = st.quand === 'tomorrow';
+  $('go').disabled = true; $('go').textContent = 'Calcul…';
+  const body = { from: st.from, to: st.to, type: st.type, vehicule: st.veh || (st.type === 'volumineux' ? 'voiture' : 'scooter'), quand: dem ? 'later' : st.quand, date: dem ? iso(tomorrow) : $('f-date').value, heure: dem ? '08:00' : sl.value, creneau: dem ? 'Demain 8 h – 18 h' : st.quand === 'later' ? sl.selectedOptions[0].text.replace(', majoré', '') : '', retour: $('f-ret').checked, website: $('hp').value };
+  let j = null;
+  try { const r = await fetch(CONFIG.api + '/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); if ((r.headers.get('content-type') || '').includes('json')) j = await r.json(); } catch { /* message ci-dessous */ }
+  if (n !== st.seq) return; // une demande plus récente est partie
+  if (!j || !j.token) { clearPrice(); say($('msg'), j && (j.message || j.error) || 'Le prix ne s’affiche pas pour le moment.'); return; }
+  st.q = j; showPrice(j);
+}
 function showPrice(q) {
-  st.q = q; setT2(); $('price').classList.remove('hidden');
-  $('p-est').textContent = st.demo ? 'Démo : prix indicatif' : (q.extraKm ? 'Prix confirmé avec vos adresses' : 'Prix estimé, confirmé avec vos adresses');
-  const e2 = n => n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-  const z = s => String(s || '').replace(/^Zone /, '');
-  const L = [['Forfait ' + (q.zoneFrom ? 'Zone ' + z(q.zoneFrom) + ' → Zone ' + z(q.zoneTo) : 'course'), e2(q.base)]];
+  const car = q.vehicule === 'voiture', e2 = n => n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €', z = s => String(s || '').replace(/^Zone /, '');
+  $('ttc').textContent = eur(q.ttc); $('veh').textContent = car ? 'en voiture' : 'en scooter';
+  $('swap').hidden = st.type === 'volumineux'; $('swap').textContent = car ? 'Plutôt en scooter' : 'Plutôt en voiture';
+  const L = [['Forfait ' + z(q.zoneFrom) + ' → ' + z(q.zoneTo), e2(q.base)]];
   if (q.supp) L.push(['Supplément distance (+' + q.extraKm + ' km)', '+ ' + e2(q.supp)]);
   if (q.majAmt) L.push(['Majoration ' + (q.majLabel || '').toLowerCase() + ' +' + Math.round(q.maj * 100) + ' %', '+ ' + e2(q.majAmt)]);
-  if (q.retour) L.push(['Retour vers le départ −50 %', '+ ' + e2(q.retourAmt), 'save', 'Vous économisez ' + e2(q.remise)]);
-  L.push(['Total HT', e2(q.ht), 'sub'], ['TVA ' + Math.round((q.tvaRate || .2) * 100) + ' %', e2(q.tva), 'tva'], ['Total TTC', e2(q.ttc), 'tot']);
-  $('ticket').innerHTML = '<p class="thead"><span>AZUR EXPRESS DELIVERY</span></p>'; L.forEach(r => { const p = document.createElement('p'); if (r[2]) p.className = r[2]; const a = document.createElement('span'), b = document.createElement('b'); a.textContent = r[0]; b.textContent = r[1]; p.append(a, b); $('ticket').appendChild(p); if (r[3]) { const s = document.createElement('p'); s.className = 'eco'; s.textContent = r[3]; $('ticket').appendChild(s); } });
-  $('ticket').classList.remove('hidden');
-  const k = q.kind || kind($('f-contact').value);
-  $('gotc-t').textContent = 'Contact : ' + $('f-contact').value.trim();
-  $('gotc').classList.remove('hidden'); $('c-lab').classList.add('hidden'); $('c-hint').classList.add('hidden');
-  $('p-det').textContent = '';
-  $('op-photo').textContent = q.optPhoto ? '+ ' + eur(q.optPhoto) + ' HT' : 'incluse'; $('op-sign').textContent = q.optSign ? '+ ' + eur(q.optSign) + ' HT' : 'incluse';
-  $('p-ttc').textContent = eur(total());
-  updateBtn();
+  if (q.retour) L.push(['Retour à −50 %', '+ ' + e2(q.retourAmt)]);
+  L.push(['Total HT', e2(q.ht)], ['TVA ' + Math.round((q.tvaRate || .2) * 100) + ' %', e2(q.tva)], ['Total TTC', e2(q.ttc)]);
+  $('tkl').textContent = ''; L.forEach(r => { const p = document.createElement('p'); r.forEach(t => { const s = document.createElement('span'); s.textContent = t; p.append(s); }); $('tkl').append(p); });
+  $('op-p').textContent = q.optPhoto ? '+ ' + eur(q.optPhoto) + ' HT' : 'incluse'; $('op-s').textContent = q.optSign ? '+ ' + eur(q.optSign) + ' HT' : 'incluse';
+  $('pr').hidden = false; $('tk').hidden = false; $('go').disabled = false; $('go').textContent = 'Réserver'; payLabel();
 }
-// démo (site sans serveur, ex. GitHub Pages) : estimation simple, à remplacer par le calcul serveur une fois sur Cloudflare
-function demoQuote() {
-  const r = x => x * Math.PI / 180, a = st.from, b = st.to;
-  const km = 2 * 6371 * Math.asin(Math.sqrt(Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2)) * 1.5;
-  const car = st.type === 'volumineux' || st.veh === 'voiture', base = Math.round(((car ? 45 : 35) + (car ? 2.27 : 1.55) * Math.max(0, km - 8)) / 5) * 5;
-  const maj = st.quand === 'now' || (st.quand === 'later' && (st.slot === '07:00' || st.slot === '19:00')) ? .3 : 0, aller = Math.round(base * (1 + maj)), ret = $('f-ret').checked, remise = ret ? Math.round(aller / 2) : 0, ht = aller + (ret ? aller - remise : 0);
-  const ttc = Math.round(ht * 120) / 100;
-  return { optPhoto: 0, optSign: 0, kind: kind($('f-contact').value), base, maj, majLabel: st.quand === 'now' ? 'Urgent, dans l’heure' : 'Avant 8 h ou après 18 h', majAmt: aller - base, supp: 0, extraKm: 0, aller, remise, retourAmt: ret ? aller - remise : 0, ht, tvaRate: .2, tva: Math.round((ttc - ht) * 100) / 100, ttc, retour: ret };
-}
+const payLabel = () => { $('pay').textContent = 'Payer ' + eur(total()); };
+$('s-type').addEventListener('change', e => { st.type = e.target.value; st.veh = null; fitAll(); changed(); });
+$('s-quand').addEventListener('change', e => { st.quand = e.target.value; $('later').hidden = st.quand !== 'later'; fitAll(); changed(); });
+['f-date', 'f-slot', 'f-ret'].forEach(id => $(id).addEventListener('change', changed));
+$('swap').addEventListener('click', () => { st.veh = st.q.vehicule === 'voiture' ? 'scooter' : 'voiture'; changed(); });
+$('go').addEventListener('click', () => { if (st.q) return book(true); if (!st.from) return ask('from'); if (!st.to) return ask('to'); price(); });
 
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  if (st.step === 1) {
-    const bad = [], mob = mobile();
-    if (mob && st.sub === 'a') { if (!(await autoPick('from', 'a-from'))) return mark([$('a-from')]); st.sub = 'b'; return setStep(1); }
-    if (mob && st.sub === 'b') { if (!(await autoPick('to', 'a-to'))) return mark([$('a-to')]); st.sub = 'c'; return setStep(1); }
-    if (!mob) { await autoPick('from', 'a-from'); await autoPick('to', 'a-to'); }
-    if (!st.from) bad.push($('a-from')); if (!st.to) bad.push($('a-to'));
-    if (!st.type) bad.push(form.querySelector('[data-name=type]'));
-    if (st.quand === 'later' && !$('f-date').value) bad.push($('f-date'));
-    if (mark(bad)) setStep(2);
-    return;
-  }
-  if (st.step === 2) {
-    if (st.q) return setStep(3);
-    if (!kind($('f-contact').value)) return mark([$('f-contact')]);
-    const btn = $('send'); btn.disabled = true; btn.textContent = 'Calcul…';
-    const body = { from: st.from, to: st.to, type: st.type, vehicule: st.veh || (st.type === 'volumineux' ? 'voiture' : 'scooter'), quand: st.quand === 'tomorrow' ? 'later' : st.quand, date: st.quand === 'tomorrow' ? iso(tomorrow) : $('f-date').value, heure: st.quand === 'tomorrow' ? '08:00' : st.slot, creneau: st.quand === 'later' ? st.slotL : st.quand === 'tomorrow' ? 'Demain 8 h – 18 h' : '', retour: $('f-ret').checked, contact: $('f-contact').value.trim(), website: $('f-hp').value };
-    let j = null;
-    try { const r = await fetch(CONFIG.api + '/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); if ((r.headers.get('content-type') || '').includes('json')) j = await r.json(); } catch { /* démo */ }
-    btn.disabled = false;
-    if (!j) { st.demo = true; showPrice(demoQuote()); return; }
-    if (j.token) { st.demo = false; showPrice(j); return; }
-    updateBtn();
-    showMsg((j.message || j.error || 'Tarif indisponible.') + ' ' + waLink('Écrire sur WhatsApp →'));
-    return;
-  }
-  if (st.step === 3) {
-    if (!st.canal) { const g = $('f-canal'); g.classList.add('bad'); g.scrollIntoView({ block: 'center', behavior: 'smooth' }); return showMsg('Choisissez où recevoir votre confirmation : SMS, WhatsApp ou e-mail.'); }
-    if (kind($('f-cv').value) !== (st.canal === 'email' ? 'email' : 'mobile')) { mark([$('f-cv')]); $('f-cv').scrollIntoView({ block: 'center', behavior: 'smooth' }); return showMsg(st.canal === 'email' ? 'Indiquez une adresse e-mail valide pour recevoir votre confirmation.' : 'Indiquez un numéro de mobile valide pour recevoir votre confirmation.'); }
-    if (!$('f-cgv').checked) { mark([$('f-cgv').closest('.ck')]); $('f-cgv').closest('.ck').scrollIntoView({ block: 'center', behavior: 'smooth' }); return showMsg('Cochez l’acceptation des CGV pour continuer.'); }
-    if (!$('f-cons').value.trim()) { $('nocons').hidden = false; $('nc-ok').focus(); return; }
-    $('msg').classList.add('hidden'); setStep(4); return;
-  }
-  if (st.step === 4) return;
-  // étape 5 : paiement
-  const k = st.q.kind, bad = [];
-  if (needTel() && (st.canal === 'email' ? $('f-telc').value.replace(/\D/g, '').length < 10 : kind($('f-telc').value) !== 'mobile')) bad.push($('f-telc'));
-  if (needMail() && kind($('f-mailf').value) !== 'email') bad.push($('f-mailf'));
-  if (st.fact === 'societe') { if ($('f-soc').value.trim().length < 2) bad.push($('f-soc')); if ($('f-socadr').value.trim().length < 5) bad.push($('f-socadr')); if (kind($('f-socmail').value) !== 'email') bad.push($('f-socmail')); }
-  if (!mark(bad)) return;
-  if (st.demo) return showMsg('Mode démo : le paiement en ligne n’est pas encore activé.');
-  const btn = $('send'); btn.disabled = true; btn.textContent = 'Redirection vers le paiement…';
-  try {
-    const r = await fetch(CONFIG.api + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: st.q.token, fact: st.fact, nom: $('f-nom').value, adresse: $('f-adr').value, email_facture: '', societe: $('f-soc').value, soc_adresse: $('f-socadr').value, soc_email: $('f-socmail').value, tel_coursier: st.canal === 'email' ? $('f-telc').value : $('f-cv').value.trim(), email_suivi: st.canal === 'email' ? $('f-cv').value.trim() : st.fact === 'societe' ? $('f-socmail').value : '', canal: st.canal, consignes: $('f-cons').value, photo: $('f-photo').checked, signature: $('f-sign').checked, cgv: true }) });
-    const j = await r.json().catch(() => ({}));
-    if (r.ok && j.url) { try { sessionStorage.setItem('ae_canal', st.canal); sessionStorage.setItem('ae_dest', $('f-cv').value.trim()); } catch {} location.href = j.url; return; }
-    showMsg((j.message || j.error || 'Paiement indisponible.') + ' ' + waLink('Écrire sur WhatsApp →'));
-  } catch { showMsg('Paiement indisponible. ' + waLink('Écrire sur WhatsApp →')); }
-  btn.disabled = false; updateBtn();
+// --- choix d'une adresse ---
+const dlg = $('dlg'), inp = $('q'), ul = $('sugg'); let field = 'from', items = [], sel = -1, tq = 0, sq = 0;
+function ask(k) { field = k; $('dt').textContent = k === 'from' ? 'Où récupère-t-on ?' : 'Où livre-t-on ?'; inp.value = st[k] ? st[k].label : ''; draw([]); if (!dlg.open) dlg.showModal(); inp.focus(); inp.select(); }
+$('p-from').addEventListener('click', () => ask('from')); $('p-to').addEventListener('click', () => ask('to'));
+function draw(list, none) {
+  items = list; sel = -1; ul.textContent = ''; inp.setAttribute('aria-expanded', list.length > 0); inp.removeAttribute('aria-activedescendant');
+  list.forEach((p, i) => { const li = document.createElement('li'); li.id = 'o' + i; li.setAttribute('role', 'option'); li.textContent = p.label; li.addEventListener('click', () => choose(i)); ul.append(li); });
+  if (none) { const li = document.createElement('li'); li.className = 'none'; li.textContent = none; ul.append(li); }
+}
+async function choose(i) {
+  const p = items[i]; if (!p) return; let r = null;
+  try { r = await resolve(p); } catch { /* adresse illisible */ }
+  if (!r || !r.city) return draw(items, 'Adresse incomplète : précisez le numéro, la rue et la ville.');
+  st[field] = r; paint();
+  if (field === 'from' && !st.to) return ask('to');
+  if (field === 'to' && !st.from) return ask('from');
+  dlg.close(); changed();
+}
+const look = async () => { const q = inp.value.trim(), n = ++sq; if (q.length < 3) return draw([]); const l = await suggest(q); if (n === sq) draw(l, l.length ? '' : 'Adresse introuvable dans les Alpes-Maritimes, le Var ou à Monaco. Essayez le numéro et la rue, par exemple « 58 boulevard de la Croisette Cannes ».'); };
+inp.addEventListener('input', () => { sq++; clearTimeout(tq); tq = setTimeout(look, 220); });
+inp.addEventListener('keydown', async e => {
+  const lis = [...ul.querySelectorAll('[role=option]')];
+  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && lis.length) { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + lis.length) % lis.length; lis.forEach((l, i) => { l.classList.toggle('on', i === sel); l.setAttribute('aria-selected', i === sel); }); lis[sel].scrollIntoView({ block: 'nearest' }); inp.setAttribute('aria-activedescendant', 'o' + sel); }
+  if (e.key === 'Enter') { e.preventDefault(); clearTimeout(tq); if (!items.length) await look(); choose(Math.max(sel, 0)); }
 });
-setStep(1, true);
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) e.target.closest('dialog').close();
+  if (e.target.tagName === 'DIALOG') e.target.close();
+  if (e.target.closest('[data-ment]')) { e.preventDefault(); $('mentions').showModal(); }
+});
+
+// --- réservation : un seul écran ---
+function book(on) {
+  $('ask').hidden = on; $('book').hidden = !on;
+  if (on) {
+    const d = $('f-date').value ? new Date($('f-date').value + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+    $('su1').textContent = st.from.city + ' → ' + st.to.city + ($('f-ret').checked ? ', aller-retour' : '');
+    $('su2').textContent = $('s-type').selectedOptions[0].text.replace(/^u/, 'U') + ' ' + $('veh').textContent + ', ' + (st.quand === 'later' ? d + ', ' + $('f-slot').selectedOptions[0].text.replace(', majoré', '') : $('s-quand').selectedOptions[0].text);
+    history.pushState({ book: 1 }, ''); $('n1').focus({ preventScroll: true });
+  } else { fitAll(); }
+  scrollTo(0, 0);
+}
+$('mod').addEventListener('click', () => history.back());
+addEventListener('popstate', () => { if (!$('book').hidden) book(false); });
+$('canal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.canal = b.dataset.v; $('canal').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); mailLabel(); });
+$('f-soc').addEventListener('change', e => { $('soc').hidden = !e.target.checked; mailLabel(); });
+const mailReq = () => st.canal === 'email' || $('f-soc').checked;
+const mailLabel = () => { $('ml').textContent = st.canal === 'email' ? 'E-mail, pour le suivi et la facture' : $('f-soc').checked ? 'E-mail, pour la facture' : 'E-mail, pour la facture (facultatif)'; };
+['f-photo', 'f-sign'].forEach(id => $(id).addEventListener('change', payLabel));
+$('bf').addEventListener('input', e => e.target.classList.remove('bad'));
+$('cgv').addEventListener('change', () => $('cgvl').classList.remove('bad'));
+$('bf').addEventListener('submit', async e => {
+  e.preventDefault(); say($('bmsg'), '');
+  const v = id => $(id).value.trim(), bad = [], digits = s => s.replace(/\D/g, '').length, soc = $('f-soc').checked, mail = v('mail');
+  // téléphone : mobile obligatoire pour SMS et WhatsApp, fixe accepté si le suivi se fait par e-mail
+  if (st.canal === 'email' ? !['mobile', 'fixe'].includes(kind(v('tel'))) : kind(v('tel')) !== 'mobile') bad.push('tel');
+  if ((mailReq() || mail) && kind(mail) !== 'email') bad.push('mail');
+  if (soc && v('soc-n').length < 2) bad.push('soc-n');
+  if (soc && v('soc-a').length < 5) bad.push('soc-a');
+  for (const t of ['t1', 't2']) if (v(t) && digits(v(t)) < 10) bad.push(t);
+  bad.forEach(id => $(id).classList.add('bad'));
+  if (!$('cgv').checked) $('cgvl').classList.add('bad');
+  if (bad.length || !$('cgv').checked) { (bad.length ? $(bad[0]) : $('cgv')).focus(); $('bmsg').hidden = false; $('bmsg').textContent = bad.length ? 'Merci de corriger les champs en rouge.' : 'Cochez l’acceptation des CGV pour payer.'; return; }
+  const btn = $('pay'); btn.disabled = true; btn.textContent = 'Redirection vers le paiement…';
+  const qui = (l, n, t) => (n || t) ? l + ' : ' + [n, t].filter(Boolean).join(', ') : '';
+  const consignes = [qui('Départ', v('n1'), v('t1')), qui('Arrivée', v('n2'), v('t2')), v('cons')].filter(Boolean).join(' · ');
+  try {
+    const r = await fetch(CONFIG.api + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: st.q.token, fact: soc ? 'societe' : mail ? 'moi' : 'aucune', nom: '', adresse: '', societe: v('soc-n'), soc_adresse: v('soc-a'), soc_email: soc ? mail : '', tel_coursier: v('tel'), email_suivi: mail, canal: st.canal, consignes, dest: v('n2'), tel_dest: v('t2'), photo: $('f-photo').checked, signature: $('f-sign').checked, cgv: true }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.url) { try { sessionStorage.setItem('ae_canal', st.canal); sessionStorage.setItem('ae_dest', st.canal === 'email' ? mail : v('tel')); } catch { /* navigation privée */ } location.href = j.url; return; }
+    say($('bmsg'), j.message || j.error || 'Paiement indisponible.');
+  } catch { say($('bmsg'), 'Paiement indisponible.'); }
+  btn.disabled = false; payLabel();
+});
+addEventListener('pageshow', e => { if (e.persisted) { $('pay').disabled = false; payLabel(); } }); // retour depuis la page de paiement
+paint(); mailLabel();
+if (location.hash === '#mentions') $('mentions').showModal();
 }
 </script>
 </body>

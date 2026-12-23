@@ -1,6 +1,6 @@
 // POST /api/checkout : vérifie le devis signé, la facturation et les consignes, puis crée le paiement.
 // SumUp (lien de paiement hébergé, débit immédiat) si SUMUP_API_KEY est présent ; sinon Stripe (ancienne voie, carte réservée).
-import { json, loadRules, verify, screen, contactKind, markStep2, updateRow } from '../../lib/core.js';
+import { json, loadRules, verify, screen, contactKind, markStep2, updateRow, logRow, stamp } from '../../lib/core.js';
 
 const txt = (v, n = 200) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
 const digits = s => String(s || '').replace(/\D/g, '');
@@ -14,7 +14,7 @@ export async function onRequestPost({ request, env }) {
 
   const bad = [];
   if (!b.cgv) bad.push('acceptation des CGV');
-  if (d.kind === 'email' && digits(b.tel_coursier).length < 10) bad.push('votre téléphone');
+  if (d.kind !== 'mobile' && d.kind !== 'fixe' && digits(b.tel_coursier).length < 10) bad.push('votre téléphone');
   const canal = ['sms', 'whatsapp', 'email'].includes(b.canal) ? b.canal : '';
   const mobileOk = v => contactKind(v) === 'mobile';
   if (!canal) bad.push('le canal de confirmation');
@@ -24,6 +24,17 @@ export async function onRequestPost({ request, env }) {
   if (soc && (txt(b.societe).length < 2 || txt(b.soc_adresse).length < 5 || contactKind(b.soc_email) !== 'email')) bad.push('raison sociale, adresse et e-mail de la société');
   if (bad.length) return json({ error: 'À compléter : ' + [...new Set(bad)].join(', ') + '.' }, 400);
 
+  // Prix affiché sans contact : les listes de blocage se vérifient ici, puis la ligne de la commande est créée dans « Demandes ».
+  if (!d.kind) {
+    const quand = d.quand === 'later' ? `Le ${d.date} ${d.creneau || d.heure}` : d.quand === 'now' ? 'Urgent, dans l\'heure' : 'Aujourd\'hui 8 h – 18 h';
+    const type = { pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' }[d.type] + (d.vehicule === 'voiture' ? ' · voiture' : ' · scooter');
+    const row = [stamp(), 'Prospect', '', '', telC, txt(b.email_suivi), '', d.zoneFrom, d.zoneTo, type, quand, d.retour ? 'Oui' : 'Non', d.ttc, d.from.label, d.to.label, d.date, d.heure, txt(b.dest, 100), txt(b.tel_dest, 30), '', d.idKey, '', d.id];
+    try {
+      const rules = await loadRules(env);
+      for (const contact of [telC, txt(b.email_suivi)].filter(Boolean)) { const s = screen(rules, { contact }); if (!s.ok) { row[1] = 'Bloquée'; row[2] = s.why; await logRow(env, row); return json({ blocked: true, message: 'Pour cette commande, notre équipe vous répond directement sur WhatsApp.' }); } }
+    } catch { /* règles indisponibles : on continue */ }
+    await logRow(env, row);
+  }
   if (soc) {
     try { const rules = await loadRules(env); const s = screen(rules, { contact: b.soc_email, societe: b.societe }); if (!s.ok) { await updateRow(env, d.id, { B: 'Bloquée', C: s.why, D: txt(b.societe, 100) }); return json({ blocked: true, message: 'Pour cette commande, notre équipe vous répond directement sur WhatsApp.' }); } } catch { /* règles indisponibles : on continue */ }
   }

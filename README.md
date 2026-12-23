@@ -5,7 +5,8 @@ Réglages dans `index.html` : objet `CONFIG` (numéro WhatsApp, adresse Formspre
 
 ## Commande en ligne : fonctionnement
 
-- Le formulaire (index.html) envoie les adresses, le type, le créneau et le mobile ou l'e-mail à `/api/quote`.
+- L'accueil (index.html) est une phrase à compléter : type, départ, arrivée, moment. Dès que les deux adresses sont choisies, il interroge `/api/quote` et affiche le prix, sans demander de contact. Un seul écran demande ensuite les informations utiles au coursier, puis `/api/checkout`.
+- Sans contact, l'anti-scan suit seulement la connexion (`antiscanIp`, plafond « Trajets différents maximum par connexion internet » du Sheet). Demandes : une ligne « Prix vu » par nouveau trajet, puis la ligne de la commande au moment du paiement.
 - `functions/api/quote.js` lit les règles dans le Google Sheet « Tarifs et règles » (copie gardée 5 min), détecte les zones, calcule le prix (supplément si la route réelle dépasse la médiane), applique l'anti-scan et note la demande dans l'onglet Demandes. Il renvoie un devis signé : le navigateur ne peut pas modifier le prix.
 - `functions/api/checkout.js` vérifie le devis signé et crée le lien de paiement SumUp (débit immédiat). Stripe reste en secours si seules les clés Stripe sont présentes.
 - Avant de payer, le client choisit où recevoir sa confirmation (SMS, WhatsApp ou e-mail) : colonne X « Canal » de l'onglet Demandes.
@@ -13,7 +14,7 @@ Réglages dans `index.html` : objet `CONFIG` (numéro WhatsApp, adresse Formspre
 - /cotation affiche les courses en cours (`functions/api/cote-courses.js`) : adresses ouvrant Waze, 5 étapes (paiement validé, en route, récupéré, livré, relance avis). Chaque étape ouvre WhatsApp avec le texte prêt, copie le texte du SMS, ou envoie l'e-mail (Gmail branché) ; le statut et l'heure sont notés dans le Sheet (colonnes B et Y « Suivi »).
 - `functions/api/stripe-webhook.js` : ancienne voie Stripe, inutilisée.
 - `lib/core.js` contient le calcul et les protections.
-- Sans serveur (GitHub Pages), le formulaire passe en mode démo : prix indicatif, paiement désactivé.
+- Sans serveur, l'accueil affiche un message avec un lien WhatsApp à la place du prix.
 
 ## Mise en route sur Cloudflare Pages
 
