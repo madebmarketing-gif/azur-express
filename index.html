@@ -132,7 +132,7 @@ dialog::backdrop{background:rgba(6,29,69,.72)}
 .sugg li.on,.sugg li:hover{background:#edf2f8}.sugg li.none{cursor:default;font-weight:500;background:none}
 #mentions .db{max-height:70vh;overflow-y:auto}
 @media (max-width:640px){#dlg{margin:0;width:100%;height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top)}.sugg{max-height:60dvh}}
-@media (max-width:760px){.act{flex-flow:row wrap;align-items:center;gap:8px 18px}.pr b{font-size:54px}.go{flex:1 1 150px;padding:0 16px}.act .ck{flex-basis:100%}#ask{padding-bottom:10px}.faq summary{min-height:46px;font-size:16px}.faq details>div{padding-bottom:12px;font-size:15px;line-height:1.45}.fl{padding:6px 0;gap:0 20px}.fl a,.fl button{min-height:34px}}
+@media (max-width:760px){.act{flex-flow:row wrap;align-items:center;gap:8px 18px}.pr b{font-size:54px}.act .go{flex:1 1 150px;padding:0 16px}.act .ck{flex-basis:100%}#ask{padding-bottom:10px}.faq summary{min-height:46px;font-size:16px}.faq details>div{padding-bottom:12px;font-size:15px;line-height:1.45}.fl{padding:6px 0;gap:0 20px}.fl a,.fl button{min-height:34px}}
 /* la carte des délais seulement si l'écran a la place : la réponse tient sur un écran */
 @media (max-height:819px){.faq img{display:none}}
 @media (min-width:761px){
@@ -168,7 +168,7 @@ dialog::backdrop{background:rgba(6,29,69,.72)}
   <section class="wrap" id="ask">
     <h1 class="say"><span class="ln">J’envoie <span class="pick"><span class="blank" aria-hidden="true">un colis</span><select id="s-type" aria-label="Type d’envoi"><option value="pli">un pli</option><option value="colis" selected>un colis</option><option value="volumineux">un gros volume</option></select></span></span>
     <span class="ln">de <button type="button" class="blank empty" id="p-from" aria-haspopup="dialog">où&nbsp;?</button> <span class="to">à <button type="button" class="blank empty" id="p-to" aria-haspopup="dialog">où&nbsp;?</button></span></span>
-    <span class="ln"><span class="pick"><span class="blank" aria-hidden="true">en scooter</span><select id="s-veh" aria-label="Véhicule"><option value="scooter" selected>en scooter</option><option value="voiture">en voiture</option></select></span> <span class="pick"><span class="blank" aria-hidden="true">aujourd’hui</span><select id="s-quand" aria-label="Quand"><option value="now">dans l’heure</option><option value="today" selected>aujourd’hui</option><option value="later">plus tard</option></select></span></span></h1>
+    <span class="ln">en&nbsp;<span class="pick"><span class="blank" aria-hidden="true">scooter</span><select id="s-veh" aria-label="Véhicule"><option value="scooter" selected>scooter</option><option value="voiture">voiture</option></select></span> <span class="pick"><span class="blank" aria-hidden="true">aujourd’hui</span><select id="s-quand" aria-label="Quand"><option value="now">dans l’heure</option><option value="today" selected>aujourd’hui</option><option value="later">plus tard</option></select></span></span></h1>
     <div class="later" id="later" hidden><label class="f">Jour<input type="date" id="f-date"></label><label class="f">Créneau<select id="f-slot"><option value="07:00">Avant 8 h, majoré</option><option value="08:00">8 h – 10 h</option><option value="10:00" selected>10 h – 12 h</option><option value="12:00">12 h – 14 h</option><option value="14:00">14 h – 16 h</option><option value="16:00">16 h – 18 h</option><option value="19:00">Après 18 h, majoré</option></select></label></div>
     <p class="addr" id="addr"></p>
     <div class="act">
@@ -466,7 +466,7 @@ function book(on) {
   if (on) {
     const d = $('f-date').value ? new Date($('f-date').value + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
     $('su1').textContent = st.from.city + ' → ' + st.to.city + ($('f-ret').checked ? ', aller-retour' : '');
-    $('su2').textContent = $('s-type').selectedOptions[0].text.replace(/^u/, 'U') + ' ' + $('s-veh').selectedOptions[0].text + ', ' + (st.quand === 'later' ? d + ', ' + $('f-slot').selectedOptions[0].text.replace(', majoré', '') : $('s-quand').selectedOptions[0].text);
+    $('su2').textContent = $('s-type').selectedOptions[0].text.replace(/^u/, 'U') + ' en ' + $('s-veh').selectedOptions[0].text + ', ' + (st.quand === 'later' ? d + ', ' + $('f-slot').selectedOptions[0].text.replace(', majoré', '') : $('s-quand').selectedOptions[0].text);
     history.pushState({ book: 1 }, ''); $('n1').focus({ preventScroll: true });
   } else { fitAll(); }
   scrollTo(0, 0);
