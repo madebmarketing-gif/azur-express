@@ -27,7 +27,7 @@ button,summary,select{cursor:pointer}
 .hero{position:relative;background:var(--yel);overflow:hidden}
 .bg{position:absolute;inset:0;width:100%;height:100%}
 .city{opacity:.2;fill:var(--navy);font:700 19px Inter,system-ui,sans-serif}.city.off{visibility:hidden}
-.trace{opacity:.3}.engin,.client{opacity:.8}
+.trace,.engin,.client{opacity:.3}
 /* téléphone : une fois le prix affiché, plus de scooter sous les textes */
 .hero:has(#pr:not([hidden])) .bg-m :is(.moto,.client){visibility:hidden}
 .bg-l{display:none;overflow:visible;height:calc(100% - 80px)}
@@ -373,10 +373,10 @@ const ROUTES = {
   'Carros': [[905, 510], [955, 440], [1000, 370], [1002, 280], [1045, 222], [1128, 213]],
   'Monaco': [[905, 510], [955, 440], [1005, 380], [1070, 318], [1200, 235], [1320, 190], [1413, 224]]
 };
-// [véhicule, ville, heure de départ en ms, dépassement : part du trajet où il se range et durée de la pause]. Les heures sont calées pour que les deux véhicules ne se chevauchent jamais.
+// [véhicule, ville, heure de départ en ms]. Les heures sont calées pour que les deux véhicules ne se chevauchent jamais.
 const COURSES = [
-  ['scoot', 'Nice', 0], ['auto', 'Saint-Tropez', 4850, [.45, 3750]], ['scoot', 'Saint-Tropez', 6600], ['scoot', 'Grasse', 16000], ['scoot', 'Antibes', 22100], ['auto', 'Mandelieu', 25000], ['scoot', 'Sophia', 30750],
-  ['auto', 'Carros', 35150], ['scoot', 'Aéroport', 36850], ['auto', 'Monaco', 42450], ['scoot', 'Fréjus', 44250], ['scoot', 'Draguignan', 50950, [.62, 5000]], ['auto', 'Draguignan', 52550], ['scoot', 'Fayence', 65400]
+  ['scoot', 'Nice', 0], ['auto', 'Saint-Tropez', 1550], ['scoot', 'Saint-Tropez', 6950], ['scoot', 'Grasse', 16300], ['scoot', 'Antibes', 22400], ['auto', 'Mandelieu', 25350], ['scoot', 'Sophia', 31100],
+  ['auto', 'Carros', 35550], ['scoot', 'Aéroport', 37200], ['auto', 'Monaco', 42800], ['scoot', 'Fréjus', 44550], ['scoot', 'Draguignan', 51550], ['auto', 'Draguignan', 55200], ['scoot', 'Fayence', 59950]
 ];
 // les clients, à tour de rôle : haut, peau, cheveux, coiffure
 const CLIENTS = [
@@ -391,17 +391,17 @@ function tournee(svg, u, dx0, dy0, taille, gras) { // u : une unité de carte da
   const moto = svg.querySelector('.moto'), z = taille * u, pas = 34 * gras * u, trait = { fill: 'none', stroke: '#061d45', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
   const noms = {}; svg.querySelectorAll('.city').forEach(c => { noms[{ 'Sophia Antipolis': 'Sophia', 'Nice aéroport': 'Aéroport' }[c.textContent] || c.textContent] = c; });
   // une route courbe par course, avec son horaire : départ et arrivée en douceur, arrêt à l'entrée de la ville
-  const courses = COURSES.map(([v, nom, t, range]) => {
+  const courses = COURSES.map(([v, nom, t]) => {
     const P = [[876, 566], ...ROUTES[nom]].map(q => [q[0] * u + dx0, q[1] * u + dy0]); let d = `M${P[0][0]} ${P[0][1]}`;
     for (let i = 0; i < P.length - 1; i++) { const a = P[i - 1] || P[i], b = P[i], c = P[i + 1], e = P[i + 2] || c, k = 5.5; d += `C${b[0] + (c[0] - a[0]) / k} ${b[1] + (c[1] - a[1]) / k} ${c[0] - (e[0] - b[0]) / k} ${c[1] - (e[1] - b[1]) / k} ${c[0]} ${c[1]}`; }
-    const route = el('path', { d, fill: 'none', stroke: 'none' }, moto), but = P[P.length - 1]; let L = route.getTotalLength(); const ecart = nom === 'Saint-Tropez' ? 90 * u : 45 * z, ms = l => 1100 + l / u * (v === 'auto' ? 4.6 : 4), a = range ? range[0] : 1;
+    const route = el('path', { d, fill: 'none', stroke: 'none' }, moto), but = P[P.length - 1]; let L = route.getTotalLength(); const ecart = nom === 'Saint-Tropez' ? 90 * u : 45 * z, ms = l => 1100 + l / u * (v === 'auto' ? 4.6 : 4);
     while (Math.abs(route.getPointAtLength(L).x - but[0]) < ecart) L -= 2 * u;
-    const t1 = ms(L * a), t2 = t1 + (range ? range[1] : 0), dur = range ? t2 + ms(L * (1 - a)) : t1;
-    return { v, nom, t, d, route, L, a, t1, t2, dur, fin: t + 500 + dur + 3150, but };
+    const dur = ms(L);
+    return { v, nom, t, d, route, L, dur, fin: t + 500 + dur + 3150, but };
   });
-  const T = Math.max(...courses.map(c => c.fin)) + 600, lisse = p => .5 - Math.cos(Math.PI * borne(p, 0, 1)) / 2;
-  // où en est une course x ms après son départ : distance, vitesse de 0 à 1, écart sur le bas-côté
-  const etat = (c, x) => { const [p, l0, l1] = x < c.t2 ? [x / c.t1, 0, c.a] : [(x - c.t2) / (c.dur - c.t2), c.a, 1]; return { l: c.L * (l0 + (l1 - l0) * lisse(p)), v: Math.sin(Math.PI * borne(p, 0, 1)), cote: c.a < 1 ? lisse((x - c.t1 + 700) / 700) * lisse((c.t2 + 700 - x) / 700) : 0 }; };
+  const T = Math.max(...courses.map(c => c.fin)) + 600;
+  // où en est une course x ms après son départ : distance et vitesse de 0 à 1
+  const etat = (c, x) => { const p = borne(x / c.dur, 0, 1); return { l: c.L * (.5 - Math.cos(Math.PI * p) / 2), v: Math.sin(Math.PI * p) }; };
   const vehicules = ['scoot', 'auto'].map(v => {
     const id = v + svg.classList[1], masque = el('mask', { id, maskUnits: 'userSpaceOnUse', x: -4000, y: -4000, width: 9000, height: 9000 }, moto), rideau = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 60 * u }, masque);
     const traits = el('path', { ...trait, 'stroke-width': 7 * gras * u, 'stroke-dasharray': `${pas * .53} ${pas * .47}`, mask: `url(#${id})` }, el('g', { class: 'trace' }, moto));
@@ -421,13 +421,13 @@ function tournee(svg, u, dx0, dy0, taille, gras) { // u : une unité de carte da
     for (const m of vehicules) {
       const c = m.courses.find(c => n >= c.t && n < c.fin); for (const e of [m.engin, m.traits, m.g]) e.setAttribute('opacity', 0);
       if (!c) { m.cours = null; continue; }
-      const x = n - c.t - 500, neuf = c !== m.cours, reste = c.fin - n, { l, v, cote } = etat(c, x);
+      const x = n - c.t - 500, neuf = c !== m.cours, reste = c.fin - n, { l, v } = etat(c, x);
       if (neuf) { m.cours = c; const [t, p, ch, d] = CLIENTS[courses.indexOf(c) % 4]; m.haut.setAttribute('fill', t); m.bras.setAttribute('stroke', t === '#ffffff' ? p : t); m.tete.setAttribute('fill', p); m.mains.forEach(q => q.setAttribute('fill', p)); m.cheveux.setAttribute('fill', ch); m.cheveux.setAttribute('d', d); [m.rideau, m.traits].forEach(e => e.setAttribute('d', c.d)); m.rideau.setAttribute('stroke-dasharray', `${c.L} ${c.L * 2}`); }
       const q = c.route.getPointAtLength(l), r1 = c.route.getPointAtLength(Math.max(0, l - 6 * u)), r2 = c.route.getPointAtLength(l + 6 * u), dx = r2.x - r1.x, dy = r2.y - r1.y;
-      const s = Math.abs(dx) > 1.5 * u ? (dx < 0 ? -1 : 1) : m.sens, i = borne(Math.atan2(dy, Math.abs(dx)) * 43, -28, 28) * (1 - cote), haut = cote * (m.v === 'auto' ? 160 : 150) * z;
+      const s = Math.abs(dx) > 1.5 * u ? (dx < 0 ? -1 : 1) : m.sens, i = borne(Math.atan2(dy, Math.abs(dx)) * 43, -28, 28);
       if (neuf) { m.sens = s; m.pente = i; } else { m.sens += (s - m.sens) * f; m.pente += (i - m.pente) * f; }
       m.engin.setAttribute('opacity', borne((x + 500) / 400, 0, 1) * borne((c.dur + 650 - x) / 350, 0, 1)); m.traits.setAttribute('opacity', borne(reste / 500, 0, 1));
-      m.engin.setAttribute('transform', `translate(${q.x} ${q.y - 3 * u - haut}) scale(${(Math.abs(m.sens) < .12 ? .12 : Math.abs(m.sens)) * (m.sens < 0 ? -1 : 1) * z} ${z}) rotate(${m.pente}) translate(-61 -97)`);
+      m.engin.setAttribute('transform', `translate(${q.x} ${q.y - 3 * u}) scale(${(Math.abs(m.sens) < .12 ? .12 : Math.abs(m.sens)) * (m.sens < 0 ? -1 : 1) * z} ${z}) rotate(${m.pente}) translate(-61 -97)`);
       m.caisse.setAttribute('transform', `translate(0 ${Math.sin(temps / 85) * 2.2 * v}) rotate(${Math.sin(temps / 170) * 1.4 * v - (m.v === 'auto' ? 1 : 2.5) * v} 24 82)`); // suspension
       m.roues.forEach(([a, e]) => e.setAttribute('transform', `rotate(${l / z / 15 * 57.3} ${a} 82)`));
       m.vent.forEach(w => { const p = (temps / 520 + w.phase) % 1, a = -12 - p * 46, k = w.long * v * Math.sin(Math.PI * p); w.e.setAttribute('d', `M${a} ${w.y}H${a - k}`); w.e.setAttribute('opacity', v * Math.sin(Math.PI * p)); }); // traits de vitesse
