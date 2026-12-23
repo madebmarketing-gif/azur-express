@@ -344,7 +344,7 @@ if (document.fonts) document.fonts.ready.then(cities);
 const TRAJETS = [
   ['Nice', [876, 566], [1023, 500], [1049, 365], [1203, 288]],
   ['Saint-Tropez', [876, 566], [690, 690], [542, 801], [431, 930], [370, 1017], [292, 1083], [373, 1084]],
-  ['Fayence', [876, 566], [740, 545], [590, 465], [445, 435]],
+  ['Fayence', [876, 566], [740, 562], [590, 512], [445, 435]],
   ['Grasse', [876, 566], [800, 470], [751, 371]]
 ];
 const borne = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -376,14 +376,14 @@ function scooter(svg, u, dx0, dy0, taille, gras) { // u : une unité de carte da
     caisse.setAttribute('transform', `translate(0 ${Math.sin(temps / 85) * 2.2 * v}) rotate(${Math.sin(temps / 170) * 1.4 * v - 2.5 * v} 24 82)`); // suspension
     roues.forEach(([c, e]) => e.setAttribute('transform', `rotate(${l / z / 15 * 57.3} ${c} 82)`));
     vent.forEach(w => { const p = (temps / 520 + w.phase) % 1, a = -10 - p * 46, n = w.long * v * Math.sin(Math.PI * p); w.e.setAttribute('d', `M${a} ${w.y}H${a - n}`); w.e.setAttribute('opacity', v * Math.sin(Math.PI * p)); }); // traits de vitesse
-    rideau.setAttribute('stroke-dashoffset', j.L - Math.max(0, Math.floor((l - 20 * u) / pas) * pas - 5 * gras * u));
+    rideau.setAttribute('stroke-dashoffset', j.L - Math.max(0, Math.floor((l - 20 * z) / pas) * pas - 5 * gras * u));
     noms.Cannes.style.opacity = .2 + .75 * borne((x + 500) / 300, 0, 1) * borne((700 - x) / 500, 0, 1);
     trajets.forEach(k => { noms[k.nom].style.opacity = k === j ? .2 + .75 * borne((x - j.dur + 250) / 250, 0, 1) * borne((reste - 200) / 500, 0, 1) : .2; });
   };
 }
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const pret = {}, large = matchMedia('(min-width:761px)'); let visible = true, prevu = 0;
-  const image = t => { prevu = 0; if (!visible) return; const k = large.matches ? 'bg-l' : 'bg-m'; pret[k] = pret[k] || (large.matches ? scooter(document.querySelector('.bg-l'), .62, 520, -4, 1.05, 1) : scooter(document.querySelector('.bg-m'), 1, 0, 0, 1.1, 1.35)); pret[k](t); prevu = requestAnimationFrame(image); };
+  const image = t => { prevu = 0; if (!visible) return; const k = large.matches ? 'bg-l' : 'bg-m'; pret[k] = pret[k] || (large.matches ? scooter(document.querySelector('.bg-l'), .62, 520, -4, .55, .75) : scooter(document.querySelector('.bg-m'), 1, 0, 0, .85, 1.2)); pret[k](t); prevu = requestAnimationFrame(image); };
   new IntersectionObserver(e => { visible = e[e.length - 1].isIntersecting; if (visible && !prevu) prevu = requestAnimationFrame(image); }).observe($('ask'));
 }
 
