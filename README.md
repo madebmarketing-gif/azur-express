@@ -16,6 +16,14 @@ Réglages dans `index.html` : objet `CONFIG` (numéro WhatsApp, adresse Formspre
 - `lib/core.js` contient le calcul et les protections.
 - Sans serveur, l'accueil affiche un message avec un lien WhatsApp à la place du prix.
 
+## Page transporteurs (B2B)
+
+- `transporteurs.html` (adresse /transporteurs) : phrase à compléter, prix HT, remplacement de tournée, réservation d'un rappel. Les prix demi-journée et journée sont écrits dans la page.
+- `functions/api/transporteurs.js` : prix de la phrase (même grille et mêmes majorations que l'accueil), créneaux libres (jours ouvrés, de 7 h à 19 h, un appel par heure, au moins 1 h à l'avance), réservation, compteur de clics.
+- Onglets créés tout seuls dans le Sheet au premier usage : « Rappels transporteurs » (changer le statut « À rappeler » libère le créneau) et « Clics transporteurs » (aucun nom, aucune adresse IP).
+- Liens à mettre dans les mails : `/transporteurs?m=1`, `?m=2`, `?m=3`. Le même lien pour tous les destinataires : ne jamais y ajouter un identifiant de personne.
+- Chaque réservation envoie une alerte Telegram ; sans Telegram, un e-mail si les variables GMAIL_* sont remplies ; sinon elle n'apparaît que dans le Sheet.
+
 ## Mise en route sur Cloudflare Pages
 
 Variables à ajouter (Paramètres → Variables et secrets) :
