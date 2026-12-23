@@ -16,7 +16,7 @@ export async function onRequestPost({ request, env }) {
   if (b.quand === 'later') { const m = minutesAvant(b.date, b.heure); if (m < 45) return json({ error: m < 0 ? 'Cette heure est passée : choisissez-en une autre.' : 'Pour un départ si proche, choisissez « dans l’heure ».' }, 400); }
   // arrêts ajoutés : mêmes limites et même calcul que la calculette interne (2 prises en charge et 2 livraisons en plus au maximum)
   const extras = l => (Array.isArray(l) ? l : []).slice(0, 3).map(place), extraFrom = extras(b.extraFrom), extraTo = extras(b.extraTo);
-  if (extraFrom.length > 2 || extraTo.length > 2) return json({ blocked: true, message: 'Au-delà de 3 prises en charge ou de 3 livraisons, le prix se fait sur mesure.' });
+  if (extraFrom.length > 2 || extraTo.length > 2) return json({ blocked: true, message: 'Au-delà de 2 arrêts après le départ ou de 2 après l’arrivée, le prix se fait sur mesure.' });
   if ([...extraFrom, ...extraTo].some(p => !p?.city)) return json({ error: 'Arrêt incomplet : choisissez une adresse dans la liste.' }, 400);
   const anon = !b.contact; // accueil : le prix s'affiche avant de demander un contact
   const kind = anon ? null : contactKind(b.contact);

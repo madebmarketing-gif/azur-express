@@ -232,7 +232,7 @@ dialog::backdrop{background:rgba(6,29,69,.72)}
   <a class="back" href="#tarif"><svg aria-hidden="true" width="26" height="16" viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14L15 4l11 10"/></svg>Retour au tarif</a>
 </div>
 
-<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button type="button" class="x" data-close aria-label="Fermer">×</button></div><div class="db"><div class="seg" id="dst" role="group" aria-label="Que fait-on à cet arrêt ?" hidden><button type="button" data-v="xf" aria-pressed="false">On récupère</button><button type="button" data-v="xt" aria-pressed="true">On livre</button></div><input id="q" type="text" autocomplete="off" enterkeyhint="done" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="sugg" aria-labelledby="dt"><ul class="sugg" id="sugg" role="listbox"></ul></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button type="button" class="x" data-close aria-label="Fermer">×</button></div><div class="db"><div class="seg" id="dst" role="group" aria-label="À quel moment ?" hidden><button type="button" data-v="xf" aria-pressed="false">Après le départ</button><button type="button" data-v="xt" aria-pressed="true">Après l’arrivée</button></div><input id="q" type="text" autocomplete="off" enterkeyhint="done" placeholder="Adresse, hôtel, port…" role="combobox" aria-expanded="false" aria-controls="sugg" aria-labelledby="dt"><ul class="sugg" id="sugg" role="listbox"></ul></div></dialog>
 <dialog id="mentions" aria-label="Mentions légales et CGV"><div class="dh"><h2>Mentions légales et CGV</h2><button type="button" class="x" data-close aria-label="Fermer">×</button></div><div class="db"><p>Azur Express Delivery, EURL au capital de [CAPITAL] €, siège à Cannes, SIREN [SIREN]. Inscription au registre des transporteurs en cours. Directrice de la publication : [NOM]. Hébergeur : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
         <p>Annulation : remboursement intégral jusqu'à 1 h avant l'heure de prise en charge ; à moins d'1 h, la course reste due.</p>
         <p class="mut">Conditions générales de vente : [CGV À INTÉGRER], dont la clause d'indexation gazole et les limites de responsabilité du contrat type.</p></div></dialog>
@@ -316,7 +316,7 @@ function kind(s) {
 
 // --- WhatsApp : message pré-rempli avec le trajet ---
 function waHref() {
-  const t = 'Bonjour, une question sur une course' + (st.from ? ' de ' + st.from.label : '') + (st.to ? ' à ' + st.to.label : '') + arrets().map(a => ', ' + a.nom.toLowerCase() + ' ' + a.p.label).join('') + (st.q ? ', prix affiché ' + eur(total()) : '') + '.';
+  const t = 'Bonjour, une question sur une course' + (st.from ? ' de ' + st.from.label : '') + (st.to ? ' à ' + st.to.label : '') + arrets().map(a => ', ' + a.nom.toLowerCase() + ' : ' + a.p.label).join('') + (st.q ? ', prix affiché ' + eur(total()) : '') + '.';
   return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(t);
 }
 document.addEventListener('click', e => { const a = e.target.closest('.wa-link'); if (a) a.href = waHref(); }, true);
@@ -416,7 +416,7 @@ function paint() {
 }
 // arrêts ajoutés : 2 prises en charge et 2 livraisons au plus, comme dans la calculette interne
 const MAX_ARRETS = 2;
-function arrets() { return ['xf', 'xt'].flatMap(k => st[k].map((p, i) => ({ k, i, p, nom: (i + 2) + 'e ' + (k === 'xf' ? 'prise en charge' : 'livraison') }))); }
+function arrets() { return ['xf', 'xt'].flatMap(k => st[k].map((p, i) => ({ k, i, p, nom: (i ? '2e arrêt' : 'Arrêt') + (k === 'xf' ? ' après le départ' : ' après l’arrivée') }))); }
 function total() { const q = st.q; if (!q) return 0; const o = ($('f-photo').checked ? q.optPhoto || 0 : 0) + ($('f-sign').checked ? q.optSign || 0 : 0); return Math.round((q.ht + o) * (1 + (q.tvaRate || .2)) * 100) / 100; }
 function clearPrice() { st.q = null; st.seq++; $('pr').hidden = true; $('tk').hidden = true; $('go').textContent = 'Voir mon prix'; $('go').disabled = false; say($('msg'), ''); }
 
@@ -499,7 +499,7 @@ function book(on) {
     $('su1').textContent = st.from.city + ' → ' + st.to.city + (arrets().length ? ', + ' + arrets().length + (arrets().length > 1 ? ' arrêts' : ' arrêt') : '') + ($('f-ret').checked ? ', aller-retour' : '');
     $('su2').textContent = $('s-type').selectedOptions[0].text.replace(/^u/, 'U') + ' en ' + $('s-veh').selectedOptions[0].text + ', ' + d + (st.quand === 'now' ? '' : ' à ' + parseInt($('s-heure').value) + ' h');
     // un contact par arrêt ajouté ; ce qui était déjà saisi est gardé
-    const garde = Object.fromEntries([...$('xc').querySelectorAll('input')].map(i => [i.dataset.cle, i.value])); $('xc').textContent = ''; $('xc').hidden = !arrets().length;
+    const garde = Object.fromEntries([...$('xc').querySelectorAll('input')].map(i => [i.dataset.cle, i.value])); $('xc').textContent = ''; $('xc').hidden = !arrets().length; $('cons').placeholder = arrets().length ? 'À l’arrêt : récupérer ou déposer ?' : 'Code, étage, réception…';
     arrets().forEach((a, n) => { const d = document.createElement('div'); d.className = 'two'; for (const [c, l, type, ph] of [['n', a.nom + ', sur place', 'text', 'Nom'], ['t', 'Son téléphone', 'tel', '06…']]) { const f = document.createElement('label'), i = document.createElement('input'); f.className = 'f'; f.textContent = l; i.id = 'x' + c + n; i.type = type; i.placeholder = ph; i.dataset.cle = c + a.k + a.p.label; i.value = garde[i.dataset.cle] || ''; f.append(i); d.append(f); } $('xc').append(d); });
     history.pushState({ book: 1 }, ''); $('n1').focus({ preventScroll: true });
   } else { fitAll(); }
