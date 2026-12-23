@@ -1,5 +1,5 @@
 // POST /api/quote : calcule le prix d'une course à partir du Google Sheet, avec les protections anti-scan.
-import { json, loadRules, quote, contactKind, screen, antiscan, antiscanIp, sha, sign, logRow, stamp } from '../../lib/core.js';
+import { json, loadRules, quote, contactKind, screen, antiscan, antiscanIp, sha, sign, logRow, stamp, findZone, arretsTxt } from '../../lib/core.js';
 
 const TYPES = { pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' };
 const QUAND = { now: 'Urgent, dans l\'heure', today: 'Aujourd\'hui 8 h – 18 h', later: 'Le' };
@@ -13,6 +13,10 @@ export async function onRequestPost({ request, env }) {
   const from = place(b.from), to = place(b.to);
   if (!from?.city || !to?.city || !TYPES[b.type] || !QUAND[b.quand]) return json({ error: 'Course incomplète.' }, 400);
   if (b.quand === 'later' && (!/^\d{4}-\d{2}-\d{2}$/.test(b.date || '') || !/^\d{2}:\d{2}$/.test(b.heure || ''))) return json({ error: 'Date et heure à préciser.' }, 400);
+  // arrêts ajoutés : mêmes limites et même calcul que la calculette interne (2 prises en charge et 2 livraisons en plus au maximum)
+  const extras = l => (Array.isArray(l) ? l : []).slice(0, 3).map(place), extraFrom = extras(b.extraFrom), extraTo = extras(b.extraTo);
+  if (extraFrom.length > 2 || extraTo.length > 2) return json({ blocked: true, message: 'Au-delà de 3 prises en charge ou de 3 livraisons, le prix se fait sur mesure.' });
+  if ([...extraFrom, ...extraTo].some(p => !p?.city)) return json({ error: 'Arrêt incomplet : choisissez une adresse dans la liste.' }, 400);
   const anon = !b.contact; // accueil : le prix s'affiche avant de demander un contact
   const kind = anon ? null : contactKind(b.contact);
   if (!anon && !kind) return json({ error: 'Mobile ou e-mail invalide.' }, 400);
@@ -29,23 +33,24 @@ export async function onRequestPost({ request, env }) {
   const ip = request.headers.get('CF-Connecting-IP') || '0';
   const ipKey = await sha('ip:' + ip), idKey = anon ? ipKey : await sha(String(b.contact).replace(/\s+/g, '').toLowerCase());
   const id = crypto.randomUUID().slice(0, 8);
-  const base = [stamp(), '', '', '', kind === 'email' || anon ? '' : b.contact, kind === 'email' ? b.contact : '', '', '', '', TYPES[b.type] + (b.vehicule === 'voiture' || b.type === 'volumineux' ? ' · voiture' : ' · scooter'), QUAND[b.quand] + (b.quand === 'later' ? ` ${b.date} ${String(b.creneau || b.heure).slice(0, 30)}` : ''), b.retour ? 'Oui' : 'Non', '', from.label, to.label, b.date || '', b.heure || '', '', '', '', ipKey, '', id];
+  const base = [stamp(), '', '', '', kind === 'email' || anon ? '' : b.contact, kind === 'email' ? b.contact : '', '', '', '', TYPES[b.type] + (b.vehicule === 'voiture' || b.type === 'volumineux' ? ' · voiture' : ' · scooter'), QUAND[b.quand] + (b.quand === 'later' ? ` ${b.date} ${String(b.creneau || b.heure).slice(0, 30)}` : ''), b.retour ? 'Oui' : 'Non', '', from.label, to.label, b.date || '', b.heure || '', '', '', arretsTxt(extraFrom, extraTo), ipKey, '', id];
 
   const scr = screen(rules, { contact: b.contact });
   if (!scr.ok) { base[1] = 'Bloquée'; base[2] = scr.why; await logRow(env, base); return json({ blocked: true, message: WA }); }
 
-  const q = await quote(env, rules, { ...b, from, to });
+  const q = await quote(env, rules, { ...b, from, to, extraFrom, extraTo });
   base[7] = q.zoneFrom || 'Hors zone'; base[8] = q.zoneTo || 'Hors zone';
   if (q.horsZone) { base[1] = 'Prospect'; base[2] = 'Hors zone'; await logRow(env, base); return json({ horsZone: true, message: 'Cette adresse est hors de nos zones : prix sur demande.' }); }
 
-  const anti = anon ? await antiscanIp(env, rules, { ipKey, pair: q.zoneFrom + '>' + q.zoneTo, from: q.zoneFrom }) : await antiscan(env, rules, { idKey, ipKey, pair: q.zoneFrom + '>' + q.zoneTo + '>' + q.vehicule, from: q.zoneFrom }, scr.white);
+  const via = [...extraFrom.map(p => '+' + findZone(rules, p)), ...extraTo.map(p => '-' + findZone(rules, p))].sort().join(''); // un arrêt dans une autre zone compte comme un nouveau trajet
+  const anti = anon ? await antiscanIp(env, rules, { ipKey, pair: q.zoneFrom + '>' + q.zoneTo + via, from: q.zoneFrom }) : await antiscan(env, rules, { idKey, ipKey, pair: q.zoneFrom + '>' + q.zoneTo + '>' + q.vehicule + via, from: q.zoneFrom }, scr.white);
   if (!anti.ok) { base[1] = 'Bloquée'; base[2] = anti.why; await logRow(env, base); return json({ blocked: true, message: WA }); }
 
   // Sans contact : une ligne « Prix vu » par nouveau trajet ; la ligne de la commande est créée au paiement (checkout.js).
   base[1] = anon ? 'Prix vu' : 'Prospect'; base[12] = q.ttc;
   if (anon) base[22] = 'vu-' + id;
   if (!anon || anti.fresh) await logRow(env, base);
-  const token = await sign(env, { id, idKey, kind, contact: String(b.contact || '').slice(0, 120), creneau: String(b.creneau || '').slice(0, 30), from, to, type: b.type, vehicule: q.vehicule, quand: b.quand, date: b.date || '', heure: b.heure || '', retour: !!b.retour, ...q });
-  const pick = ['optPhoto', 'optSign', 'zoneFrom', 'zoneTo', 'vehicule', 'base', 'maj', 'majLabel', 'majAmt', 'extraKm', 'supp', 'aller', 'remise', 'retourAmt', 'ht', 'tvaRate', 'tva', 'ttc'];
+  const token = await sign(env, { id, idKey, kind, contact: String(b.contact || '').slice(0, 120), creneau: String(b.creneau || '').slice(0, 30), from, to, extraFrom, extraTo, type: b.type, vehicule: q.vehicule, quand: b.quand, date: b.date || '', heure: b.heure || '', retour: !!b.retour, ...q });
+  const pick = ['optPhoto', 'optSign', 'zoneFrom', 'zoneTo', 'vehicule', 'base', 'maj', 'majLabel', 'majAmt', 'extraKm', 'supp', 'stops', 'aller', 'remise', 'retourAmt', 'ht', 'tvaRate', 'tva', 'ttc'];
   return json({ token, kind, retour: !!b.retour, ...Object.fromEntries(pick.map(k => [k, q[k]])) });
 }

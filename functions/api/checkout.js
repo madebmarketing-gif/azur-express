@@ -1,6 +1,6 @@
 // POST /api/checkout : vérifie le devis signé, la facturation et les consignes, puis crée le paiement.
 // SumUp (lien de paiement hébergé, débit immédiat) si SUMUP_API_KEY est présent ; sinon Stripe (ancienne voie, carte réservée).
-import { json, loadRules, verify, screen, contactKind, markStep2, updateRow, logRow, stamp } from '../../lib/core.js';
+import { json, loadRules, verify, screen, contactKind, markStep2, updateRow, logRow, stamp, arretsTxt } from '../../lib/core.js';
 
 const txt = (v, n = 200) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
 const digits = s => String(s || '').replace(/\D/g, '');
@@ -12,6 +12,7 @@ export async function onRequestPost({ request, env }) {
   if (!d) return json({ error: 'Votre prix a expiré, recalculez-le.' }, 400);
   const soc = b.fact === 'societe';
 
+  const nbArrets = (d.extraFrom || []).length + (d.extraTo || []).length, arrets = arretsTxt(d.extraFrom, d.extraTo);
   const bad = [];
   if (!b.cgv) bad.push('acceptation des CGV');
   if (d.kind !== 'mobile' && d.kind !== 'fixe' && digits(b.tel_coursier).length < 10) bad.push('votre téléphone');
@@ -28,7 +29,7 @@ export async function onRequestPost({ request, env }) {
   if (!d.kind) {
     const quand = d.quand === 'later' ? `Le ${d.date} ${d.creneau || d.heure}` : d.quand === 'now' ? 'Urgent, dans l\'heure' : 'Aujourd\'hui 8 h – 18 h';
     const type = { pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' }[d.type] + (d.vehicule === 'voiture' ? ' · voiture' : ' · scooter');
-    const row = [stamp(), 'Prospect', '', '', telC, txt(b.email_suivi), '', d.zoneFrom, d.zoneTo, type, quand, d.retour ? 'Oui' : 'Non', d.ttc, d.from.label, d.to.label, d.date, d.heure, txt(b.dest, 100), txt(b.tel_dest, 30), '', d.idKey, '', d.id];
+    const row = [stamp(), 'Prospect', '', '', telC, txt(b.email_suivi), '', d.zoneFrom, d.zoneTo, type, quand, d.retour ? 'Oui' : 'Non', d.ttc, d.from.label, d.to.label, d.date, d.heure, txt(b.dest, 100), txt(b.tel_dest, 30), arrets, d.idKey, '', d.id];
     try {
       const rules = await loadRules(env);
       for (const contact of [telC, txt(b.email_suivi)].filter(Boolean)) { const s = screen(rules, { contact }); if (!s.ok) { row[1] = 'Bloquée'; row[2] = s.why; await logRow(env, row); return json({ blocked: true, message: 'Pour cette commande, notre équipe vous répond directement sur WhatsApp.' }); } }
@@ -48,10 +49,10 @@ export async function onRequestPost({ request, env }) {
   const phone = parTel && mobileOk(telC) ? telC : d.kind === 'mobile' ? d.contact : telC || d.contact;
   const factNom = soc ? txt(b.societe, 100) : txt(b.nom, 100);
   const factAdr = soc ? txt(b.soc_adresse, 200) : txt(b.adresse, 200);
-  const label = (d.vehicule === 'voiture' ? 'Voiture' : 'Scooter') + ' · ' + d.zoneFrom + ' → ' + d.zoneTo + (d.retour ? ' · aller-retour' : '');
+  const label = (d.vehicule === 'voiture' ? 'Voiture' : 'Scooter') + ' · ' + d.zoneFrom + ' → ' + d.zoneTo + (nbArrets ? ' · +' + nbArrets + (nbArrets > 1 ? ' arrêts' : ' arrêt') : '') + (d.retour ? ' · aller-retour' : '');
   const meta = {
     demande: d.id, depart: txt(d.from.label, 300), arrivee: txt(d.to.label, 300), quand: d.quand === 'later' ? d.date + ' ' + d.heure : d.quand === 'now' ? 'urgent, dans l\'heure' : 'aujourd\'hui',
-    type: d.type, retour: d.retour ? 'oui' : 'non', telephone: phone, suivi: d.kind === 'mobile' ? 'SMS' : 'e-mail', consignes: txt(b.consignes, 480) || 'Aucune consigne',
+    type: d.type, retour: d.retour ? 'oui' : 'non', telephone: phone, suivi: d.kind === 'mobile' ? 'SMS' : 'e-mail', consignes: txt([arrets, txt(b.consignes, 800)].filter(Boolean).join(' · '), 480) || 'Aucune consigne',
     facture: soc ? 'société' : b.fact === 'aucune' ? 'aucune' : 'particulier', facture_nom: factNom, facture_adresse: factAdr,
     preuve_livraison: preuve, prix_ht: String(d.ht + optHT), prix_ttc: String(totalTTC), supplement_km: String(d.extraKm || 0), cgv_et_execution_immediate: 'acceptées', cle: d.idKey
   };
@@ -64,7 +65,7 @@ export async function onRequestPost({ request, env }) {
     });
     const s = await r.json().catch(() => ({}));
     if (!r.ok || !s.hosted_checkout_url) return json({ error: 'Le paiement n’a pas pu être créé. Réessayez ou écrivez-nous.' }, 502);
-    await updateRow(env, d.id, { B: 'Paiement lancé', D: factNom + (factAdr ? ' · ' + factAdr : ''), E: phone, F: email, G: soc ? 'Professionnel' : 'Particulier', M: totalTTC, T: meta.consignes + ' · preuve : ' + preuve + ' · facture : ' + meta.facture, V: 'SumUp ' + s.id, X: canal });
+    await updateRow(env, d.id, { B: 'Paiement lancé', D: factNom + (factAdr ? ' · ' + factAdr : ''), E: phone, F: email, G: soc ? 'Professionnel' : 'Particulier', M: totalTTC, T: ([arrets, txt(b.consignes, 800)].filter(Boolean).join(' · ') || 'Aucune consigne') + ' · preuve : ' + preuve + ' · facture : ' + meta.facture, V: 'SumUp ' + s.id, X: canal });
     return json({ url: s.hosted_checkout_url });
   }
   const f = new URLSearchParams({
