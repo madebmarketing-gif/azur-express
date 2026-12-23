@@ -1,5 +1,6 @@
 // POST /api/cote : calculette interne. 6 prix (scooter / voiture × urgent / dans la journée / plus tard) depuis le Google Sheet, sans anti-scan.
 import { json, loadRules, quote } from '../../lib/core.js';
+import { loadForfaits, forfait } from '../../lib/forfaits.js';
 import { accessUser } from '../../lib/access.js';
 const place = p => p && typeof p === 'object' ? { label: String(p.label || '').slice(0, 200), city: String(p.city || '').slice(0, 80), postcode: String(p.postcode || '').slice(0, 10), lat: +p.lat || null, lng: +p.lng || null } : null;
 export async function onRequestPost({ request, env }) {
@@ -24,5 +25,7 @@ export async function onRequestPost({ request, env }) {
     out[veh + '_' + quand] = { ht: q.ht, ttc: q.ttc, majLabel: q.maj ? q.majLabel : '', extraKm: q.extraKm, stops: q.stops, base: q.base, supp: q.supp, maj: q.maj, majAmt: q.majAmt, aller: q.aller, retourAmt: q.retourAmt, remise: q.remise }; // détail affiché pour contrôle
     out.zoneFrom = q.zoneFrom; out.zoneTo = q.zoneTo; out.tva = q.tvaRate;
   }
+  // Essai « Prix au forfait » : ne doit jamais empêcher la grille actuelle de répondre
+  try { out.forfait = await forfait(env, rules, await loadForfaits(env), { from, to, date, heure, retour: !!b.retour, extraFrom, extraTo }); } catch { out.forfait = null; }
   return json(out);
 }
