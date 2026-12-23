@@ -207,7 +207,7 @@ $('add-from').addEventListener('click', () => addAdr('from')); $('add-to').addEv
 // même estimation que le formulaire du site (démo), marge appliquée au HT puis arrondie à 5 €
 function price(veh, quand, mode = st.tarif) {
   if (mode === 'forfait') { // essai : prix TTC de la liste, marge appliquée au TTC et arrondie à 5 € seulement si elle est réglée
-    const f = st.live && st.srv && st.srv.forfait, q = f && f.trouve && f.prix[quand]; if (!q) return null;
+    const f = st.live && st.srv && st.srv.forfait, q = f && f.trouve && f.prix[veh][quand]; if (!q) return null;
     const ttc = st.marge ? Math.max(5, Math.round(q.ttc * (1 + st.marge / 100) / 5) * 5) : q.ttc;
     return { ht: Math.round(ttc / (1 + (st.srv.tva ?? .2)) * 100) / 100, ttc, km: null, maj: q.majLabel, stops: 0, f, fq: q };
   }
@@ -254,7 +254,7 @@ function compare() {
     + '<tr><td>Prix HT</td><td>' + (g ? e0(g.ht) : '—') + '</td><td>' + (x ? e0(x.ht) : '—') + '</td></tr>'
     + '<tr><td>Marge, coût de revient 1 (' + e0(a) + ')</td><td>' + m(g, a) + '</td><td>' + m(x, a) + '</td></tr>'
     + '<tr><td>Marge, cost killer (' + e0(o) + ')</td><td>' + m(g, o) + '</td><td>' + m(x, o) + '</td></tr></table>';
-  info.textContent = (f.trouve ? 'Forfait ' + f.trouve + '. ' : f.raison + ' ') + 'Coût sur ' + 2 * f.km + ' km (aller et retour)' + (ret ? ', course retour comprise' : ', retour à vide compris') + '.' + (f.source === 'liste' ? ' Prix de la liste du 21/12.' : ' Prix de l’onglet « Prix au forfait ».');
+  info.textContent = (f.trouve ? 'Forfait ' + f.trouve + '. ' : f.raison + ' ') + 'Coût sur ' + 2 * f.km + ' km (aller et retour)' + (ret ? ', course retour comprise' : ', retour à vide compris') + '.' + (f.source === 'liste' ? ' Forfaits au coût cost killer, arrondis au-dessus.' : ' Prix de l’onglet « Prix au forfait ».');
 }
 function calc() {
   // volumineux : voiture obligatoire
@@ -274,7 +274,7 @@ function calc() {
   $('p-det').textContent = p ? (st.veh === 'voiture' ? 'Voiture' : 'Scooter') + ' · ' + (st.quand === 'later' ? 'Le ' + dl + ', ' + st.slotL : QL[st.quand]) + ' · ' + ({ pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' })[st.type] + (st.xf.length ? ' · ' + (st.xf.length + 1) + ' collectes' : '') + (st.xt.length ? ' · ' + (st.xt.length + 1) + ' livraisons' : '') + ($('ret').checked ? ' · avec retour' : '') + ' · ' + eur(p.ht) + ' HT · marge ' + (st.marge > 0 ? '+' : '') + st.marge + ' %' : '';
   // Détail du calcul (contrôle) : grille, km en plus, adresses ajoutées, majoration, retour, marge, TVA
   const q = p && p.q, L = (k, v, b) => '<div>' + (b ? '<b>' + k + '</b><b>' + v + '</b>' : '<span>' + k + '</span><span>' + v + '</span>') + '</div>', sg = n => (n < 0 ? '− ' : '+ ') + eur(Math.abs(n));
-  $('p-calc').innerHTML = p && p.fq ? [L('Forfait ' + p.f.trouve, eur(p.f.base) + ' TTC'), p.fq.maj ? L('Majoration ' + p.fq.majLabel.toLowerCase() + ' (' + Math.round(p.fq.maj * 100) + ' %)', sg(p.fq.aller - p.f.base)) : '', p.fq.retour ? L('Retour (−50 %)', sg(p.fq.retour)) : '',
+  $('p-calc').innerHTML = p && p.fq ? [L('Forfait ' + p.f.trouve, eur(p.f.base[st.veh]) + ' TTC'), p.fq.maj ? L('Majoration ' + p.fq.majLabel.toLowerCase() + ' (' + Math.round(p.fq.maj * 100) + ' %)', sg(p.fq.aller - p.f.base[st.veh])) : '', p.fq.retour ? L('Retour (−50 %)', sg(p.fq.retour)) : '',
     p.ttc !== p.fq.ttc ? L('Marge ' + (st.marge > 0 ? '+' : '') + st.marge + ' %, arrondi à 5 €', sg(p.ttc - p.fq.ttc)) : '', L('dont TVA', eur(Math.round((p.ttc - p.ht) * 100) / 100)), L('À encaisser', eur(p.ttc) + ' TTC', 1)].join('') : q ? [L('Grille ' + zn(st.srv.zoneFrom) + ' → ' + zn(st.srv.zoneTo) + ', ' + st.veh, eur(q.base) + ' HT'),
     q.supp ? L('Distance au-delà du prévu : ' + q.extraKm + ' km', sg(q.supp)) : '', q.stops ? L('Adresses ajoutées', sg(q.stops)) : '',
     q.majAmt ? L('Majoration ' + (q.majLabel || '').toLowerCase() + ' (' + Math.round(q.maj * 100) + ' %)', sg(q.majAmt)) : '',
