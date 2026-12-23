@@ -1,5 +1,5 @@
 // POST /api/quote : calcule le prix d'une course à partir du Google Sheet, avec les protections anti-scan.
-import { json, loadRules, quote, contactKind, screen, antiscan, antiscanIp, sha, sign, logRow, stamp, findZone, arretsTxt } from '../../lib/core.js';
+import { json, loadRules, quote, contactKind, screen, antiscan, antiscanIp, sha, sign, logRow, stamp, findZone, arretsTxt, minutesAvant } from '../../lib/core.js';
 
 const TYPES = { pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' };
 const QUAND = { now: 'Urgent, dans l\'heure', today: 'Aujourd\'hui 8 h – 18 h', later: 'Le' };
@@ -13,6 +13,7 @@ export async function onRequestPost({ request, env }) {
   const from = place(b.from), to = place(b.to);
   if (!from?.city || !to?.city || !TYPES[b.type] || !QUAND[b.quand]) return json({ error: 'Course incomplète.' }, 400);
   if (b.quand === 'later' && (!/^\d{4}-\d{2}-\d{2}$/.test(b.date || '') || !/^\d{2}:\d{2}$/.test(b.heure || ''))) return json({ error: 'Date et heure à préciser.' }, 400);
+  if (b.quand === 'later') { const m = minutesAvant(b.date, b.heure); if (m < 45) return json({ error: m < 0 ? 'Cette heure est passée : choisissez-en une autre.' : 'Pour un départ si proche, choisissez « dans l’heure ».' }, 400); }
   // arrêts ajoutés : mêmes limites et même calcul que la calculette interne (2 prises en charge et 2 livraisons en plus au maximum)
   const extras = l => (Array.isArray(l) ? l : []).slice(0, 3).map(place), extraFrom = extras(b.extraFrom), extraTo = extras(b.extraTo);
   if (extraFrom.length > 2 || extraTo.length > 2) return json({ blocked: true, message: 'Au-delà de 3 prises en charge ou de 3 livraisons, le prix se fait sur mesure.' });

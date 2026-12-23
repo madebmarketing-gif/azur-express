@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#0a3d91;--navy:#061d45;--yel:#ffcc00;--line:#8494ae;--pad:16px;--fs:clamp(33px,10.4vw,54px);--anton:Anton,Impact,sans-serif}
+:root{--blue:#0a3d91;--navy:#061d45;--yel:#ffcc00;--line:#8494ae;--pad:16px;--fs:clamp(24px,7.7vw,46px);--anton:Anton,Impact,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--navy);background:var(--yel)}
@@ -56,7 +56,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--navy);color:#fff;font-size:15px;font-weight:700;text-decoration:none}
 /* la phrase */
 .say{margin:0;font:400 var(--fs)/1.36 var(--anton)}
-.say .ln{display:block}
+.say .ln{display:inline}
 .blank{display:inline-block;padding:0;margin:0;border:0;border-bottom:4px solid var(--navy);border-radius:0;background:none;color:var(--blue);font:inherit;line-height:1.15;text-align:left;-webkit-appearance:none;appearance:none}
 .pick{position:relative;display:inline-block;white-space:nowrap}
 /* liste native invisible posée sur le mot : elle s'ouvre en taille normale, pas à la taille du titre */
@@ -142,22 +142,23 @@ dialog::backdrop{background:rgba(6,29,69,.72)}
 @media (min-width:761px){
  .down a{flex-direction:row;gap:14px;min-height:80px;font-size:20px}.down svg{width:26px}
  .bg-l{display:block}.bg-m{display:none}
- :root{--pad:clamp(32px,4.4vw,64px);--fs:clamp(48px,min(5.6vw,10.4vh),84px)}
+ :root{--pad:clamp(32px,4.4vw,64px);--fs:clamp(38px,min(3.9vw,8vh),62px)}
  header{padding-top:22px!important}
  .logo{font-size:32px}.logo small{font-size:14px}.logo i{height:11px}
  .tel{display:inline}
  .blank{border-bottom-width:6px}
  .act{flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 32px;margin-top:24px}
+ .say .ln{display:block}
  .gd{display:inline}.pt{display:none}
  .opt{margin-top:24px}.opt .ck,.opt .lnk{font-size:18px}
- .pr b{font-size:84px}.go{min-height:64px}
+ .pr{display:flex;align-items:baseline;gap:8px}.pr b{font-size:72px}.go{min-height:64px}
  #ask{padding-top:20px;padding-bottom:20px;margin-block:auto}
  .card{padding:26px 32px 30px}
  .cols{grid-template-columns:1fr 1fr;gap:32px}
  .faq summary{font-size:20px}
  .back{min-height:80px;font-size:20px}
 }
-@media (min-width:761px) and (max-height:820px){:root{--fs:clamp(44px,min(5.6vw,9.4vh),84px)}header{padding-top:14px!important}#ask{padding-top:6px;padding-bottom:10px}.act{margin-top:20px}.opt{margin-top:18px}.addr{margin-top:6px}}
+@media (min-width:761px) and (max-height:820px){:root{--fs:clamp(36px,min(3.9vw,7.4vh),60px)}header{padding-top:14px!important}#ask{padding-top:6px;padding-bottom:10px}.act{margin-top:14px}.opt{margin-top:12px}.pr b{font-size:64px}.go{min-height:58px}.addr{margin-top:6px}}
 @media (prefers-reduced-motion:no-preference){.faq details[open]>div,#book{animation:in .25s ease}html{scroll-behavior:smooth}.down svg{animation:bas 1.8s ease-in-out infinite}.back svg{animation:haut 1.8s ease-in-out infinite}@keyframes bas{50%{transform:translateY(5px)}}@keyframes haut{50%{transform:translateY(-5px)}}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
 </style>
 </head>
@@ -172,11 +173,12 @@ dialog::backdrop{background:rgba(6,29,69,.72)}
 </header>
 <main>
   <section class="wrap" id="ask">
-    <h1 class="say"><span class="ln">J’envoie <span class="pick"><span class="blank" aria-hidden="true">un colis</span><select id="s-type" aria-label="Type d’envoi"><option value="pli">un pli</option><option value="colis" selected>un colis</option><option value="volumineux">un gros volume</option></select></span></span>
-    <span class="ln">de <button type="button" class="blank empty" id="p-from" aria-haspopup="dialog">où&nbsp;?</button> <span class="to">à <button type="button" class="blank empty" id="p-to" aria-haspopup="dialog">où&nbsp;?</button></span></span>
-    <span class="ln">en&nbsp;<span class="pick"><span class="blank" aria-hidden="true">scooter</span><select id="s-veh" aria-label="Véhicule"><option value="scooter" selected>scooter</option><option value="voiture">voiture</option></select></span> <span class="pick"><span class="blank" aria-hidden="true">aujourd’hui</span><select id="s-quand" aria-label="Quand"><option value="now">dans l’heure</option><option value="today" selected>aujourd’hui</option><option value="later">plus tard</option></select></span></span></h1>
+    <h1 class="say"><span class="ln">J’ai besoin <span id="art">d’un</span>&nbsp;<span class="pick"><span class="blank" aria-hidden="true">scooter</span><select id="s-veh" aria-label="Véhicule"><option value="scooter" selected>scooter</option><option value="voiture">voiture</option></select></span></span>
+    <span class="ln">pour récupérer <span class="pick"><span class="blank" aria-hidden="true">un colis</span><select id="s-type" aria-label="Type d’envoi"><option value="pli">un pli</option><option value="colis" selected>un colis</option><option value="volumineux">un gros volume</option></select></span> <span class="to"><span id="a-from" hidden>à&nbsp;</span><button type="button" class="blank empty" id="p-from" aria-haspopup="dialog">où&nbsp;?</button></span></span>
+    <span class="ln">et le déposer <span class="to"><span id="a-to" hidden>à&nbsp;</span><button type="button" class="blank empty" id="p-to" aria-haspopup="dialog">où&nbsp;?</button><span id="v-to" hidden>,</span></span></span>
+    <span class="ln">c’est pour <span class="pick"><span class="blank" aria-hidden="true">aujourd’hui</span><select id="s-quand" aria-label="Quel jour"><option value="now">dans l’heure</option><option value="today">aujourd’hui</option><option value="tomorrow">demain</option><option value="later">un autre jour</option></select></span> <span class="to" id="a-heure">à&nbsp;<span class="pick"><span class="blank" aria-hidden="true">10 h</span><select id="s-heure" aria-label="À quelle heure"></select></span></span></span></h1>
     <div class="opt"><label class="ck"><input type="checkbox" id="f-ret">Aller-retour <b class="promo"><span class="gd">−50 % sur le retour</span><span class="pt">retour −50 %</span></b></label><button type="button" class="lnk" id="plus" aria-haspopup="dialog">+ <span class="gd">Ajouter un arrêt</span><span class="pt">Un arrêt</span></button></div>
-    <div class="later" id="later" hidden><label class="f">Jour<input type="date" id="f-date"></label><label class="f">Créneau<select id="f-slot"><option value="07:00">Avant 8 h, majoré</option><option value="08:00">8 h – 10 h</option><option value="10:00" selected>10 h – 12 h</option><option value="12:00">12 h – 14 h</option><option value="14:00">14 h – 16 h</option><option value="16:00">16 h – 18 h</option><option value="19:00">Après 18 h, majoré</option></select></label></div>
+    <div class="later" id="later" hidden><label class="f">Quel jour ?<input type="date" id="f-date"></label></div>
     <ul class="addr" id="addr"></ul>
     <div class="act">
       <div class="pr" id="pr" aria-live="polite" hidden><b id="ttc"></b><span>TTC</span></div>
@@ -325,15 +327,21 @@ function say(el, text) { // message + lien WhatsApp
 }
 
 // --- la phrase ---
-const fitAll = () => document.querySelectorAll('.pick').forEach(p => { p.firstChild.textContent = p.lastChild.selectedOptions[0].text; });
+const fitAll = () => document.querySelectorAll('.pick').forEach(p => { const o = p.lastChild.selectedOptions[0]; if (o) p.firstChild.textContent = o.value === 'later' && $('f-date').value ? 'le ' + $('f-date').value.slice(8) + '/' + $('f-date').value.slice(5, 7) : o.text.replace(', majoré', ''); });
 fitAll();
 
 const iso = d => d.toISOString().slice(0, 10);
 const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-const tomorrow = new Date(today.getTime() + 864e5);
-$('f-date').min = iso(today); $('f-date').value = iso(tomorrow);
-// après 17 h 30, « aujourd'hui » devient « demain »
-{ const n = new Date(); if (n.getHours() * 60 + n.getMinutes() >= 17 * 60 + 30) { const o = $('s-quand').options[1]; o.value = 'tomorrow'; o.text = 'demain'; st.quand = 'tomorrow'; fitAll(); } }
+$('f-date').min = iso(today); $('f-date').value = iso(new Date(today.getTime() + 2 * 864e5));
+const jour = () => st.quand === 'today' ? iso(new Date()) : st.quand === 'tomorrow' ? iso(new Date(Date.now() + 864e5)) : $('f-date').value;
+// heures proposées : de 7 h à 20 h, au moins une heure à l'avance (plus tôt, c'est « dans l'heure »)
+function heures() {
+  const n = new Date(), S = $('s-heure'), avant = S.value, min = jour() === iso(n) ? Math.ceil((n.getHours() * 60 + n.getMinutes()) / 60 + 1) : 7;
+  S.textContent = ''; for (let h = Math.max(7, min); h <= 20; h++) S.add(new Option(h + ' h' + (h < 8 || h >= 18 ? ', majoré' : ''), String(h).padStart(2, '0') + ':00'));
+  S.value = [...S.options].some(o => o.value === avant) ? avant : ([...S.options].find(o => o.value >= (min > 7 ? '08:00' : '10:00')) || {}).value || '';
+  $('a-heure').hidden = st.quand === 'now'; fitAll();
+}
+{ const h = new Date().getHours() + new Date().getMinutes() / 60, Q = $('s-quand'); Q.options[1].disabled = h > 19; st.quand = Q.value = h > 16 ? 'tomorrow' : 'today'; heures(); } // plus de départ au tarif normal aujourd'hui : on propose demain
 
 // les villes, en filigrane, s'effacent dès qu'un texte ou un bouton passe dessus
 function cities() {
@@ -399,7 +407,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 document.querySelectorAll('.down a').forEach(a => a.addEventListener('click', () => { document.querySelectorAll('.faq details')[a.dataset.faq].open = true; }));
 
 function paint() {
-  for (const [k, id] of [['from', 'p-from'], ['to', 'p-to']]) { const b = $(id); b.textContent = st[k] ? st[k].city : 'où\u00a0?'; b.classList.toggle('empty', !st[k]); b.setAttribute('aria-label', (k === 'from' ? 'Départ : ' : 'Arrivée : ') + (st[k] ? st[k].label : 'à choisir')); if (st[k]) b.classList.remove('bad'); }
+  for (const [k, id] of [['from', 'p-from'], ['to', 'p-to']]) { const b = $(id); b.textContent = st[k] ? st[k].city : 'où\u00a0?'; b.classList.toggle('empty', !st[k]); $('a-' + k).hidden = !st[k]; if (k === 'to') $('v-to').hidden = !st.to; b.setAttribute('aria-label', (k === 'from' ? 'Départ : ' : 'Arrivée : ') + (st[k] ? st[k].label : 'à choisir')); if (st[k]) b.classList.remove('bad'); }
   $('addr').textContent = '';
   const ligne = (nom, p, a) => { if (!p) return; const li = document.createElement('li'); li.textContent = nom + ' : ' + p.label; if (a) { const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Retirer : ' + p.label); x.addEventListener('click', () => { st[a.k].splice(a.i, 1); paint(); changed(); }); li.append(' ', x); } $('addr').append(li); };
   ligne('Départ', st.from); arrets().filter(a => a.k === 'xf').forEach(a => ligne(a.nom, a.p, a));
@@ -416,9 +424,10 @@ let timer = 0;
 function changed() { clearPrice(); clearTimeout(timer); if (st.from && st.to) { $('go').disabled = true; $('go').textContent = 'Calcul…'; timer = setTimeout(price, 350); } }
 async function price() {
   if (st.quand === 'later' && !$('f-date').value) { clearPrice(); $('f-date').focus(); return; }
-  const n = ++st.seq, sl = $('f-slot'), dem = st.quand === 'tomorrow';
+  heures(); const n = ++st.seq, loin = st.quand !== 'now';
+  if (loin && !$('s-heure').value) { clearPrice(); $('msg').hidden = false; $('msg').textContent = 'Plus de départ ce jour-là : choisissez « dans l’heure » ou un autre jour.'; return; }
   $('go').disabled = true; $('go').textContent = 'Calcul…';
-  const body = { from: st.from, to: st.to, extraFrom: st.xf, extraTo: st.xt, type: st.type, vehicule: $('s-veh').value, quand: dem ? 'later' : st.quand, date: dem ? iso(tomorrow) : $('f-date').value, heure: dem ? '08:00' : sl.value, creneau: dem ? 'Demain 8 h – 18 h' : st.quand === 'later' ? sl.selectedOptions[0].text.replace(', majoré', '') : '', retour: $('f-ret').checked, website: $('hp').value };
+  const body = { from: st.from, to: st.to, extraFrom: st.xf, extraTo: st.xt, type: st.type, vehicule: $('s-veh').value, quand: loin ? 'later' : 'now', date: loin ? jour() : '', heure: loin ? $('s-heure').value : '', creneau: loin ? 'à ' + parseInt($('s-heure').value) + ' h' : '', retour: $('f-ret').checked, website: $('hp').value };
   let j = null;
   try { const r = await fetch(CONFIG.api + '/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); if ((r.headers.get('content-type') || '').includes('json')) j = await r.json(); } catch { /* message ci-dessous */ }
   if (n !== st.seq) return; // une demande plus récente est partie
@@ -438,11 +447,13 @@ function showPrice(q) {
   $('op-p').textContent = q.optPhoto ? '+ ' + eur(q.optPhoto) + ' HT' : 'incluse'; $('op-s').textContent = q.optSign ? '+ ' + eur(q.optSign) + ' HT' : 'incluse';
   $('pr').hidden = false; $('tk').hidden = false; $('go').disabled = false; $('go').textContent = 'Réserver'; payLabel();
 }
+const article = () => { $('art').textContent = $('s-veh').value === 'voiture' ? 'd’une' : 'd’un'; };
 const payLabel = () => { $('pay').textContent = 'Payer ' + eur(total()); };
-$('s-type').addEventListener('change', e => { st.type = e.target.value; const gros = st.type === 'volumineux', v = $('s-veh'); v.options[0].disabled = gros; v.value = gros ? 'voiture' : st.veh; fitAll(); changed(); }); // un gros volume part toujours en voiture
-$('s-veh').addEventListener('change', e => { st.veh = e.target.value; fitAll(); changed(); });
-$('s-quand').addEventListener('change', e => { st.quand = e.target.value; $('later').hidden = st.quand !== 'later'; fitAll(); changed(); });
-['f-date', 'f-slot', 'f-ret'].forEach(id => $(id).addEventListener('change', changed));
+$('s-type').addEventListener('change', e => { st.type = e.target.value; const gros = st.type === 'volumineux', v = $('s-veh'); v.options[0].disabled = gros; v.value = gros ? 'voiture' : st.veh; article(); fitAll(); changed(); }); // un gros volume part toujours en voiture
+$('s-veh').addEventListener('change', e => { st.veh = e.target.value; article(); fitAll(); changed(); });
+$('s-quand').addEventListener('change', e => { st.quand = e.target.value; $('later').hidden = st.quand !== 'later'; heures(); changed(); });
+$('f-date').addEventListener('change', heures);
+['f-date', 's-heure', 'f-ret'].forEach(id => $(id).addEventListener('change', () => { fitAll(); changed(); }));
 $('go').addEventListener('click', () => { if (st.q) return book(true); if (!st.from) return ask('from'); if (!st.to) return ask('to'); price(); });
 
 // --- choix d'une adresse ---
@@ -484,9 +495,9 @@ document.addEventListener('click', e => {
 function book(on) {
   $('ask').hidden = on; $('book').hidden = !on;
   if (on) {
-    const d = $('f-date').value ? new Date($('f-date').value + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+    const d = st.quand === 'later' ? new Date(jour() + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) : $('s-quand').selectedOptions[0].text;
     $('su1').textContent = st.from.city + ' → ' + st.to.city + (arrets().length ? ', + ' + arrets().length + (arrets().length > 1 ? ' arrêts' : ' arrêt') : '') + ($('f-ret').checked ? ', aller-retour' : '');
-    $('su2').textContent = $('s-type').selectedOptions[0].text.replace(/^u/, 'U') + ' en ' + $('s-veh').selectedOptions[0].text + ', ' + (st.quand === 'later' ? d + ', ' + $('f-slot').selectedOptions[0].text.replace(', majoré', '') : $('s-quand').selectedOptions[0].text);
+    $('su2').textContent = $('s-type').selectedOptions[0].text.replace(/^u/, 'U') + ' en ' + $('s-veh').selectedOptions[0].text + ', ' + d + (st.quand === 'now' ? '' : ' à ' + parseInt($('s-heure').value) + ' h');
     // un contact par arrêt ajouté ; ce qui était déjà saisi est gardé
     const garde = Object.fromEntries([...$('xc').querySelectorAll('input')].map(i => [i.dataset.cle, i.value])); $('xc').textContent = ''; $('xc').hidden = !arrets().length;
     arrets().forEach((a, n) => { const d = document.createElement('div'); d.className = 'two'; for (const [c, l, type, ph] of [['n', a.nom + ', sur place', 'text', 'Nom'], ['t', 'Son téléphone', 'tel', '06…']]) { const f = document.createElement('label'), i = document.createElement('input'); f.className = 'f'; f.textContent = l; i.id = 'x' + c + n; i.type = type; i.placeholder = ph; i.dataset.cle = c + a.k + a.p.label; i.value = garde[i.dataset.cle] || ''; f.append(i); d.append(f); } $('xc').append(d); });
