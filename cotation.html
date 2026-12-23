@@ -77,7 +77,7 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
 .steps button small{display:block;font-weight:500;font-size:12px;opacity:.85}
 .smsbox{margin-top:8px}.smsbox textarea{width:100%;min-height:120px;font:14px Inter,sans-serif;padding:10px;border:1.5px solid var(--line);border-radius:10px}
 .rinfo{font-size:13px;color:#4a5a75;margin:8px 0 0}.rinfo:empty{display:none}
-/* Essai forfait */
+/* Essai prix de lancement */
 .cmp{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 0}.cmp th{text-align:right;font-weight:600;color:#4a5a75;padding:4px 0;font-size:12.5px}.cmp td{padding:7px 0;border-top:1px solid var(--line);text-align:right}.cmp td:first-child,.cmp th:first-child{text-align:left}.cmp .neg{color:#b3261e;font-weight:700}.cmp .pos{color:#1c6b3a;font-weight:700}
 .close{margin-top:8px;background:none;border:0;color:#4a5a75;font:600 13px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0}
 @media (min-width:761px){.runs{grid-column:1/-1}.run.on .rd{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
@@ -105,7 +105,7 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
 <div class="res">
 <div class="card" id="c-tar">
  <label class="f">Tarif</label>
- <div class="row" id="tarif"><button type="button" data-v="grille" data-s="prix du site" aria-pressed="true">Grille actuelle<small>prix du site</small></button><button type="button" data-v="forfait" data-s="essai" aria-pressed="false">Forfait<small>essai</small></button></div>
+ <div class="row" id="tarif"><button type="button" data-v="grille" data-s="prix du site" aria-pressed="true">Grille actuelle<small>prix du site</small></button><button type="button" data-v="forfait" data-s="essai" aria-pressed="false">Lancement<small>essai</small></button></div>
  <div id="t-cmp"></div><p class="hint" id="t-info"></p>
 </div>
 <div class="card" id="c-mar">
@@ -242,19 +242,20 @@ function setMode() { $('mode').textContent = st.live ? 'Prix de la grille (Googl
 const zn = z => 'Zone ' + String(z).replace(/^zone\s+/i, '');
 const QL = { now: 'Urgent', today: 'Dans la journée', later: 'Plus tard' };
 const cur = () => ready() && (st.live === false || st.srv) ? price(st.veh, st.quand) : null;
-// Essai forfait : grille actuelle et forfait comparés aux deux coûts de revient (aller + retour à vide), en HT
+// Essai prix de lancement : comparés à la grille actuelle et aux trois coûts (aller + retour à vide), en HT
 function compare() {
   const f = st.srv && st.srv.forfait, box = $('t-cmp'), info = $('t-info'); box.innerHTML = ''; info.textContent = '';
   if (!st.live || !st.srv) { if (st.live === false && st.tarif === 'forfait') info.textContent = 'Forfait indisponible en mode démo.'; return; }
   if (!f) { info.textContent = 'Forfait momentanément indisponible.'; return; }
-  const e0 = n => eur(Math.round(n)), g = price(st.veh, st.quand, 'grille'), x = price(st.veh, st.quand, 'forfait'), a = f.cout.actuel[st.veh], o = f.cout.optimise[st.veh], ret = $('ret').checked;
+  const e0 = n => eur(Math.round(n)), g = price(st.veh, st.quand, 'grille'), x = price(st.veh, st.quand, 'forfait'), a = f.cout.actuel[st.veh], o = f.cout.optimise[st.veh], l = f.cout.lancement[st.veh], ret = $('ret').checked;
   const m = (p, c) => { if (!p) return '—'; const d = Math.round(p.ht - c); return '<span class="' + (d < 0 ? 'neg' : 'pos') + '">' + (d < 0 ? '−' : '+') + ' ' + e0(Math.abs(d)) + '</span>'; };
-  box.innerHTML = '<table class="cmp"><tr><th></th><th>Grille</th><th>Forfait</th></tr>'
+  box.innerHTML = '<table class="cmp"><tr><th></th><th>Grille</th><th>Lancement</th></tr>'
     + '<tr><td>Prix client TTC</td><td>' + (g ? eur(g.ttc) : '—') + '</td><td>' + (x ? eur(x.ttc) : '—') + '</td></tr>'
     + '<tr><td>Prix HT</td><td>' + (g ? e0(g.ht) : '—') + '</td><td>' + (x ? e0(x.ht) : '—') + '</td></tr>'
     + '<tr><td>Marge, coût de revient 1 (' + e0(a) + ')</td><td>' + m(g, a) + '</td><td>' + m(x, a) + '</td></tr>'
-    + '<tr><td>Marge, cost killer (' + e0(o) + ')</td><td>' + m(g, o) + '</td><td>' + m(x, o) + '</td></tr></table>';
-  info.textContent = (f.trouve ? 'Forfait ' + f.trouve + '. ' : f.raison + ' ') + 'Coût sur ' + 2 * f.km + ' km (aller et retour)' + (ret ? ', course retour comprise' : ', retour à vide compris') + '.' + (f.source === 'liste' ? ' Forfaits au coût cost killer, arrondis au-dessus.' : ' Prix de l’onglet « Prix au forfait ».');
+    + '<tr><td>Marge, cost killer (' + e0(o) + ')</td><td>' + m(g, o) + '</td><td>' + m(x, o) + '</td></tr>'
+    + '<tr><td>Marge, sans rémunération (' + e0(l) + ')</td><td>' + m(g, l) + '</td><td>' + m(x, l) + '</td></tr></table>';
+  info.textContent = (f.trouve ? 'Prix de lancement ' + f.trouve + '. ' : f.raison + ' ') + 'Coût sur ' + 2 * f.km + ' km (aller et retour)' + (ret ? ', course retour comprise' : ', retour à vide compris') + '.' + (f.source === 'liste' ? ' Liste enregistrée dans la calculette.' : ' Prix de l’onglet « Prix de lancement ».');
 }
 function calc() {
   // volumineux : voiture obligatoire
@@ -274,7 +275,7 @@ function calc() {
   $('p-det').textContent = p ? (st.veh === 'voiture' ? 'Voiture' : 'Scooter') + ' · ' + (st.quand === 'later' ? 'Le ' + dl + ', ' + st.slotL : QL[st.quand]) + ' · ' + ({ pli: 'Pli', colis: 'Colis', volumineux: 'Volumineux' })[st.type] + (st.xf.length ? ' · ' + (st.xf.length + 1) + ' collectes' : '') + (st.xt.length ? ' · ' + (st.xt.length + 1) + ' livraisons' : '') + ($('ret').checked ? ' · avec retour' : '') + ' · ' + eur(p.ht) + ' HT · marge ' + (st.marge > 0 ? '+' : '') + st.marge + ' %' : '';
   // Détail du calcul (contrôle) : grille, km en plus, adresses ajoutées, majoration, retour, marge, TVA
   const q = p && p.q, L = (k, v, b) => '<div>' + (b ? '<b>' + k + '</b><b>' + v + '</b>' : '<span>' + k + '</span><span>' + v + '</span>') + '</div>', sg = n => (n < 0 ? '− ' : '+ ') + eur(Math.abs(n));
-  $('p-calc').innerHTML = p && p.fq ? [L('Forfait ' + p.f.trouve, eur(p.f.base[st.veh]) + ' TTC'), p.fq.maj ? L('Majoration ' + p.fq.majLabel.toLowerCase() + ' (' + Math.round(p.fq.maj * 100) + ' %)', sg(p.fq.aller - p.f.base[st.veh])) : '', p.fq.retour ? L('Retour (−50 %)', sg(p.fq.retour)) : '',
+  $('p-calc').innerHTML = p && p.fq ? [L('Prix de lancement ' + p.f.trouve, eur(p.f.base[st.veh]) + ' TTC'), p.fq.maj ? L('Majoration ' + p.fq.majLabel.toLowerCase() + ' (' + Math.round(p.fq.maj * 100) + ' %)', sg(p.fq.aller - p.f.base[st.veh])) : '', p.fq.retour ? L('Retour (−50 %)', sg(p.fq.retour)) : '',
     p.ttc !== p.fq.ttc ? L('Marge ' + (st.marge > 0 ? '+' : '') + st.marge + ' %, arrondi à 5 €', sg(p.ttc - p.fq.ttc)) : '', L('dont TVA', eur(Math.round((p.ttc - p.ht) * 100) / 100)), L('À encaisser', eur(p.ttc) + ' TTC', 1)].join('') : q ? [L('Grille ' + zn(st.srv.zoneFrom) + ' → ' + zn(st.srv.zoneTo) + ', ' + st.veh, eur(q.base) + ' HT'),
     q.supp ? L('Distance au-delà du prévu : ' + q.extraKm + ' km', sg(q.supp)) : '', q.stops ? L('Adresses ajoutées', sg(q.stops)) : '',
     q.majAmt ? L('Majoration ' + (q.majLabel || '').toLowerCase() + ' (' + Math.round(q.maj * 100) + ' %)', sg(q.majAmt)) : '',
