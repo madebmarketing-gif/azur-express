@@ -28,11 +28,11 @@ button,summary,select{cursor:pointer}
 .hero{position:relative;background:var(--yel);overflow:hidden}
 .bg{position:absolute;inset:0;width:100%;height:100%}
 .city{opacity:.2;fill:var(--navy);font:700 19px Inter,system-ui,sans-serif}.city.off{visibility:hidden}
-.moto{opacity:.4}
+.moto{opacity:.3}
 /* téléphone : une fois le prix affiché, plus de scooter sous les textes */
 .hero:has(#pr:not([hidden])) .bg-m .moto{visibility:hidden}
 .bg-l{display:none;overflow:visible;height:calc(100% - 80px)}
-.bg-m{top:auto;bottom:88px;height:200px;overflow:visible}.bg-m .city{font-size:58px}
+.bg-m{top:auto;bottom:88px;height:200px;overflow:visible}.bg-m .city{font-size:var(--nom,58px)}
 .hero:has(#book:not([hidden])) :is(.bg-m,.down){display:none}
 /* bloc 1 : tout l'écran, avec trois questions qui ouvrent leur réponse dans le bloc 2 */
 .hero{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
@@ -322,6 +322,9 @@ $('f-date').min = iso(today); $('f-date').value = iso(tomorrow);
 
 // les villes, en filigrane, s'effacent dès qu'un texte ou un bouton passe dessus
 function cities() {
+  // téléphone : la carte occupe la place libre entre le formulaire et la barre du bas, pour que Saint-Tropez reste visible
+  const carte = document.querySelector('.bg-m'), barre = document.querySelector('.down').getBoundingClientRect();
+  if (carte.getClientRects().length && barre.height) { const h = Math.max(120, Math.min(205, barre.top - $('ask').getBoundingClientRect().bottom + 6)); carte.style.height = h + 'px'; carte.style.bottom = barre.height + 14 + 'px'; carte.style.setProperty('--nom', Math.max(58, 9.5 * 960 / h) + 'px'); }
   const boxes = [], bas = document.querySelector('.hero').getBoundingClientRect().bottom - 4;
   document.querySelectorAll('.say .ln, #addr, #later:not([hidden]), #pr:not([hidden]), #go, #ask .ck, #tk:not([hidden]) summary, #tk[open]:not([hidden]), #msg:not([hidden]), #book:not([hidden]) .card, header a, .down').forEach(el => { const g = document.createRange(); g.selectNodeContents(el); boxes.push(...g.getClientRects(), ...(el.matches('.ln, #addr, #pr, .ck, #tk, #tk summary') ? [] : [el.getBoundingClientRect()])); });
   document.querySelectorAll('.city').forEach(c => { const a = c.getBoundingClientRect(); c.classList.toggle('off', a.bottom > bas || a.left < 0 || boxes.some(b => b.width && a.left < b.right + 10 && a.right > b.left - 10 && a.top < b.bottom + 4 && a.bottom > b.top - 4)); });
@@ -373,7 +376,7 @@ function scooter(svg, u, dx0, dy0, taille, gras) { // u : une unité de carte da
 }
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const pret = {}, large = matchMedia('(min-width:761px)'); let visible = true, prevu = 0;
-  const image = t => { prevu = 0; if (!visible) return; const k = large.matches ? 'bg-l' : 'bg-m'; pret[k] = pret[k] || (large.matches ? scooter(document.querySelector('.bg-l'), .62, 520, -4, 1.05, 1) : scooter(document.querySelector('.bg-m'), 1, 0, 0, 1.3, 1.35)); pret[k](t); prevu = requestAnimationFrame(image); };
+  const image = t => { prevu = 0; if (!visible) return; const k = large.matches ? 'bg-l' : 'bg-m'; pret[k] = pret[k] || (large.matches ? scooter(document.querySelector('.bg-l'), .62, 520, -4, 1.05, 1) : scooter(document.querySelector('.bg-m'), 1, 0, 0, 1.1, 1.35)); pret[k](t); prevu = requestAnimationFrame(image); };
   new IntersectionObserver(e => { visible = e[e.length - 1].isIntersecting; if (visible && !prevu) prevu = requestAnimationFrame(image); }).observe($('ask'));
 }
 
