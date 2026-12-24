@@ -3,7 +3,7 @@
 // On ne croit pas le message sur parole : on relit le paiement chez SumUp avec la clé API.
 // Si la course vient de passer à « Payée » : mise à jour du Sheet et alerte Telegram à l'équipe.
 import { json } from '../../lib/core.js';
-import { findCourse, setStatut, telegram, CANAUX } from '../../lib/courses.js';
+import { findCourse, setStatut, telegram, gmailReady, gmailSend, CANAUX } from '../../lib/courses.js';
 
 export async function onRequestPost({ request, env }) {
   if (!env.SUMUP_API_KEY) return json({ ok: false }, 503);
@@ -21,6 +21,10 @@ export async function onRequestPost({ request, env }) {
     const origin = new URL(request.url).origin;
     const txt = ['Nouvelle course payée · ' + (k.ttc ? k.ttc + ' € TTC' : ''), k.creneau, 'Départ : ' + k.depart, 'Arrivée : ' + k.arrivee, k.type, 'Client : ' + [k.nom, k.tel, k.email].filter(Boolean).join(' · '), 'Confirmation par : ' + (CANAUX[k.canal] || 'non précisé'), k.consignes ? 'Consignes : ' + k.consignes : ''].filter(Boolean).join('\n');
     await telegram(env, txt, origin + '/cotation#c-' + k.id);
+    if (k.client === 'Transporteur' && k.email && gmailReady(env)) { // page /transporteurs : confirmation envoyée toute seule
+      const mot = ['Bonjour,', '', 'Votre réservation est payée et confirmée.', '', 'Quand : ' + k.creneau, 'Prestation : ' + k.type, (k.arrivee ? 'Collecte : ' : 'Rendez-vous : ') + k.depart, k.arrivee ? 'Livraison : ' + k.arrivee : null, 'Montant : ' + k.ttc + ' € TTC', '', 'Un changement ? Répondez à cet e-mail.', '', 'Azur Express Delivery'].filter(x => x !== null).join('\n');
+      await gmailSend(env, k.email, 'Réservation confirmée, ' + k.creneau, mot).catch(() => {});
+    }
   }
   return json({ ok: true });
 }

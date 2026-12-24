@@ -18,11 +18,13 @@ Réglages dans `index.html` : objet `CONFIG` (numéro WhatsApp, adresse Formspre
 
 ## Page transporteurs (B2B)
 
-- `transporteurs.html` (adresse /transporteurs) : phrase à compléter, prix HT, remplacement de tournée, réservation d'un rappel. Les prix demi-journée et journée sont écrits dans la page.
-- `functions/api/transporteurs.js` : prix de la phrase (même grille et mêmes majorations que l'accueil), créneaux libres (jours ouvrés, de 7 h à 19 h, un appel par heure, au moins 1 h à l'avance), réservation, compteur de clics.
-- Onglets créés tout seuls dans le Sheet au premier usage : « Rappels transporteurs » (changer le statut « À rappeler » libère le créneau) et « Clics transporteurs » (aucun nom, aucune adresse IP).
+- `transporteurs.html` (adresse /transporteurs) : phrase à compléter avec prix HT « dans l'heure » (hors jours ouvrés 8 h – 17 h, premier créneau libre), calendrier (livraison, demi-journée, journée), demande écrite. Aucun téléphone. Limites affichées en scooter : 40 cm et 15 kg.
+- « Renvoyer un chauffeur » : heures (aller-retour à 45 km/h + 20 min) x coût horaire réglable, 65 € par défaut (chauffeur en heures sup, véhicule, carburant, structure, d'après le CNR, juin 2026). Affiché seulement quand ce coût dépasse notre prix HT.
+- `functions/api/transporteurs.js` : prix (même grille et mêmes majorations que l'accueil), créneaux (10 jours ouvrés, 8 h – 18 h), réservation, demandes écrites, compteur de visites. Les prix demi-journée et journée y sont écrits (`FORFAIT`). Aucun créneau n'est bloqué : deux réservations à la même heure sont possibles.
+- **Paiement fermé par défaut.** Variable Cloudflare `TRANSPORTEURS_PAIEMENT` = `oui`, puis nouveau déploiement, pour l'ouvrir, après l'inscription au registre. Fermé, « Réserver » note seulement qui prévenir.
+- Réservation payée : ligne dans « Demandes » (statut client « Transporteur »), alerte Telegram, confirmation par e-mail si Gmail est branché (`GMAIL_*`).
+- Onglets créés tout seuls au premier usage : « Messages transporteurs » et « Clics transporteurs » (aucun nom, aucune adresse IP). « Rappels transporteurs » ne sert plus.
 - Liens à mettre dans les mails : `/transporteurs?m=1`, `?m=2`, `?m=3`. Le même lien pour tous les destinataires : ne jamais y ajouter un identifiant de personne.
-- Chaque réservation envoie une alerte Telegram ; sans Telegram, un e-mail si les variables GMAIL_* sont remplies ; sinon elle n'apparaît que dans le Sheet.
 
 ## Mise en route sur Cloudflare Pages
 
