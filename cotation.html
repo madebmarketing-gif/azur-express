@@ -351,7 +351,28 @@ const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 const intl = t => { let d = String(t || '').replace(/[^\d+]/g, ''); if (d.startsWith('+')) return d.slice(1); if (d.startsWith('00')) return d.slice(2); if (d.startsWith('0')) return '33' + d.slice(1); return d; };
 const esc = v => String(v ?? '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const runs = { list: [], gmail: false, open: (location.hash.match(/^#c-(.+)$/) || [])[1] || null };
+// Mode démo : /cotation?demo → 10 courses fictives, rien n'est écrit dans le Sheet. Les messages partent vers le numéro et l'e-mail de l'entreprise.
+const DEMO = location.search.includes('demo');
+function demoRuns() {
+  const T = '06 95 20 28 45', M = 'jeveuxuncoursier@gmail.com', d = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  const L = [
+    ['Payée', 'whatsapp', "Urgent, dans l'heure", 'Hôtel Martinez, 73 boulevard de la Croisette, Cannes', 'Hôtel de Paris, Monte-Carlo', 'Zone Cannes', 'Zone Monaco', 'Pli · scooter', 'Conciergerie Martinez', 84, 'Remettre à la réception, au nom de M. Laurent'],
+    ['Payée', 'sms', "Aujourd'hui 8 h – 18 h", 'Cabinet de radiologie, 10 boulevard Carnot, Cannes', 'Clinique Saint-George, 2 avenue de Rimiez, Nice', 'Zone Cannes', 'Zone Nice', 'Pli · scooter', 'Cabinet de radiologie', 48, 'Pochette scellée, signature à la remise'],
+    ['Payée', 'email', 'Le ' + d + ' 10 h – 12 h', 'Port Vauban, Antibes', 'Port Pierre Canto, Cannes', 'Zone Antibes', 'Zone Cannes', 'Colis · scooter', 'Yacht Lady M', 42, 'Pièce détachée, remettre au capitaine au ponton'],
+    ['Confirmée', 'whatsapp', "Aujourd'hui 8 h – 18 h", 'Palais des Festivals, Cannes', 'Gare de Nice-Ville', 'Zone Cannes', 'Zone Nice', 'Pli · scooter', 'Agence événementielle', 52, ''],
+    ['Confirmée', 'sms', 'Le ' + d + ' 14 h – 16 h', 'Sophia Antipolis, Valbonne', 'Aéroport Nice Côte d’Azur', 'Zone Valbonne', 'Zone Nice', 'Volumineux · voiture', 'Cabinet d’architectes', 96, 'Maquette fragile, 2 cartons'],
+    ['En route', 'whatsapp', "Urgent, dans l'heure", 'Carlton, 58 boulevard de la Croisette, Cannes', 'Hôtel du Cap-Eden-Roc, Antibes', 'Zone Cannes', 'Zone Antibes', 'Pli · scooter', 'Conciergerie Carlton', 39, 'Passeport oublié, remettre en main propre'],
+    ['En route', 'email', "Aujourd'hui 8 h – 18 h", 'Gare de Grasse', 'Mougins, avenue Notre-Dame de Vie', 'Zone Grasse', 'Zone Mougins', 'Colis · scooter', 'Parfumerie de Grasse', 35, ''],
+    ['Récupérée', 'sms', "Aujourd'hui 8 h – 18 h", 'Cabinet d’avocats, rue d’Antibes, Cannes', 'Tribunal judiciaire de Grasse', 'Zone Cannes', 'Zone Grasse', 'Pli · scooter', 'Cabinet d’avocats', 45, 'Dépôt au greffe avant 16 h'],
+    ['Livrée', 'whatsapp', "Aujourd'hui 8 h – 18 h", 'Majestic Barrière, 10 boulevard de la Croisette, Cannes', 'Port Hercule, Monaco', 'Zone Cannes', 'Zone Monaco', 'Colis · scooter', 'Particulier', 88, 'Cadeau, ne pas sonner avant 11 h'],
+    ['Livrée', 'email', 'Le ' + d + ' 8 h – 10 h', 'Port de Saint-Tropez', 'Hôtel Byblos, Saint-Tropez', 'Zone Saint-Tropez', 'Zone Saint-Tropez', 'Pli · scooter', 'Conciergerie Byblos', 30, '']
+  ];
+  const O = ['Payée', 'Confirmée', 'En route', 'Récupérée', 'Livrée'];
+  return L.map((x, i) => ({ statut: x[0], canal: x[1], creneau: x[2], jour: /^Le /.test(x[2]) ? d : '', depart: x[3], arrivee: x[4], zoneDep: x[5], zoneArr: x[6], type: x[7], nom: x[8] + ' (démo)', ttc: String(x[9]), consignes: x[10], tel: T, email: M, retour: 'Non', id: 'demo' + String(i + 1).padStart(2, '0'),
+    suivi: O.slice(0, O.indexOf(x[0]) + 1).map((s, k) => s + ' 24/12/2026 ' + String(8 + k) + ':' + String(10 + i * 3).padStart(2, '0')).join(' · ') }));
+}
 async function loadRuns() {
+  if (DEMO) { if (!runs.list.length) runs.list = demoRuns(); $('c-run').hidden = false; $('r-ref').textContent = 'Démo · 10 courses fictives'; return drawRuns(); }
   try {
     const r = await fetch('/api/cote-courses'); if (!r.ok) return;
     const j = await r.json(); runs.list = j.courses || []; runs.gmail = !!j.gmail; $('c-run').hidden = false; drawRuns();
@@ -373,6 +394,7 @@ function drawRuns() {
   if (runs.open) { const el = document.getElementById('c-' + runs.open); if (el && !runs.scrolled) { runs.scrolled = 1; el.scrollIntoView({ block: 'start' }); } }
 }
 async function setStatut(c, statut, email) {
+  if (DEMO) { if (email) throw new Error('Démo : l’envoi automatique d’e-mail n’est pas simulé.'); c.statut = statut; return { ok: true }; }
   const r = await fetch('/api/cote-courses', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: c.id, statut, email }) });
   const j = await r.json().catch(() => ({})); if (!j.ok) throw new Error(j.error || 'Étape non enregistrée : réessayez.'); c.statut = statut; return j;
 }
