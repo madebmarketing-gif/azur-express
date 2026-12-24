@@ -113,18 +113,69 @@ footer{background:#ff9c78}
 .fin .btn{font-size:20px}
 .fin .bas{margin-top:32px;justify-content:flex-start;gap:4px 24px;font-size:16px}
 .bas>*{min-height:44px;display:inline-flex;align-items:center}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.v{transition:none}}
+/* Un bloc = un écran, comme sur l'accueil : chaque défilement amène le bloc suivant en entier */
+.bloc{display:flex;flex-direction:column;justify-content:center;min-height:100vh;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always}
+.bloc>.wrap,.bloc>.top,.bloc>.hero{width:100%}
+html{scroll-snap-type:y mandatory}
+html.saisie{scroll-snap-type:none} /* pendant la saisie, le clavier du téléphone ne doit pas déplacer la page */
+/* Retour, en bas de chaque bloc */
+.ret{flex:none;display:flex;align-items:center;justify-content:center;gap:12px;min-height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--ink);color:#fff;font-size:17px;font-weight:700;text-decoration:none}
+.ret svg{width:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.zone .ret{background:var(--cream);color:var(--ink)}
+.bloc>.wrap{flex:1;align-content:center}
+/* Transition : le contenu glisse et apparaît, depuis le bas en descendant, depuis le haut en remontant */
+.anime .bloc>:not(.ret){transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)}
+.anime .bloc.bas>:not(.ret){opacity:0;transform:translateY(48px)}
+.anime .bloc.haut>:not(.ret){opacity:0;transform:translateY(-48px)}
+.b1{justify-content:flex-start}
+.b1 .top,.b1 .hero,.reg{position:relative;z-index:1}
+.b1 #scene{position:relative;flex:1 1 120px;min-height:120px}
+.b1 .scene{position:absolute;left:0;bottom:0;height:max(100%,34.2vw)} /* le ciel remonte derrière le texte */
+.duo{transform-origin:644px 400px}.decor{transform-origin:644px 322px}.soleil{transform-origin:760px 200px}
+@media(min-width:701px) and (max-height:960px){.duo{transform:scale(.72)}.decor{transform:scaleY(.5)}.soleil{transform:scale(.6,1.2)}}
+@media(min-width:701px) and (max-height:720px){.duo{transform:scale(.6)}.decor{transform:scaleY(.36)}.soleil{transform:scale(.45,1.25)}}
+#cout1:not([hidden])+.evite{display:none}
+.bf{justify-content:space-between}.bf .faq{flex:1;align-content:center;padding-block:clamp(10px,3vh,40px)}
+#prevoir{align-items:center}
+.jours{grid-template-columns:repeat(10,1fr)}.heures{grid-template-columns:repeat(10,1fr)}
+.jours button{min-height:76px}.jours .n{font-size:22px}
+#plan{gap:12px}
+@media(max-width:1000px){.jours,.heures{display:flex;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--pad)*-1);padding:3px var(--pad) 3px 3px;margin-left:-3px}.jours button{flex:0 0 58px}.heures button{flex:0 0 66px}}
+@media(max-width:700px){
+.bloc>.wrap{padding-block:20px;gap:14px}
+.top{padding-block:8px}.hero{padding-top:4px}h1{margin-bottom:8px;font-size:16px}.phrase{margin-bottom:12px;line-height:1.26}
+.act{gap:10px}.btns{flex-wrap:nowrap;gap:8px}.btns .btn{min-height:52px;padding:0 18px;font-size:17px}
+.evite{margin-top:12px;font-size:16px}#cout1{font-size:17px}
+.reg{padding:8px var(--pad) 10px;font-size:14px}
+.h2s{margin-bottom:8px;font-size:clamp(25px,7.2vw,30px)}.side,.main{flex-basis:100%}.side p,.side p+p{font-size:16px}.side p+p{margin-top:6px}
+#prevoir{align-content:center}#prevoir .side p:not(.cout){display:none}#plan{gap:9px}#plan .lib{font-size:15px}#plan .lib:first-child{display:none}
+#formule{grid-template-columns:1fr 1.25fr 1fr}#formule button{min-height:48px;padding:4px;font-size:16px}#formule span{display:none}
+#vehicule button{min-height:54px;padding:4px 6px;font-size:14px}#vehicule b{font-size:16px}
+.jours button{min-height:66px;font-size:14px}.jours .n{font-size:20px}.heures button{min-height:44px}
+.mini{font-size:18px;line-height:1.7}.pied{flex-wrap:nowrap;gap:12px;margin-top:0}.pied .prix{grid-template-columns:auto;justify-items:start;gap:0;font-size:15px}.pied .prix b{font-size:34px}.pied .prix.txt b{font-size:22px}.pied .prix small{font-size:14px}.pied .btn{min-height:52px;padding:0 18px;font-size:16px}
+#mot{gap:10px}textarea{min-height:110px}
+.zone h2{margin-bottom:8px}
+.faq h2{flex-basis:100%;font-size:30px}.faq .main{flex-basis:100%}summary{min-height:48px;padding:4px 0;font-size:17px}details p{margin-bottom:12px;font-size:16px}.pl{font-size:28px}
+.fin{padding-block:16px 8px}.fin .big{font-size:22px}.fin>div{gap:10px}.fin .btn{min-height:46px;font-size:17px}.fin .bas{margin-top:2px;flex-wrap:nowrap;gap:0 14px;font-size:14px}.fin .bas span{display:none}
+}
+@media(max-width:700px){.ret{min-height:calc(46px + env(safe-area-inset-bottom));font-size:16px}.bloc>.wrap{padding-block:12px}#plan .lib{display:none}}
+@media(max-width:700px) and (max-height:620px){.b1 h1,.prix small{display:none}.b1 #scene{flex-basis:84px;min-height:84px}.reg{font-size:13px;line-height:1.3;padding-block:5px}#prevoir .h2s{font-size:21px;margin-bottom:0}#prevoir .side .cout{display:none}#plan{gap:7px}#vehicule span{display:none}#vehicule button,#formule button{min-height:44px}.jours button{min-height:60px}.fin .big{display:none}.fin .bas{font-size:13px}.b1 .hero{padding-bottom:0}.faq h2{font-size:24px}.bf .wrap{gap:6px}summary{min-height:44px;font-size:16px;line-height:1.15}.fin{padding-block:8px 2px}}
+@media(max-width:350px){.phrase{font-size:23px}.prix b{font-size:42px}.btns .btn{padding:0 13px;font-size:16px}.pied .prix b{font-size:28px}.pied .btn{padding:0 12px}}
+@media(min-width:701px) and (max-height:820px){.phrase{font-size:min(3.6vw,6.6vh)}.bloc>.wrap{padding-block:24px}.evite{margin-top:12px}.h2s,h2{font-size:38px}.jours button{min-height:60px}#plan{gap:7px}.mini{line-height:1.4}summary{min-height:50px;font-size:18px}.fin{padding-block:18px 10px}.fin .bas{margin-top:8px}.fin .big{font-size:32px}.zone img{max-width:min(720px,95vh)}}
+@media(max-height:499px){html{scroll-snap-type:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.v,.anime .bloc>:not(.ret){transition:none}}
 </style>
 </head>
 <body>
-<header class="top" id="haut"><b>Azur Express</b><a href="#ecrire">Nous écrire</a></header>
 <main>
+<div class="bloc b1" id="haut">
+<header class="top"><b>Azur Express</b><a href="#b3">Nous écrire</a></header>
 <section class="hero">
   <h1>Votre partenaire dépannage, au quotidien</h1>
   <p class="phrase" data-p="course">J'ai besoin <span class="nw">d'<span class="pk" data-pk="veh" data-l="Véhicule">un scooter</span></span> pour livrer <span class="pk" data-pk="quoi" data-l="Taille du colis">un petit colis</span> <span class="nw"><span id="de">de </span><span class="pk" data-pk="dep" data-l="Ville de départ">Cannes</span></span> à <span class="nw"><span class="pk" data-pk="arr" data-l="Ville d'arrivée">Nice centre</span>,</span> <span class="nw" id="quand">dans l’heure.</span></p>
   <div class="act">
     <p class="prix txt" id="prix" aria-live="polite"><b>…</b></p>
-    <div class="btns"><button type="button" class="btn" id="reserver">Réserver</button><a class="btn l" href="#prevoir">C'est pour plus tard</a></div>
+    <div class="btns"><button type="button" class="btn" id="reserver">Réserver</button><a class="btn l" href="#b2">C'est pour plus tard</a></div>
   </div>
   <p class="evite cout" id="cout1" hidden></p>
   <p class="evite"><b>Ce que vous évitez :</b> <span id="evite">un chauffeur à détourner de sa tournée, des heures sup ou des récups, une équipe fatiguée et un client énervé.</span></p>
@@ -132,8 +183,8 @@ footer{background:#ff9c78}
 <div id="scene" data-veh="scooter">
 <svg role="img" aria-label="Au lever du soleil sur la corniche, un camion arrêté au bord de la route. Azur Express prend le relais." viewBox="0 0 1288 440" preserveAspectRatio="xMidYMax slice" class="scene">
 <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7a27c"/><stop offset="1" stop-color="#2c8a90"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9b0"/><stop offset="1" stop-color="#ff9c78"/></linearGradient></defs>
-<rect width="1288" height="230" fill="url(#sky)"/>
-<circle cx="760" cy="196" r="84" fill="#fff3d6"/>
+<rect width="1288" height="330" fill="url(#sky)"/>
+<g class="decor"><circle class="soleil" cx="760" cy="196" r="84" fill="#fff3d6"/>
 <rect y="200" width="1288" height="160" fill="url(#sea)"/>
 <g fill="#fff3d6"><rect x="690" y="212" width="140" height="5" rx="2.5"/><rect x="712" y="228" width="98" height="5" rx="2.5"/><rect x="728" y="245" width="66" height="5" rx="2.5"/></g>
 <path d="M0 118C90 84 170 96 250 128S400 190 520 201L0 201Z" fill="#c9727a"/>
@@ -141,21 +192,23 @@ footer{background:#ff9c78}
 <path d="M1288 104C1200 92 1130 132 1060 160S940 196 880 201L1288 201Z" fill="#c9727a"/>
 <path d="M1288 160C1210 158 1150 188 1090 212S1010 240 970 250L1288 268Z" fill="#8a4a63"/>
 <g fill="#ffe3c2"><path d="M96 214h22v-22l11-9 11 9v22zM150 222h30v-17h-30zM196 226h20v-26h-20z"/><path d="M1180 226h26v-20h-26zM1214 228h20v-30l-10-9-10 9z"/></g>
+</g>
 <path d="M0 322C300 300 900 300 1288 322V440H0Z" fill="#123f49"/>
 <path d="M0 336C300 315 900 315 1288 336V346C900 325 300 325 0 346Z" fill="#f4e6cf"/>
 <path d="M0 408C300 392 900 392 1288 408" fill="none" stroke="#f4e6cf" stroke-width="5" stroke-dasharray="46 34"/>
-<g transform="translate(442 222)"><ellipse cx="98" cy="152" rx="116" ry="8" fill="#0b2c34"/><rect x="0" y="22" width="132" height="112" rx="6" fill="#fff8ec"/><rect x="0" y="100" width="132" height="34" fill="#e3d3bc"/><path d="M136 58h34c8 0 13 4 16 11l12 27v38h-62z" fill="#f4e6cf"/><path d="M146 68h22c4 0 7 2 9 6l9 21h-40z" fill="#2c8a90"/><g fill="#0b2c34"><circle cx="34" cy="136" r="18"/><circle cx="164" cy="136" r="18"/></g><g fill="#e3d3bc"><circle cx="34" cy="136" r="7"/><circle cx="164" cy="136" r="7"/></g><path d="M172 58l34-34" stroke="#fff8ec" stroke-width="7" stroke-linecap="round"/><g fill="#fff8ec" opacity=".85"><circle cx="196" cy="34" r="10"/><circle cx="210" cy="14" r="14"/><circle cx="232" cy="-8" r="18"/></g></g>
+<g class="duo"><g transform="translate(442 222)"><ellipse cx="98" cy="152" rx="116" ry="8" fill="#0b2c34"/><rect x="0" y="22" width="132" height="112" rx="6" fill="#fff8ec"/><rect x="0" y="100" width="132" height="34" fill="#e3d3bc"/><path d="M136 58h34c8 0 13 4 16 11l12 27v38h-62z" fill="#f4e6cf"/><path d="M146 68h22c4 0 7 2 9 6l9 21h-40z" fill="#2c8a90"/><g fill="#0b2c34"><circle cx="34" cy="136" r="18"/><circle cx="164" cy="136" r="18"/></g><g fill="#e3d3bc"><circle cx="34" cy="136" r="7"/><circle cx="164" cy="136" r="7"/></g><path d="M172 58l34-34" stroke="#fff8ec" stroke-width="7" stroke-linecap="round"/><g fill="#fff8ec" opacity=".85"><circle cx="196" cy="34" r="10"/><circle cx="210" cy="14" r="14"/><circle cx="232" cy="-8" r="18"/></g></g>
 <g transform="translate(700 214)"><g class="v v-scooter"><ellipse cx="98" cy="184" rx="112" ry="8" fill="#0b2c34"/><g transform="translate(-20 -21) scale(.95)"><path fill="#0b2c34" fill-rule="evenodd" d="M46.9 215.8C57.6 214.8 67.5 207.9 72.5 198.0C72.9 197.1 73.2 196.5 73.3 196.4C73.3 196.4 73.8 196.6 74.3 197.0C75.6 197.9 77.1 198.5 78.5 198.7C80.8 199.1 166.7 199.0 168.6 198.7C170.8 198.3 173.1 197.1 174.7 195.6C175.4 194.9 176.0 194.4 176.1 194.4C176.1 194.5 176.3 194.9 176.5 195.5C179.2 202.8 185.8 210.0 193.1 213.3C205.6 219.0 221.0 215.1 229.9 204.0C244.5 185.8 236.1 159.8 213.8 154.1C213.1 153.9 213.0 153.8 213.2 153.6C214.1 152.7 220.0 149.9 225.2 147.8C230.0 145.9 231.1 145.2 232.0 143.0C233.1 140.7 232.6 138.5 229.1 130.8C226.7 125.5 225.7 124.3 221.3 121.0C218.3 118.8 217.5 118.0 215.5 115.6C207.1 105.0 192.7 89.2 187.3 84.5C179.0 77.3 170.2 77.6 170.2 85.0C170.2 87.1 170.7 88.2 177.1 99.5C179.9 104.4 179.8 104.0 178.7 105.6C178.1 106.4 177.2 107.9 176.5 108.9C174.8 111.4 175.0 111.3 173.9 110.2C172.0 108.3 169.5 107.0 167.0 106.5C165.5 106.2 165.6 106.4 165.6 101.4C165.5 97.8 165.6 97.4 165.9 96.9C166.5 96.0 166.8 94.7 166.7 92.3C166.5 87.5 164.8 86.5 154.6 85.5C150.9 85.1 149.0 87.1 149.1 91.4C149.1 94.7 149.7 95.9 151.9 97.0C152.8 97.5 153.6 97.7 157.9 98.4L159.7 98.7L159.9 101.2C159.9 102.6 160.0 104.3 160.0 105.0L160.0 106.2L158.9 106.2C157.9 106.2 157.8 106.2 157.5 105.6C155.1 101.8 149.8 101.1 145.6 104.1L144.3 105.1L143.7 104.5C142.3 103.1 141.1 102.7 135.1 101.8C129.2 101.0 124.5 100.0 121.3 98.9L118.4 98.0L116.8 95.3C115.9 93.9 114.8 91.9 114.2 90.9C112.4 87.8 110.0 83.9 109.1 82.6L108.2 81.3L108.6 80.0C108.9 79.3 109.2 78.6 109.2 78.6C109.3 78.6 110.1 78.7 111.2 78.9C116.3 80.1 120.0 78.6 122.9 74.3C127.0 68.1 128.5 58.0 126.5 50.3C123.2 37.0 110.2 30.3 97.0 35.0C88.1 38.2 81.9 46.4 81.4 55.9C80.9 62.7 83.3 67.4 88.5 70.4C90.2 71.4 90.4 71.5 90.4 72.1C90.4 73.7 90.2 74.1 88.5 75.6C81.3 81.8 78.2 90.4 79.9 99.6C81.1 106.0 81.1 109.2 80.2 114.0C78.7 121.9 78.8 127.7 80.6 131.8C81.0 132.7 81.4 133.5 81.4 133.7C81.8 134.6 78.8 133.4 76.5 131.8C73.7 129.8 71.8 129.3 67.2 129.3C65.4 129.3 62.7 129.3 61.2 129.2L58.5 129.1L58.6 127.6L58.6 126.1L61.1 126.0C67.5 125.8 71.9 122.8 73.5 117.4C74.1 115.4 74.2 87.6 73.6 85.1C72.5 80.6 69.2 77.2 64.7 76.1C62.7 75.5 20.7 75.6 18.6 76.1C14.1 77.3 10.5 80.7 9.4 85.1C8.7 87.5 8.8 115.4 9.4 117.4C11.0 122.3 15.2 125.6 20.1 126.0L21.9 126.1L24.1 129.4C25.3 131.3 26.3 132.8 26.2 132.9C26.2 132.9 24.5 133.0 22.5 133.0C18.5 133.0 17.6 133.2 16.3 134.5C13.8 136.9 13.7 139.8 15.9 143.5C19.2 148.8 20.8 150.5 23.8 151.4C24.0 151.5 23.2 152.7 19.6 157.5C14.6 164.1 14.3 164.7 14.1 166.2C13.9 167.9 15.1 169.8 16.6 170.3C16.8 170.4 16.6 170.9 16.2 171.6C15.9 172.3 15.3 173.8 14.9 174.9C8.0 195.7 25.2 217.7 46.9 215.8ZM151.3 155.1C152.6 153.6 155.0 150.6 156.7 148.4C158.5 146.3 160.0 144.4 160.1 144.3C160.2 144.1 159.5 143.0 158.1 140.8C153.0 133.2 152.6 132.5 152.6 130.1C152.6 126.2 154.5 123.6 158.8 122.0C159.9 121.6 161.1 121.1 161.3 121.0C161.8 120.8 161.8 120.8 161.7 117.5L161.7 114.2L159.3 114.2C156.9 114.1 156.9 114.1 156.1 114.9C154.0 117.2 149.9 118.2 147.3 117.2C146.4 116.9 144.4 115.0 144.4 114.5C144.4 114.4 143.9 114.7 143.4 115.1C141.2 117.1 142.2 117.0 125.4 117.1L110.5 117.2L110.1 119.0C109.6 121.5 109.7 121.7 110.7 121.9C112.1 122.1 120.6 123.3 125.5 124.0C130.4 124.7 133.4 125.2 135.0 125.8C140.5 127.7 143.5 131.6 144.6 138.2C144.9 140.4 148.0 156.5 148.4 157.7C148.6 158.6 148.3 158.8 151.3 155.1ZM39.1 129.7C40.2 129.3 40.6 129.2 45.5 129.1L50.7 129.0L50.8 128.2C50.8 127.7 50.8 127.0 50.7 126.6L50.6 126.0L41.2 126.0C35.6 126.0 31.8 126.1 31.8 126.2C31.8 126.3 32.7 127.6 33.8 129.2L35.8 132.1L36.9 131.1C37.5 130.6 38.5 130.0 39.1 129.7ZM127.8 153.0C127.8 151.1 126.0 143.6 125.4 143.1C125.0 142.8 115.5 142.6 115.5 142.9C115.5 142.9 115.9 143.2 116.4 143.5C118.9 144.7 121.5 148.4 123.2 152.8C123.4 153.4 127.8 153.5 127.8 153.0Z"/><path fill="#ff5a3c" d="M168.6 192.4C170.1 191.8 171.7 190.2 172.6 188.4C173.3 187.1 173.4 186.6 174.3 181.6C177.2 167.0 187.3 156.7 200.9 154.4C203.4 154.0 203.4 154.0 205.0 152.5C209.1 148.6 213.2 146.2 221.8 142.8C225.9 141.1 226.3 140.9 226.2 139.9C226.1 139.2 224.1 134.6 222.5 131.2C220.9 127.9 221.8 128.6 210.5 122.5C209.0 121.7 195.6 114.8 187.1 110.4C185.5 109.6 184.0 109.0 183.7 109.0C183.0 109.0 183.5 108.3 178.6 115.8C174.1 122.7 175.1 121.8 168.9 124.2C158.5 128.1 158.8 127.9 158.7 129.7C158.6 130.6 158.6 130.6 162.6 136.7C164.8 140.0 166.7 142.9 166.8 143.2C167.2 144.4 166.8 145.0 164.0 148.5C160.7 152.6 153.0 162.0 151.5 163.8C150.5 165.0 150.5 165.0 150.6 166.4C151.0 170.5 152.1 171.6 157.1 172.6C161.1 173.4 163.2 174.7 164.5 177.4C165.6 179.7 165.5 181.4 164.3 182.5C163.1 183.5 162.6 183.5 148.0 183.5C134.6 183.4 134.6 183.4 133.6 183.0C131.5 181.9 131.0 179.5 131.9 175.1C132.7 171.4 132.1 168.2 128.9 158.5L128.4 157.1L105.9 157.0L83.4 156.9L82.0 156.2C80.9 155.7 79.9 154.8 75.6 150.5C69.6 144.5 68.2 143.5 64.8 142.6C64.1 142.4 56.9 141.4 47.3 140.1C46.0 139.9 43.0 139.5 40.7 139.2C38.3 138.9 36.3 138.7 36.2 138.7C36.2 138.7 36.6 139.6 37.2 140.5C40.4 146.1 40.6 146.5 40.5 147.8C40.3 150.1 39.2 150.7 34.8 150.7L31.7 150.7L30.6 152.0C30.0 152.8 27.7 155.7 25.5 158.7C21.5 163.9 21.5 163.9 22.3 163.9C23.0 163.9 23.3 163.8 24.8 162.5C39.8 148.7 63.7 153.0 72.6 171.0C75.1 176.0 75.6 178.5 75.7 184.8C75.7 190.4 75.9 191.0 77.8 192.2C79.0 193.0 80.0 193.0 124.2 192.9C167.4 192.9 167.4 192.9 168.6 192.4Z"/><path fill="#fff3d6" d="M116.2 74.5C117.4 74.0 118.7 72.4 119.8 70.3C120.9 68.1 120.8 67.9 119.3 67.8C113.0 67.0 104.9 63.5 101.5 60.1C97.5 56.1 98.2 50.2 102.8 49.6C103.3 49.5 104.6 49.6 105.6 49.7C110.3 50.5 118.9 51.4 121.1 51.4C122.3 51.4 119.4 45.6 117.0 43.2C106.2 32.5 87.4 40.2 86.3 55.9C85.8 63.3 88.6 66.2 101.4 71.1C109.8 74.3 114.4 75.4 116.2 74.5Z"/><path fill="#fff3d6" d="M68.4 88.4C68.3 85.3 67.2 83.3 64.8 82.0C63.4 81.2 61.8 81.2 38.4 81.2C17.5 81.3 19.0 81.1 16.8 83.2C15.2 84.7 14.6 86.1 14.5 88.5L14.4 90.4L41.4 90.4L68.5 90.4L68.4 88.4Z"/><path fill="#fff3d6" d="M64.7 119.8C66.1 119.2 67.2 118.1 67.8 116.7C68.3 115.6 68.3 115.6 68.4 105.3L68.4 94.9L41.4 94.9L14.4 94.9L14.4 104.8C14.4 115.7 14.4 115.7 15.7 117.6C16.6 118.8 17.6 119.6 19.0 120.1C20.0 120.4 21.3 120.4 41.8 120.4C63.6 120.3 63.6 120.3 64.7 119.8Z"/><path fill="#fff3d6" d="M136.8 112.6C137.5 112.0 137.7 111.3 137.3 110.4C136.8 109.2 137.2 109.2 125.8 109.1C113.5 109.0 112.1 108.8 109.1 107.0C104.4 104.1 96.7 95.8 95.3 92.0C94.8 90.7 94.9 89.1 95.4 88.0C96.1 86.7 95.7 85.2 94.6 84.9C92.0 84.3 90.1 89.3 91.5 93.4C93.1 98.3 103.0 109.1 108.5 111.7C111.3 113.1 110.9 113.1 124.2 113.1C136.2 113.1 136.2 113.1 136.8 112.6Z"/><path fill="#e3d3bc" d="M210.1 206.4C227.9 202.6 234.2 179.6 220.9 167.2C207.6 154.9 185.9 163.4 183.9 181.8C182.7 193.2 191.2 204.7 202.3 206.5C203.1 206.6 203.9 206.7 204.1 206.8C204.7 206.9 208.8 206.7 210.1 206.4ZM203.6 192.2C197.3 190.2 195.4 182.4 200.1 177.9C202.8 175.3 206.3 174.8 209.7 176.4C215.4 179.1 216.0 187.3 210.8 190.9C208.9 192.3 205.7 192.8 203.6 192.2Z"/><path fill="#e3d3bc" d="M48.6 206.3C62.7 203.5 70.7 187.2 64.5 174.2C56.0 156.8 31.1 158.0 23.9 176.2C17.7 191.9 32.3 209.6 48.6 206.3ZM42.2 192.2C33.5 189.3 34.4 177.1 43.4 175.6C49.8 174.5 55.0 181.5 52.2 187.4C50.5 191.2 45.8 193.4 42.2 192.2Z"/><path fill="#ffd9b0" d="M32.3 145.8L33.8 145.7L33.0 144.4C30.3 139.6 29.7 138.7 29.3 138.5C28.3 138.1 20.8 138.1 20.5 138.5C20.0 139.1 20.0 139.2 22.0 142.2C24.4 145.9 24.5 146.0 28.2 146.0C29.6 146.0 31.5 145.9 32.3 145.8Z"/></g></g>
 <g class="v v-voiture"><ellipse cx="98" cy="184" rx="118" ry="8" fill="#0b2c34"/>
 <path d="M-6 164V104c0-8 4-14 12-16l24-38c4-6 9-9 16-9h66c8 0 14 3 19 9l30 38 22 6c10 3 15 9 15 19v51z" fill="#ff5a3c"/>
 <path d="M20 88l18-29c2-3 5-5 9-5h30v34zM88 54h22c5 0 9 2 12 6l22 28H88z" fill="#123f49"/>
 <path d="M-6 122h204" stroke="#fff3d6" stroke-width="7"/><rect x="184" y="102" width="14" height="10" rx="4" fill="#fff3d6"/><rect x="92" y="100" width="18" height="5" rx="2.5" fill="#fff3d6"/>
 <circle cx="106" cy="74" r="11" fill="#f0b48c"/><g fill="#0b2c34"><circle cx="38" cy="164" r="20"/><circle cx="154" cy="164" r="20"/></g><g fill="#f4e6cf"><circle cx="38" cy="164" r="8"/><circle cx="154" cy="164" r="8"/></g></g></g>
-</svg>
+</g></svg>
 </div>
 <p class="reg" id="registre">Démarrage dès notre inscription au registre des transporteurs, en cours.</p>
+</div>
 
-<div class="cream"><section class="wrap" id="prevoir">
+<div class="cream bloc" id="b2"><section class="wrap" id="prevoir">
   <div class="side">
     <h2 class="h2s">Un chauffeur absent la semaine prochaine&nbsp;?</h2>
     <p>Choisissez le jour, réservez, c'est réglé.</p>
@@ -165,14 +218,14 @@ footer{background:#ff9c78}
   <form class="main" id="plan" novalidate>
     <p class="lib">Il vous faut</p>
     <div class="choix" id="formule" role="group" aria-label="Formule">
-      <button type="button" data-v="course"><b>Une livraison</b>d'un point à un autre</button>
-      <button type="button" data-v="demi"><b>Une demi-journée</b>4 h, chauffeur et véhicule</button>
-      <button type="button" data-v="jour"><b>Une journée</b>7 h, chauffeur et véhicule</button>
+      <button type="button" data-v="course"><b>Livraison</b><span>d'un point à un autre</span></button>
+      <button type="button" data-v="demi"><b>Demi-journée</b><span>4 h, chauffeur et véhicule</span></button>
+      <button type="button" data-v="jour"><b>Journée</b><span>7 h, chauffeur et véhicule</span></button>
     </div>
     <p class="mini" id="miniCourse"><span class="pk" data-pk="quoi" data-l="Taille du colis"></span> <span class="nw"><span class="de">de </span><span class="pk" data-pk="dep" data-l="Ville de départ"></span></span> <span class="nw">à <span class="pk" data-pk="arr" data-l="Ville d'arrivée"></span></span></p>
     <div class="choix" id="vehicule" role="group" aria-label="Véhicule">
-      <button type="button" data-v="scooter"><b>En scooter</b>jusqu'à 40 cm et 15 kg</button>
-      <button type="button" data-v="voiture"><b>En voiture</b>jusqu'à 300 kg</button>
+      <button type="button" data-v="scooter"><b>En scooter</b><span>jusqu'à 40 cm et 15 kg</span></button>
+      <button type="button" data-v="voiture"><b>En voiture</b><span>jusqu'à 300 kg</span></button>
     </div>
     <p class="lib">Quel jour</p>
     <div class="g jours" id="jours" role="group" aria-label="Jour"></div>
@@ -180,9 +233,10 @@ footer{background:#ff9c78}
     <div class="g heures" id="heures" role="group" aria-label="Heure"></div>
     <div class="pied"><p class="prix" id="prix2" aria-live="polite"></p><button class="btn" id="reserver2">Réserver</button></div>
   </form>
-</section></div>
+</section>
+<a class="ret" href="#haut"><svg aria-hidden="true" viewBox="0 0 16 10"><path d="M2 8l6-6 6 6"/></svg>Retour au prix</a></div>
 
-<div class="ecrire"><section class="wrap" id="ecrire">
+<div class="ecrire bloc" id="b3"><section class="wrap" id="ecrire">
   <div class="side">
     <h2 class="h2s">Une tournée régulière, un besoin à part&nbsp;?</h2>
     <p>Écrivez comme vous le diriez. On vous répond par e-mail avec un prix.</p>
@@ -196,34 +250,38 @@ footer{background:#ff9c78}
     </form>
     <div class="ok" id="mOk" role="status" tabindex="-1" style="background:var(--cream)" hidden><p class="big">C'est envoyé</p><p>On vous répond à <b id="mRecap"></b>.</p></div>
   </div>
-</section></div>
+</section>
+<a class="ret" href="#b2"><svg aria-hidden="true" viewBox="0 0 16 10"><path d="M2 8l6-6 6 6"/></svg>Retour au calendrier</a></div>
 
-<section class="zone"><div class="wrap">
+<section class="zone bloc" id="b4"><div class="wrap">
   <img src="transporteurs-zone.svg" alt="Carte de la zone desservie : Var, Alpes-Maritimes et Monaco" loading="lazy" width="1555" height="1268">
   <div class="side">
     <h2>Du Var à Monaco</h2>
-    <p><b>Du lundi au vendredi, de 8 h à 18 h.</b><br>Soir, week-end et jours fériés : <a href="#ecrire">écrivez-nous</a>, tarif majoré.</p>
+    <p><b>Du lundi au vendredi, de 8 h à 18 h.</b><br>Soir, week-end et jours fériés : <a class="nw" href="#b3">écrivez-nous</a>, tarif majoré.</p>
     <p><b>Preuve de livraison,</b><br>photo ou signature.</p>
   </div>
-</div></section>
+</div>
+<a class="ret" href="#b3"><svg aria-hidden="true" viewBox="0 0 16 10"><path d="M2 8l6-6 6 6"/></svg>Retour à la demande</a></section>
 
-<div class="cream"><section class="wrap faq">
+<div class="cream bloc bf"><section class="wrap faq">
   <h2>Vos questions</h2>
   <div class="main">
-      <details><summary>Comment ce prix est calculé&nbsp;?<span class="pl" aria-hidden="true">+</span></summary><p>Selon la zone de départ, la zone d'arrivée et le véhicule. Départ dans l'heure, avant 8 h ou après 18 h : +30 %. Week-end et jours fériés : +50 %. Un départ dans l'heure le soir ou le week-end cumule les deux. Une adresse très éloignée du centre peut ajouter un supplément au kilomètre.</p></details>
-      <details><summary>D'où vient le coût d'un chauffeur renvoyé&nbsp;?<span class="pl" aria-hidden="true">+</span></summary><p>C'est une estimation : aller-retour à 45 km/h de moyenne et 20 minutes sur place. Les 65 € de l'heure comptent le chauffeur en heures sup, le véhicule, le carburant et les frais de structure, hors péages, d'après les <a href="https://www.cnr.fr/download/file/publications/CNR%20-%20les%20co%C3%BBts%20du%20d%C3%A9m%C3%A9nagement%20-%20actualisation%20juin%202026.pdf">coûts publiés par le Comité national routier</a> pour un utilitaire. Mettez votre propre chiffre.</p></details>
-      <details><summary>On passe avant les particuliers&nbsp;?<span class="pl" aria-hidden="true">+</span></summary><p>Oui. Votre course part en premier, même si elle n'est pas urgente.</p></details>
-      <details><summary>Et si vous êtes déjà en course&nbsp;?<span class="pl" aria-hidden="true">+</span></summary><p>Vous passez en priorité. Si deux courses tombent à la même heure, on fait partir un partenaire ou on cale l'heure avec vous.</p></details>
-      <details><summary>On a déjà des sous-traitants<span class="pl" aria-hidden="true">+</span></summary><p>Gardez-les. On est là le jour où ils sont pleins ou absents.</p></details>
-      <details><summary>Vous prenez quoi&nbsp;?<span class="pl" aria-hidden="true">+</span></summary><p>En scooter : enveloppes et colis jusqu'à 40 cm et 15 kg. Au-delà, en voiture, jusqu'à 300 kg. Pas de palettes. Un colis long ou fragile ? <a href="#ecrire">Écrivez-nous</a>.</p></details>
-      <details><summary>Vous êtes inscrits au registre des transporteurs&nbsp;?<span class="pl" aria-hidden="true">+</span></summary><p>L'inscription est en cours. Aucune course avant, et vous recevez tous les documents avant la première.</p></details>
+      <details name="faq"><summary>Comment ce prix est calculé&nbsp;?<span class="pl" aria-hidden="true">+</span></summary><p>Selon la zone de départ, la zone d'arrivée et le véhicule. Départ dans l'heure, avant 8 h ou après 18 h : +30 %. Week-end et jours fériés : +50 %. Un départ dans l'heure le soir ou le week-end cumule les deux. Une adresse très éloignée du centre peut ajouter un supplément au kilomètre.</p></details>
+      <details name="faq"><summary>D'où vient le coût d'un chauffeur renvoyé&nbsp;?<span class="pl" aria-hidden="true">+</span></summary><p>C'est une estimation : aller-retour à 45 km/h de moyenne et 20 minutes sur place. Les 65 € de l'heure comptent le chauffeur en heures sup, le véhicule, le carburant et les frais de structure, hors péages, d'après les <a href="https://www.cnr.fr/download/file/publications/CNR%20-%20les%20co%C3%BBts%20du%20d%C3%A9m%C3%A9nagement%20-%20actualisation%20juin%202026.pdf">coûts publiés par le Comité national routier</a> pour un utilitaire. Mettez votre propre chiffre.</p></details>
+      <details name="faq"><summary>On passe avant les particuliers&nbsp;?<span class="pl" aria-hidden="true">+</span></summary><p>Oui. Votre course part en premier, même si elle n'est pas urgente.</p></details>
+      <details name="faq"><summary>Et si vous êtes déjà en course&nbsp;?<span class="pl" aria-hidden="true">+</span></summary><p>Vous passez en priorité. Si deux courses tombent à la même heure, on fait partir un partenaire ou on cale l'heure avec vous.</p></details>
+      <details name="faq"><summary>On a déjà des sous-traitants<span class="pl" aria-hidden="true">+</span></summary><p>Gardez-les. On est là le jour où ils sont pleins ou absents.</p></details>
+      <details name="faq"><summary>Vous prenez quoi&nbsp;?<span class="pl" aria-hidden="true">+</span></summary><p>En scooter : enveloppes et colis jusqu'à 40 cm et 15 kg. Au-delà, en voiture, jusqu'à 300 kg. Pas de palettes. Un colis long ou fragile ? <a class="nw" href="#b3">Écrivez-nous</a>.</p></details>
+      <details name="faq"><summary>Vous êtes inscrits au registre des transporteurs&nbsp;?<span class="pl" aria-hidden="true">+</span></summary><p>L'inscription est en cours. Aucune course avant, et vous recevez tous les documents avant la première.</p></details>
   </div>
-</section></div>
-</main>
+</section>
 <footer><div class="fin">
   <div><p class="big">Une livraison à confier&nbsp;?</p><a class="btn" href="#haut">Réserver</a></div>
   <div class="bas"><span>Azur Express Delivery</span><a href="mailto:jeveuxuncoursier@gmail.com">jeveuxuncoursier@gmail.com</a><a href="/#mentions">Mentions légales</a></div>
 </div></footer>
+<a class="ret" href="#haut"><svg aria-hidden="true" viewBox="0 0 16 10"><path d="M2 8l6-6 6 6"/></svg>Retour au prix</a>
+</div>
+</main>
 
 <dialog id="boite" aria-labelledby="titre"><div class="boite">
   <div class="haut"><h2 id="titre">Votre réservation</h2><button type="button" class="x" id="fermer" aria-label="Fermer">×</button></div>
@@ -277,6 +335,15 @@ document.querySelectorAll('[data-pk]').forEach(p => {
   pks.push({ k, mot, sel });
 });
 
+/* ---------- Transition entre les blocs, dans les deux sens ---------- */
+const vue = new IntersectionObserver(l => l.forEach(e => {
+  const haut = e.boundingClientRect.top < 0;
+  if (e.target.id === 'b3' && !e.isIntersecting) document.documentElement.classList.remove('saisie');
+  e.target.classList.toggle('bas', !e.isIntersecting && !haut); e.target.classList.toggle('haut', !e.isIntersecting && haut);
+}), { rootMargin: '-22% 0px' });
+$('mot').addEventListener('focusin', () => document.documentElement.classList.add('saisie'));
+document.querySelectorAll('.bloc').forEach(b => vue.observe(b)); requestAnimationFrame(() => document.documentElement.classList.add('anime'));
+
 /* ---------- Prix ---------- */
 const prix = { heure: null, plan: null }; let tour = 0, km = 0;
 async function demande(quand) {
@@ -291,7 +358,7 @@ async function calcule() {
   const [h, j] = await Promise.all([conf.urgent ? demande('heure') : null, conf.urgent && s.formule !== 'course' ? {} : demande('jour')]).then(([a, b]) => [a || b, b]); if (t !== tour) return;
   prix.heure = h.ht || null; km = h.km || 0; affiche($('prix'), prix.heure, h.majoration);
   prix.plan = s.formule === 'course' ? j.ht || null : FORFAIT[s.formule][s.veh];
-  affiche($('prix2'), prix.plan, s.formule === 'course' ? '' : 'Chauffeur et véhicule compris');
+  affiche($('prix2'), prix.plan, s.formule === 'course' ? '' : 'Chauffeur et véhicule, ' + DUREE[s.formule] + ' h');
   $('reserver').textContent = prix.heure ? 'Réserver' : 'Nous écrire'; evite();
 }
 // Coût d'un chauffeur renvoyé : heures x coût horaire tout compris, que le visiteur règle lui-même.
@@ -304,7 +371,7 @@ function cout(P, ht) {
   sel.setAttribute('aria-label', 'Votre coût horaire'); sel.append(...TAUX.map(t => new Option(t + ' € de l’heure, chauffeur et véhicule', t))); sel.value = s.taux;
   sel.addEventListener('change', () => { s.taux = +sel.value; evite(); P.querySelector('select').focus(); });
   pk.append(el('span', s.taux + ' €'), sel); pk.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" viewBox="0 0 12 8"><path d="M1 1.5l5 5 5-5"/></svg>');
-  P.replaceChildren(el('b', 'Renvoyer un chauffeur :'), ' environ ' + duree(q) + ' à ', pk, ' de l’heure, soit ', el('b', euro(Math.round(q / 4 * s.taux)) + '.'));
+  P.replaceChildren(el('b', 'Renvoyer un chauffeur :'), ' environ ' + duree(q) + ' à ', pk, ' de l’heure, soit ', el('b', euro(Math.round(q / 4 * s.taux))), ', sans compter l’équipe fatiguée et le client énervé.');
 }
 function evite() {
   cout($('cout1'), prix.heure); cout($('cout2'), s.formule === 'course' ? prix.plan : null);
@@ -322,7 +389,7 @@ function creneaux() {
   const j = jours.find(x => x.date === s.jour) || jours[0]; s.jour = j.date;
   if (s.heure !== null && !possible(j, s.heure)) s.heure = null;
   $('jours').replaceChildren(...jours.map((x, i) => bouton(`<span>${x.court}</span><span class="n">${x.num}</span><span>${x.mois}</span>`, x === j, false, () => { s.jour = x.date; creneaux(); $('jours').children[i].focus(); })));
-  const liste = HEURES.filter(h => h >= 8 && h + (DUREE[s.formule] || 1) <= FIN);
+  const liste = HEURES.filter(h => possible(j, h)); // les heures déjà passées ne s'affichent pas
   $('heures').replaceChildren(...liste.map((h, i) => bouton(h + ' h', h === s.heure, !possible(j, h), () => { s.heure = h; creneaux(); $('heures').children[i].focus(); })));
   $('libHeure').textContent = s.formule === 'course' ? 'Collecte à' : 'Le chauffeur arrive à';
   $('reserver2').textContent = s.heure === null ? 'Choisissez une heure' : 'Réserver'; 
@@ -353,7 +420,7 @@ function resume() {
 }
 function ouvre(haut) {
   const f = haut ? 'course' : s.formule, ht = haut ? prix.heure : prix.plan;
-  if (!ht) return $('ecrire').scrollIntoView();
+  if (!ht) return $('b3').scrollIntoView();
   const urgent = haut && (conf.urgent || !premier), jour = haut ? premier && premier.date : s.jour, heure = haut ? premier && premier.heure : s.heure, j = jours.find(x => x.date === jour);
   commande = { quand: urgent ? 'heure' : 'plan', formule: f, veh: veh(f), ht, jour, heure, moment: urgent ? 'dans l’heure' : j.long + ' à ' + heure + ' h' };
   resume();
