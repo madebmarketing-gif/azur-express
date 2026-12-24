@@ -77,12 +77,13 @@ label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
 .steps button small{display:block;font-weight:500;font-size:12px;opacity:.85}
 .smsbox{margin-top:8px}.smsbox textarea{width:100%;min-height:120px;font:14px Inter,sans-serif;padding:10px;border:1.5px solid var(--line);border-radius:10px}
 .rinfo{font-size:13px;color:#4a5a75;margin:8px 0 0}.rinfo:empty{display:none}
+.tests{margin:10px 0 0;font-size:13px;color:#4a5a75;border-top:1px dashed var(--line);padding-top:6px}.tests .close{margin:0}.tag.tst{background:#ffe0e0;color:#a01818;margin-right:4px}
 .close{margin-top:8px;background:none;border:0;color:#4a5a75;font:600 13px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0}
 @media (min-width:761px){.runs{grid-column:1/-1}.run.on .rd{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Cotation</h1><span>Usage interne · non référencé</span></div>
 <p class="demo" id="mode">Connexion à la grille…</p>
-<div class="card runs" id="c-run" hidden><label class="f">Courses en cours <button type="button" class="rf" id="r-ref">Actualiser</button></label><div id="r-list"></div></div>
+<div class="card runs" id="c-run" hidden><label class="f">Courses en cours <button type="button" class="rf" id="r-ref">Actualiser</button></label><div id="r-list"></div><p class="tests"><button type="button" class="close" id="t-on">Créer 10 courses test</button> · <button type="button" class="close" id="t-off">Retirer les courses test</button> <span id="t-info"></span></p></div>
 <div class="form">
 <div class="card" id="c-adr">
  <div class="adr"><label class="f" for="a-from">Départ</label><input id="a-from" autocomplete="off" placeholder="Adresse, hôtel, port…"><ul id="s-from"></ul></div>
@@ -383,7 +384,7 @@ function drawRuns() {
   if (!runs.list.length) { L.innerHTML = '<p class="none">Aucune course payée en attente.</p>'; return; }
   L.innerHTML = runs.list.map(c => {
     const i = ORDER.indexOf(c.statut), tel = esc(c.tel), mail = esc(c.email);
-    return '<div class="run' + (runs.open === c.id ? ' on' : '') + '" id="c-' + esc(c.id) + '"><button type="button" data-open="' + esc(c.id) + '" aria-expanded="' + (runs.open === c.id) + '"><span><b>' + esc(cap(quandTxt(c)) || 'Course') + '</b><small>' + esc((c.zoneDep || '') + ' → ' + (c.zoneArr || '')) + ' · ' + esc(c.ttc) + ' € · ' + esc(CAN[c.canal] || 'canal ?') + '</small></span><span class="tag' + (c.statut === 'Payée' ? ' new' : '') + '">' + esc(c.statut === 'Payée' ? 'Nouvelle' : c.statut) + '</span></button>'
+    return '<div class="run' + (runs.open === c.id ? ' on' : '') + '" id="c-' + esc(c.id) + '"><button type="button" data-open="' + esc(c.id) + '" aria-expanded="' + (runs.open === c.id) + '"><span><b>' + (c.raison === 'TEST' ? '<span class="tag tst">TEST</span>' : '') + esc(cap(quandTxt(c)) || 'Course') + '</b><small>' + esc((c.zoneDep || '') + ' → ' + (c.zoneArr || '')) + ' · ' + esc(c.ttc) + ' € · ' + esc(CAN[c.canal] || 'canal ?') + '</small></span><span class="tag' + (c.statut === 'Payée' ? ' new' : '') + '">' + esc(c.statut === 'Payée' ? 'Nouvelle' : c.statut) + '</span></button>'
       + '<div class="rd"><div><dl><dt>Départ</dt><dd><a class="wz" href="' + WAZE(c.depart) + '" target="_blank" rel="noopener">' + esc(c.depart) + '</a></dd><dt>Arrivée</dt><dd><a class="wz" href="' + WAZE(c.arrivee) + '" target="_blank" rel="noopener">' + esc(c.arrivee) + '</a></dd>'
       + '<dt>Quand</dt><dd>' + esc(quandTxt(c)) + '</dd><dt>Envoi</dt><dd>' + esc(c.type) + (c.retour === 'Oui' ? ' · avec retour' : '') + '</dd><dt>Client</dt><dd>' + esc(c.nom || '—') + (tel ? '<br><a href="tel:' + tel + '">' + tel + '</a>' : '') + (mail ? '<br><a href="mailto:' + mail + '">' + mail + '</a>' : '') + '</dd>'
       + '<dt>Canal</dt><dd>' + esc(CAN[c.canal] || 'non précisé') + '</dd><dt>Consignes</dt><dd>' + esc(c.consignes || '—') + '</dd><dt>Montant</dt><dd>' + esc(c.ttc) + ' € TTC · réf. ' + esc(c.id) + '</dd>' + (c.suivi ? '<dt>Suivi</dt><dd>' + esc(c.suivi) + '</dd>' : '') + '</dl></div>'
@@ -426,5 +427,10 @@ $('r-list').addEventListener('click', async ev => {
 });
 function confirmAgain(b) { if (b.dataset.again) return true; b.dataset.again = 1; b.querySelector('small').textContent = 'Déjà envoyé : touchez encore pour renvoyer'; return false; }
 $('r-ref').addEventListener('click', loadRuns);
+for (const [b, action, label] of [['t-on', 'tests', 'créées'], ['t-off', 'tests-off', 'retirées']]) $(b).addEventListener('click', async () => {
+  if (DEMO) return; $('t-info').textContent = '…';
+  try { const r = await fetch('/api/cote-courses', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action }) }); const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Erreur'); $('t-info').textContent = j.n + ' courses test ' + label + '.'; runs.list = []; await loadRuns(); }
+  catch (e) { $('t-info').textContent = e.message; }
+});
 loadRuns(); setInterval(() => { if (!document.hidden) loadRuns(); }, 60000);
 </script></body></html>
